@@ -7,7 +7,7 @@ import { initAnalytics, track } from './analytics.js';
 
 /** Cloud Run collector — set after deploy; empty disables beacons. */
 const ANALYTICS_COLLECT_URL = window.__OVERHEAD_ANALYTICS_URL
-  || 'https://overhead-analytics-xytglqjhja-ew.a.run.app';
+  || 'https://terrytime-xytglqjhja-ew.a.run.app';
 
 const EARTH_RADIUS_KM = 6371.0;
 const SCENE_EARTH_R = 1.0;
