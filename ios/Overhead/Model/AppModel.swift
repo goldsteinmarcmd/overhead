@@ -13,6 +13,21 @@ struct SatelliteFilter: Equatable {
         !hiddenCategories.contains(s.category) && !hiddenCountries.contains(s.country)
             && !hiddenOwners.contains(s.owner)
     }
+
+    /// The same choices in a newer catalog. Types and countries never change place; owners do.
+    func moved(from old: Catalog, to new: Catalog) -> SatelliteFilter {
+        guard !hiddenOwners.isEmpty else { return self }
+        let hidden = Set(hiddenOwners.map { old.operators[$0].name })
+        let known = Set(old.operators.map(\.name))
+        // Someone who hid nearly everyone wants to see only a few, so new owners stay hidden too.
+        let hidesNew = hiddenOwners.count > old.operators.count / 2
+        var next = self
+        next.hiddenOwners = Set(new.operators.indices.filter {
+            let name = new.operators[$0].name
+            return hidden.contains(name) || (hidesNew && !known.contains(name))
+        })
+        return next
+    }
 }
 
 /// Somewhere for the globe's camera to go. A new id means a new trip.
@@ -82,19 +97,19 @@ final class AppModel {
         }
     }
 
-    /// Swaps in a catalog. Satellites are known by their position in it, so
-    /// everything that points at one is cleared or worked out again.
+    /// Swaps in a catalog without disturbing what is on screen. Satellites are known by
+    /// their position in it, so everything that points at one moves to its new position.
     func install(_ catalog: Catalog) async {
         let first = await Self.positions(catalog)
-        selection = nil
-        flight = nil
-        filter = SatelliteFilter()
-        visible = Array(repeating: true, count: catalog.satellites.count)
-        visibleCount = catalog.satellites.count
-        filterVersion += 1
-        snapshot = first
+        // From here on there is no waiting, so the screen never sees half of the change.
+        let old = self.catalog
+        let selected = selection.flatMap { old?.satellites[$0].norad }.flatMap(catalog.index)
+        let choices = old.map { filter.moved(from: $0, to: catalog) } ?? filter
         phase = .ready(catalog)
-        refreshOverhead()
+        snapshot = first
+        selection = selected
+        filter = choices
+        applyFilter()
     }
 
     // MARK: - Clock

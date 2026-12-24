@@ -20,7 +20,7 @@ struct AboutScreen: View {
                     } header: {
                         Text("Your data")
                     } footer: {
-                        Text(age.warning ?? "All of this is stored on your phone and works without a connection. Update data downloads the latest orbits and any new satellites.")
+                        Text(age.warning ?? "All of this is stored on your phone and works without a connection. When there is one, opening the app gets the latest orbits and any new satellites.")
                             .foregroundStyle(age.level == .fresh ? Color.secondary : Palette.place)
                     }
 
@@ -51,7 +51,7 @@ struct AboutScreen: View {
                     }
 
                     Section("Privacy") {
-                        Text("Overhead collects nothing. Your location and chosen place stay on this phone. If you search for an address, Apple Maps handles that search. Update data downloads public files from CelesTrak and GCAT, which see your internet address as any website does.")
+                        Text("Overhead collects nothing. Your location and chosen place stay on this phone. If you search for an address, Apple Maps handles that search. Opening the app or tapping Update data downloads public files from CelesTrak and GCAT, which see your internet address as any website does.")
                     }
 
                     Section("App") {

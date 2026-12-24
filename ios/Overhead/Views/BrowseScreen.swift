@@ -130,7 +130,7 @@ struct SatelliteRow: View {
     let satellite: Satellite
 
     var body: some View {
-        NavigationLink(value: Route.satellite(satellite.id)) {
+        NavigationLink(value: Route.satellite(norad: satellite.norad)) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Swatch(hex: catalog.category(satellite).color)
                 VStack(alignment: .leading, spacing: 2) {
@@ -149,7 +149,7 @@ struct MissionRow: View {
     var body: some View {
         let d = catalog.dossiers[index]
         let single = d.isFleet ? nil : catalog.dossierSatellite[index]
-        NavigationLink(value: single.map(Route.satellite) ?? .mission(index)) {
+        NavigationLink(value: single.map { .satellite(norad: catalog.satellites[$0].norad) } ?? Route.mission(index)) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(d.shortName).font(.headline)
                 if let purpose = d.purpose { Text(purpose).font(.subheadline).foregroundStyle(.secondary).lineLimit(3) }
@@ -191,7 +191,7 @@ struct OwnersScreen: View {
             query.isEmpty || catalog.operators[$0].name.localizedCaseInsensitiveContains(query)
         }
         List(ids, id: \.self) { i in
-            NavigationLink(value: Route.group(.owner(i))) {
+            NavigationLink(value: Route.owner(name: catalog.operators[i].name)) {
                 LabeledContent(catalog.operators[i].name, value: catalog.operators[i].count.formatted())
             }
             .listRowBackground(Palette.surface)

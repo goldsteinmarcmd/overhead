@@ -59,5 +59,8 @@ schemes:
         OverheadTests: [test]
     test:
       targets: [OverheadTests]
+      # The tests run inside the app, which would otherwise download from CelesTrak every time.
+      commandLineArguments:
+        "-automaticUpdates NO": true
     archive:
       config: Release

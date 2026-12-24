@@ -1,21 +1,42 @@
 import SwiftUI
 
-/// Screens that can be pushed from any navigation stack.
+/// Screens that can be pushed from any navigation stack. Satellites and owners go by
+/// number and name, which stay the same when an update replaces the catalog.
 enum Route: Hashable {
-    case satellite(Int), mission(Int), group(SatelliteGroup), missions, owners
+    case satellite(norad: Int), owner(name: String), group(SatelliteGroup), mission(Int), missions, owners
 }
 
 extension View {
     func routes(in catalog: Catalog) -> some View {
         navigationDestination(for: Route.self) { route in
             switch route {
-            case .satellite(let id): SatelliteScreen(catalog: catalog, satellite: catalog.satellites[id])
+            case .satellite(let norad):
+                if let i = catalog.index(norad: norad) {
+                    SatelliteScreen(catalog: catalog, satellite: catalog.satellites[i])
+                } else {
+                    NoLongerListed()
+                }
+            case .owner(let name):
+                if let i = catalog.operators.firstIndex(where: { $0.name == name }) {
+                    GroupScreen(catalog: catalog, group: .owner(i))
+                } else {
+                    NoLongerListed()
+                }
             case .mission(let i): MissionScreen(catalog: catalog, index: i)
             case .group(let group): GroupScreen(catalog: catalog, group: group)
             case .missions: MissionsScreen(catalog: catalog)
             case .owners: OwnersScreen(catalog: catalog)
             }
         }
+    }
+}
+
+/// In place of a screen whose satellite was dropped by an update while it was open.
+private struct NoLongerListed: View {
+    var body: some View {
+        ContentUnavailableView("No longer listed", systemImage: "globe",
+                               description: Text("The newest data no longer includes this. It may have left orbit."))
+            .background(Palette.background)
     }
 }
 

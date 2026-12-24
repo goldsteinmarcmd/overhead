@@ -32,7 +32,7 @@ final class DataUpdateTests: XCTestCase {
     }
 
     private func job(_ server: Server) -> UpdateJob {
-        UpdateJob(fetch: { try await server.answer($0) },
+        UpdateJob(fetch: { try await server.answer($0.url!) },
                   downloaded: DownloadedCatalog(file: folder.appending(path: "Data/catalog.json")),
                   orbitsCache: folder.appending(path: "orbits.csv"))
     }
@@ -175,24 +175,30 @@ final class DataUpdateTests: XCTestCase {
         XCTAssertEqual(c.notes.count, bundled.notes.count)
     }
 
+    /// An app and updater of their own, with nothing remembered from other tests.
     @MainActor
-    func testButtonInstallsTheDataAndThenWaits() async throws {
+    private func app(_ server: Server) async throws -> (AppModel, DataUpdater) {
         let suite = "update-tests-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let server = Server([UpdateJob.orbits: (try orbits(), 200), UpdateJob.records: (records, 200),
-                             UpdateJob.objects: (gcatObjects, 200), UpdateJob.payloads: (gcatPayloads, 200)])
+        addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         let job = job(server)
         let model = AppModel(defaults: defaults, downloaded: job.downloaded)
         await model.load()
-        model.showOnly(.category(0))
-        model.showOnGlobe(try XCTUnwrap(model.catalog?.satellites.first { $0.category == 0 }).id)
+        return (model, DataUpdater(job: job, defaults: defaults))
+    }
 
-        let updater = DataUpdater(job: job, defaults: defaults)
+    private func everything() throws -> [URL: (String, Int)] {
+        [UpdateJob.orbits: (try orbits(), 200), UpdateJob.records: (records, 200),
+         UpdateJob.objects: (gcatObjects, 200), UpdateJob.payloads: (gcatPayloads, 200)]
+    }
+
+    @MainActor
+    func testButtonInstallsTheDataAndThenWaits() async throws {
+        let server = Server(try everything())
+        let (model, updater) = try await app(server)
         let first = await updater.run(model, now: now)
         XCTAssertEqual(first?.title, "Data updated")
-        XCTAssertEqual(model.catalog?.satellites.contains { $0.norad == 150001 }, true)
-        XCTAssertNil(model.selection)
+        XCTAssertNotNil(model.catalog?.index(norad: 150001))
         XCTAssertEqual(model.visibleCount, model.catalog?.satellites.count)
         XCTAssertEqual(model.snapshot?.positions.count, model.catalog?.satellites.count)
 
@@ -201,5 +207,48 @@ final class DataUpdateTests: XCTestCase {
         XCTAssertEqual(second?.title, "You're up to date")
         let askedAfter = await server.asked.count
         XCTAssertEqual(asked, askedAfter)
+    }
+
+    /// An update at launch must not take away what someone has just opened.
+    @MainActor
+    func testUpdateKeepsWhatIsOnScreen() async throws {
+        let (model, updater) = try await app(Server(try everything()))
+        let old = try XCTUnwrap(model.catalog)
+        // Listed after the satellite that disappears, so its position changes.
+        let open = try XCTUnwrap(old.satellites.last { old.operators[$0.owner].count > 20 })
+        let owner = old.owner(open)
+        model.showOnly(.owner(open.owner))
+        model.select(open.id)
+        let shown = model.visibleCount
+
+        await updater.runAutomatically(model, now: now)
+        let new = try XCTUnwrap(model.catalog)
+        XCTAssertNotEqual(new.id, old.id)
+        let selected = try new.satellites[XCTUnwrap(model.selection)]
+        XCTAssertEqual(selected.norad, open.norad)
+        XCTAssertNotEqual(selected.id, open.id)
+        XCTAssertEqual(model.visibleCount, shown)
+        XCTAssertTrue(zip(new.satellites, model.visible).allSatisfy { $1 == (new.owner($0) == owner) })
+        XCTAssertNil(updater.outcome, "nobody asked, so nothing should pop up")
+    }
+
+    @MainActor
+    func testAutomaticUpdateAsksOncePerRelease() async throws {
+        let blocked = "GP data has not updated since your last successful download of GROUP=active"
+        for (replies, isRetried) in [(try everything(), false), ([UpdateJob.orbits: (blocked, 403)], false),
+                                     ([UpdateJob.orbits: ("Down", 503)], false), ([:], true)] {
+            try? FileManager.default.removeItem(at: folder.appending(path: "orbits.csv"))
+            try? FileManager.default.removeItem(at: folder.appending(path: "Data"))
+            let server = Server(replies)
+            let (model, updater) = try await app(server)
+            await updater.runAutomatically(model, now: now)
+            await updater.runAutomatically(model, now: now + 3600)
+            let soon = await server.count(UpdateJob.orbits)
+            XCTAssertEqual(soon, isRetried ? 2 : 1, "\(replies.values.map(\.1))")
+            try? FileManager.default.removeItem(at: folder.appending(path: "orbits.csv"))
+            await updater.runAutomatically(model, now: now + 3 * 3600)
+            let later = await server.count(UpdateJob.orbits)
+            XCTAssertEqual(later, soon + 1)
+        }
     }
 }

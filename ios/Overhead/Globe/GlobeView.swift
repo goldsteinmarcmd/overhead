@@ -3,7 +3,6 @@ import SwiftUI
 
 struct GlobeView: UIViewRepresentable {
     let model: AppModel
-    let catalog: Catalog
     /// Share of the screen the sheet covers.
     var coveredFraction: Double
 
@@ -16,7 +15,6 @@ struct GlobeView: UIViewRepresentable {
         view.preferredFramesPerSecond = 30
         let c = context.coordinator
         c.renderer = GlobeRenderer(view: view)
-        c.renderer?.setCatalog(catalog)
 
         let pan = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.pan))
         let pinch = UIPinchGestureRecognizer(target: c, action: #selector(Coordinator.pinch))
@@ -31,7 +29,8 @@ struct GlobeView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: MTKView, context: Context) {
-        guard let renderer = context.coordinator.renderer else { return }
+        guard let renderer = context.coordinator.renderer, let catalog = model.catalog else { return }
+        renderer.setCatalog(catalog)
         if let snapshot = model.snapshot { renderer.setSnapshot(snapshot) }
         renderer.setVisible(model.visible, version: model.filterVersion)
         renderer.setSelection(model.selection)

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Everything the app knows. It ships inside the app; Update data can replace the
-/// satellites with newer ones, and nothing is ever downloaded unasked.
+/// Everything the app knows. It ships inside the app, so the app works without a
+/// connection; updates (see DataUpdate.swift) replace the satellites with newer ones.
 struct Catalog: Sendable {
     struct Category: Decodable, Sendable, Identifiable {
         let id: String
@@ -50,6 +50,10 @@ struct Catalog: Sendable {
     let dossierSatellite: [Int?]
     let dossierCount: [Int]
     let places: [Place]
+    private let positions: [Int: Int]
+
+    /// Where a satellite is in `satellites`. That differs between catalogs; its NORAD number does not.
+    func index(norad: Int) -> Int? { positions[norad] }
 
     func category(_ s: Satellite) -> Category { categories[s.category] }
     func country(_ s: Satellite) -> Country { countries[s.country] }
@@ -229,6 +233,7 @@ extension Catalog {
         self.dossierSatellite = firstSatellite
         self.dossierCount = perDossier
         self.places = places
+        self.positions = Dictionary(zip(c.norad, 0..<n), uniquingKeysWith: { first, _ in first })
     }
 }
 

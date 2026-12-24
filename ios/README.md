@@ -3,12 +3,13 @@
 The website as a native, paid iPhone app. All its data ships inside it and works without a
 connection. Newer data comes in two ways:
 
-- **Update data**, a button in the app. It gets new orbits and new satellites straight from
-  the sources. Nothing is ever downloaded unasked.
-- **App updates**, which also bring new hand-researched missions, instruments, NASA notes
-  and orbits for people who never tap the button.
+- **On its own**, when the app is opened or returned to. It gets new orbits and new
+  satellites straight from the sources, at most once every 2 hours, and swaps them in
+  without disturbing what is on screen. **Update data** in the app does the same on request
+  and says how it went.
+- **App updates**, which also bring new hand-researched missions, instruments and NASA notes.
 
-## How Update data works
+## How updating works
 
 The app downloads these files, about 2 MB in all:
 
@@ -25,13 +26,19 @@ gives the same catalog as a full build. It always starts from the catalog in the
 errors cannot pile up. The script ships with the app and only data is downloaded, which is
 what Apple's guideline 2.5.2 asks for.
 
+Automatic updates fail quietly, leaving the data as it was, and are skipped in Low Data
+Mode. The tests run inside the app, so the scheme in `project.yml` turns them off there.
+
 **CelesTrak's limits.** New orbits come out every 2 hours, and each internet address gets
-one copy per release. People behind one shared address, as on some cellular networks, count
-as one, so a few will be told to try later or switch networks. After a server error the app
-waits 15 minutes, as CelesTrak asks. If CelesTrak or GCAT moves a file, the button fails
-with a message until an app update, and the app keeps working with the data it has. If it
-happens often, serve the files from your own website and change the addresses in
-`Overhead/Model/DataUpdate.swift`.
+one copy per release. An address that causes 50 errors in 2 hours, refusals included, is
+blocked. On some cellular networks many phones share one address, so with enough customers
+some would get no updates, and could get their network blocked. To keep that rare, a phone
+asks once per release whatever the answer, and waits 15 minutes after a server error.
+
+**Before there are many customers, serve the files from your own website**: download them
+there every 2 hours, and change the addresses in `Overhead/Model/DataUpdate.swift`. That is
+one visitor for CelesTrak instead of one per phone. It also means that if CelesTrak or GCAT
+moves a file, you can fix it without an app update.
 
 ## Putting new data in an app update
 
@@ -53,8 +60,8 @@ It stops if the catalog shrank by more than 10% or got older, which means a down
 **How often.** Orbits age; the rest of the data does not. The app starts warning people at
 14 days and says positions may be far off at 45 days (`Overhead/Model/DataAge.swift`).
 Predicting December 2026 from July 2026 orbits put a typical low satellite about 5,000 km
-from its real position, and GPS satellites about 90 km. People can now update that themselves,
-so an app update every few months is enough, or whenever there are new missions.
+from its real position, and GPS satellites about 90 km. The app now
+updates itself, so an app update every few months is enough, or whenever there are new missions.
 
 New hand-researched missions go in `data/curated.json`, as for the website.
 
@@ -93,14 +100,14 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 >
 > Everything is stored on your phone and works without a connection. No ads, no account, no tracking.
 >
-> Tap Update data whenever you want the latest orbits and newly launched satellites. Positions
+> Opening the app brings the latest orbits and newly launched satellites. Positions
 > are predicted from the orbits on your phone, and drift within weeks for low satellites.
 
 **Notes for the reviewer**
 
 > No account needed. All data is bundled, so the app works in airplane mode. Two things need a
-> connection: address search, which uses Apple Maps, and the optional Update data button, which
-> downloads public data files (CSV and TSV) from celestrak.org and planet4589.org. No code is
+> connection: address search, which uses Apple Maps, and newer data. When opened, at most once
+> every 2 hours, or on tapping Update data, the app downloads about 2 MB of public data files (CSV and TSV) from celestrak.org and planet4589.org. No code is
 > downloaded. CelesTrak gives each internet address one copy every 2 hours, so a second try
 > from the same network may say so. Data sources and licences are in the About tab.
 
@@ -109,8 +116,8 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 > Overhead collects no data. It has no accounts, ads or analytics. If you allow location
 > access, your approximate location is used on your phone to list the satellites above you
 > and is not sent to us. The place you choose is saved only on your phone. If you search for an
-> address, Apple Maps handles the search under Apple's privacy policy. If you tap Update data,
-> your phone downloads public files from celestrak.org and planet4589.org, which see your
+> address, Apple Maps handles the search under Apple's privacy policy. When you open the app
+> or tap Update data, your phone downloads public files from celestrak.org and planet4589.org, which see your
 > internet address as any website does. Nothing about you is sent. Links to sources open in
 > your browser.
 

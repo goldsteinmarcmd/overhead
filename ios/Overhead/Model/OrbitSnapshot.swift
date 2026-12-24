@@ -26,8 +26,8 @@ struct OrbitSnapshot: Sendable {
     }
 
     func position(_ i: Int) -> SIMD3<Double>? {
-        let p = positions[i]
-        return p.x.isNaN ? nil : SIMD3<Double>(p)
+        guard positions.indices.contains(i), !positions[i].x.isNaN else { return nil }
+        return SIMD3<Double>(positions[i])
     }
 }
 

@@ -113,7 +113,7 @@ struct OverheadScreen: View {
             .listRowBackground(Palette.surface)
 
             Section {
-                ForEach(rows.prefix(100)) { row in SkyRow(catalog: catalog, row: row) }
+                ForEach(rows.prefix(100)) { row in SkyRow(catalog: model.catalog ?? catalog, row: row) }
                 if rows.isEmpty { Text("Nothing here right now").foregroundStyle(.secondary) }
             } header: {
                 Text("\(satelliteCount(rows.count)) up now")
@@ -144,7 +144,7 @@ private struct SkyRow: View {
         let satellite = catalog.satellites[row.id]
         let height = "\(Int(row.look.elevation))° \(row.look.compass)"
         let range = "\(Int(row.look.rangeKm).formatted()) km"
-        NavigationLink(value: Route.satellite(row.id)) {
+        NavigationLink(value: Route.satellite(norad: satellite.norad)) {
             HStack(spacing: 12) {
                 Swatch(hex: catalog.category(satellite).color)
                 VStack(alignment: .leading, spacing: 2) {

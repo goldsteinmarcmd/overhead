@@ -43,6 +43,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private let gridVertices, gridIndices: MTLBuffer
     private let gridIndexCount: Int
 
+    private var catalogID: UUID?
     private var count = 0
     private var baseStyles: [SatelliteStyle] = []
     private var styleBuffer: MTLBuffer?
@@ -163,7 +164,13 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     // MARK: - Input from the app
 
     func setCatalog(_ catalog: Catalog) {
-        guard count == 0 else { return }
+        guard catalog.id != catalogID else { return }
+        catalogID = catalog.id
+        // Everything below belongs to the previous catalog. The camera stays where it is.
+        snapshot = nil
+        selection = nil
+        orbitBuffer = nil
+        filterVersion = -1
         count = catalog.satellites.count
         orbits = catalog.orbits
         let colors = catalog.categories.map { SIMD3<Float>(linearHex: $0.color) }
@@ -187,7 +194,6 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     }
 
     func setSnapshot(_ new: OrbitSnapshot) {
-        // The view for the previous catalog can be asked to draw once more after an update.
         guard snapshot?.date != new.date, new.positions.count == count else { return }
         snapshot = new
         let length = new.positions.count * MemoryLayout<SIMD3<Float>>.stride
@@ -221,7 +227,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         guard let point, let snapshot else { return }
         let ground = Self.surface(point)
         var points: [SIMD3<Float>] = []
-        for row in overhead.prefix(14) where row.id < count { points += [ground, snapshot.positions[row.id] / 6371] }
+        for row in overhead.prefix(14) { points += [ground, snapshot.positions[row.id] / 6371] }
         guard !points.isEmpty else { return }
         rayCount = points.count / 2
         rayBuffer = device.makeBuffer(bytes: points, length: points.count * MemoryLayout<SIMD3<Float>>.stride)

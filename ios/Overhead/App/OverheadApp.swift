@@ -13,9 +13,13 @@ struct OverheadApp: App {
                 .environment(updater)
                 .tint(Palette.accent)
                 .preferredColorScheme(.dark)
-                .task { await model.load() }
+                .task {
+                    await model.load()
+                    updater.appOpened(model)
+                }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     model.setRunning(phase == .active)
+                    if phase == .active { updater.appOpened(model) }
                 }
         }
     }
@@ -40,7 +44,6 @@ struct RootView: View {
             }
         case .ready(let catalog):
             MainTabs(catalog: catalog)
-                .id(catalog.id)
                 .updateAlert()
         }
     }

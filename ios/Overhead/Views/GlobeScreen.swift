@@ -12,7 +12,7 @@ struct GlobeScreen: View {
     var body: some View {
         GeometryReader { screen in
             let height = screen.size.height + screen.safeAreaInsets.top + screen.safeAreaInsets.bottom
-            GlobeView(model: model, catalog: catalog,
+            GlobeView(model: model,
                       coveredFraction: model.selection == nil ? 0 : Double(Self.peekHeight / max(height, 1)))
                 .ignoresSafeArea()
         }
@@ -22,12 +22,13 @@ struct GlobeScreen: View {
         // Satellites would otherwise show through the tab names.
         .toolbarBackground(.visible, for: .tabBar)
         .sheet(isPresented: sheetBinding) {
-            if let id = model.selection {
+            // Both from the model, so that an update can never mix two catalogs.
+            if let id = model.selection, let catalog = model.catalog {
                 NavigationStack {
                     SatelliteScreen(catalog: catalog, satellite: catalog.satellites[id], isOnGlobe: true)
                         .routes(in: catalog)
                 }
-                .id(id)
+                .id(catalog.satellites[id].norad)
                 .presentationDetents([Self.peek, .large], selection: $detent)
                 .presentationBackgroundInteraction(.enabled(upThrough: Self.peek))
                 .presentationContentInteraction(.scrolls)

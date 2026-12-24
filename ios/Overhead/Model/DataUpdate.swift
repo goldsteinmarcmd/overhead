@@ -104,7 +104,7 @@ private actor UpdateScript {
 
 /// Downloads the files and turns them into a catalog. Knows nothing about the screen.
 struct UpdateJob: Sendable {
-    typealias Fetch = @Sendable (URL) async throws -> (data: Data, status: Int)
+    typealias Fetch = @Sendable (URLRequest) async throws -> (data: Data, status: Int)
 
     enum Step: String, Sendable {
         case orbits = "Downloading orbits"
@@ -134,6 +134,8 @@ struct UpdateJob: Sendable {
     var downloaded = DownloadedCatalog.standard
     /// The last orbits downloaded. If an update stops half way, the next try starts from here.
     var orbitsCache = URL.cachesDirectory.appending(path: "orbits.csv")
+    /// Nobody asked for this one, so it respects Low Data Mode.
+    var isAutomatic = false
 
     func run(now: Date = .now, onStep: @Sendable (Step) async -> Void) async throws -> Result {
         await onStep(.orbits)
@@ -170,7 +172,7 @@ struct UpdateJob: Sendable {
         }
         let reply: (data: Data, status: Int)
         do {
-            reply = try await fetch(Self.orbits)
+            reply = try await fetch(request(Self.orbits))
         } catch is CancellationError {
             throw CancellationError()
         } catch {
@@ -195,8 +197,14 @@ struct UpdateJob: Sendable {
 
     /// Nil when it cannot be had: the update goes on without it.
     private func optional(_ url: URL) async -> String? {
-        guard let reply = try? await fetch(url), reply.status == 200 else { return nil }
+        guard let reply = try? await fetch(request(url)), reply.status == 200 else { return nil }
         return String(data: reply.data, encoding: .utf8) ?? String(data: reply.data, encoding: .isoLatin1)
+    }
+
+    private func request(_ url: URL) -> URLRequest {
+        var r = URLRequest(url: url)
+        r.allowsConstrainedNetworkAccess = !isAutomatic
+        return r
     }
 
     private static let session: URLSession = {
@@ -206,13 +214,14 @@ struct UpdateJob: Sendable {
         return URLSession(configuration: c)
     }()
 
-    private static let download: Fetch = { url in
-        let (data, response) = try await session.data(from: url)
+    private static let download: Fetch = { request in
+        let (data, response) = try await session.data(for: request)
         return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
     }
 }
 
-/// The Update data button: one update at a time, and what to say when it ends.
+/// Updates the data when the app opens and when someone taps Update data: one update
+/// at a time, and only the ones that were asked for say how they ended.
 @MainActor
 @Observable
 final class DataUpdater {
@@ -229,7 +238,9 @@ final class DataUpdater {
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private let job: UpdateJob
     @ObservationIgnored private let defaults: UserDefaults
-    private static let lastKey = "lastUpdate", pauseKey = "updatePausedUntil"
+    private static let lastKey = "lastUpdate", pauseKey = "updatePausedUntil", triedKey = "lastAutomaticUpdate"
+    /// The tests run inside the app and turn this off (see project.yml), so as not to use up CelesTrak's patience.
+    private static let automaticKey = "automaticUpdates"
 
     init(job: UpdateJob = UpdateJob(), defaults: UserDefaults = .standard) {
         self.job = job
@@ -249,30 +260,73 @@ final class DataUpdater {
         }
     }
 
+    /// Gets the newest data quietly, at launch and on every return to the app.
+    func appOpened(_ model: AppModel) {
+        let isOff = defaults.object(forKey: Self.automaticKey) != nil && !defaults.bool(forKey: Self.automaticKey)
+        guard !isOff, task == nil, model.catalog != nil else { return }
+        task = Task {
+            await runAutomatically(model)
+            step = nil
+            task = nil
+        }
+    }
+
+    /// At most once per CelesTrak release, whatever the answer was: a phone that is refused
+    /// would otherwise ask again on every opening, and CelesTrak blocks addresses that do.
+    func runAutomatically(_ model: AppModel, now: Date = .now) async {
+        if let tried = defaults.object(forKey: Self.triedKey) as? Date, Self.isRecent(tried, now) { return }
+        if let last = defaults.object(forKey: Self.lastKey) as? Date, Self.isRecent(last, now) { return }
+        if let pause = defaults.object(forKey: Self.pauseKey) as? Date, now < pause { return }
+        do {
+            try await update(model, now: now, automatic: true)
+        } catch is CancellationError {
+            return
+        } catch UpdateError.offline {
+            return // Nobody was reached, so the next opening may try again.
+        } catch {}
+        defaults.set(now, forKey: Self.triedKey)
+    }
+
     func cancel() { task?.cancel() }
 
     /// Nil if it was cancelled: there is nothing to tell someone who stopped it.
     func run(_ model: AppModel, now: Date = .now) async -> Outcome? {
-        if let last = defaults.object(forKey: Self.lastKey) as? Date,
-           (0..<UpdateJob.releaseInterval).contains(now.timeIntervalSince(last)) {
+        if let last = defaults.object(forKey: Self.lastKey) as? Date, Self.isRecent(last, now) {
             return Outcome(title: "You're up to date",
-                           message: "You updated \(last.formatted(.relative(presentation: .named))). New orbits come out every 2 hours.")
+                           message: "Last updated \(last.formatted(.relative(presentation: .named))). New orbits come out every 2 hours.")
         }
         if let pause = defaults.object(forKey: Self.pauseKey) as? Date, now < pause {
             return Outcome(title: "Not updated", message: UpdateError.busy.localizedDescription)
         }
         do {
-            let result = try await job.run(now: now) { step in await MainActor.run { self.step = step } }
-            // Trying again straight away is worth it only while something is missing.
-            if result.isComplete { defaults.set(now, forKey: Self.lastKey) }
-            await model.install(result.catalog)
+            let result = try await update(model, now: now, automatic: false)
             return Outcome(title: "Data updated", message: Self.summary(result))
         } catch is CancellationError {
             return nil
         } catch {
-            if error as? UpdateError == .busy { defaults.set(now + 15 * 60, forKey: Self.pauseKey) }
             return Outcome(title: "Not updated", message: error.localizedDescription)
         }
+    }
+
+    @discardableResult
+    private func update(_ model: AppModel, now: Date, automatic: Bool) async throws -> UpdateJob.Result {
+        var job = job
+        job.isAutomatic = automatic
+        do {
+            let result = try await job.run(now: now) { step in await MainActor.run { self.step = step } }
+            // Trying again straight away is worth it only while something is missing.
+            if result.isComplete { defaults.set(now, forKey: Self.lastKey) }
+            await model.install(result.catalog)
+            return result
+        } catch UpdateError.busy {
+            defaults.set(now + 15 * 60, forKey: Self.pauseKey)
+            throw UpdateError.busy
+        }
+    }
+
+    /// Whether CelesTrak has probably had nothing new since `date`.
+    private static func isRecent(_ date: Date, _ now: Date) -> Bool {
+        (0..<UpdateJob.releaseInterval).contains(now.timeIntervalSince(date))
     }
 
     private static func summary(_ r: UpdateJob.Result) -> String {
