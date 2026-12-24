@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync, execFile } = require('child_process');
+const { readSatcat } = require('./lib/satcat');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
@@ -70,17 +71,6 @@ function normName(s) {
     .replace(/\s+/g, ' ');
 }
 
-const OPS_LABEL = {
-  '+': 'Operational',
-  '-': 'Nonoperational',
-  P: 'Partially operational',
-  B: 'Backup / standby',
-  S: 'Stable',
-  X: 'Extended mission',
-  D: 'Decayed',
-  '?': 'Unknown',
-};
-
 /** CEOS launch dates: "11 Feb 2013", "Feb 2013" or "2013". */
 function parseCeosDate(text) {
   const m = (text || '').trim().match(/^(?:(?:(\d{1,2}) )?([A-Z][a-z]{2})[a-z]* )?(\d{4})$/);
@@ -95,34 +85,6 @@ function datesAgree(ceos, iso) {
   const digits = { month: 7, year: 4 }[ceos.precision];
   if (digits) return new Date(ceos.ms).toISOString().slice(0, digits) === iso.slice(0, digits);
   return Math.abs(ceos.ms - Date.parse(iso)) <= 3 * 86400000;
-}
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let i = 0;
-  let inQuotes = false;
-  while (i < text.length) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
-        inQuotes = false; i++; continue;
-      }
-      field += ch; i++; continue;
-    }
-    if (ch === '"') { inQuotes = true; i++; continue; }
-    if (ch === ',') { row.push(field); field = ''; i++; continue; }
-    if (ch === '\n' || (ch === '\r' && text[i + 1] === '\n')) {
-      row.push(field); rows.push(row); row = []; field = '';
-      i += ch === '\r' ? 2 : 1; continue;
-    }
-    if (ch === '\r') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
-    field += ch; i++;
-  }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  return rows;
 }
 
 function loadCatalog() {
@@ -160,28 +122,10 @@ async function main() {
   const byNorad = {};
 
   // ---- SATCAT ----
-  const satcatRows = parseCsv(fs.readFileSync(satcatPath, 'latin1'));
-  const header = satcatRows[0].map((h) => h.trim());
-  const idx = Object.fromEntries(header.map((h, i) => [h, i]));
   let satcatHits = 0;
-  for (const row of satcatRows.slice(1)) {
-    const norad = parseInt(row[idx.NORAD_CAT_ID], 10);
-    if (!Number.isFinite(norad)) continue;
-    if (catalog && !catalog.byNorad.has(norad)) continue;
-    const code = (row[idx.OPS_STATUS_CODE] || '').trim();
-    byNorad[String(norad)] = {
-      ...(byNorad[String(norad)] || {}),
-      norad,
-      launchDate: (row[idx.LAUNCH_DATE] || '').trim() || undefined,
-      launchSite: (row[idx.LAUNCH_SITE] || '').trim() || undefined,
-      decayDate: (row[idx.DECAY_DATE] || '').trim() || undefined,
-      opsStatusCode: code || undefined,
-      opsStatus: OPS_LABEL[code] || (code ? `Status ${code}` : undefined),
-      objectType: (row[idx.OBJECT_TYPE] || '').trim() || undefined,
-      satcatOwner: (row[idx.OWNER] || '').trim() || undefined,
-      cospar: (row[idx.OBJECT_ID] || '').trim() || undefined,
-      objectName: (row[idx.OBJECT_NAME] || '').trim() || undefined,
-    };
+  for (const entry of readSatcat(fs.readFileSync(satcatPath, 'latin1'))) {
+    if (catalog && !catalog.byNorad.has(entry.norad)) continue;
+    byNorad[String(entry.norad)] = entry;
     satcatHits++;
   }
   console.log(`SATCAT joined: ${satcatHits}`);
