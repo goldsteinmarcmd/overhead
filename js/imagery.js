@@ -113,6 +113,9 @@ const S3B_OLCI = {
 
 /** @type {Record<string, ImageryConfig>} */
 export const IMAGERY_BY_KEY = {
+  // Only satellites that feed the layer today. GOES-16, GOES-17, Himawari-8 and
+  // Sentinel-1A are left out: their layers now show their successors' pictures.
+
   // EOS / Landsat
   '25994': MODIS_TERRA, // Terra
   '27424': MODIS_AQUA, // Aqua
@@ -120,7 +123,6 @@ export const IMAGERY_BY_KEY = {
   '49260': HLS_LANDSAT, // Landsat 9
 
   // Sentinel-1 / 2 / 3
-  '39634': S1_SAR, // Sentinel-1A
   '62261': S1_SAR, // Sentinel-1C
   '40697': HLS_S2, // Sentinel-2A
   '42063': HLS_S2, // Sentinel-2B
@@ -135,12 +137,9 @@ export const IMAGERY_BY_KEY = {
 
   // GOES-R series (East / West disks)
   '60133': GOES_EAST, // GOES-19 East
-  '41866': GOES_WEST, // GOES-16 spare ~105°W
   '51850': GOES_WEST, // GOES-18 West
-  '43226': GOES_WEST, // GOES-17 (storage; West disk product)
 
   // Himawari
-  '40267': HIMAWARI, // Himawari-8
   '41836': HIMAWARI, // Himawari-9
 
   // PACE

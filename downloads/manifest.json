@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-24T18:23:53.174Z",
+ "catalogGenerated": "2026-12-24T18:23:52.891Z",
+ "objects": 16981,
+ "dossiers": 46,
+ "ucsAsOf": "2023-05-01",
+ "gcatAsOf": "2026-12-23",
+ "files": [
+  {
+   "file": "satellites.csv",
+   "title": "Every tracked object, one row each",
+   "note": "Catalog, orbit, launch record and purpose text joined into one flat table.",
+   "rows": 16981,
+   "columns": 44,
+   "bytes": 7362862
+  },
+  {
+   "file": "satellites.json",
+   "title": "satellites.csv as JSON objects",
+   "note": "Same columns and values; null instead of an empty cell.",
+   "rows": 16981,
+   "columns": null,
+   "bytes": 19263327
+  },
+  {
+   "file": "tle.txt",
+   "title": "Two-line element sets (3LE)",
+   "note": "Name + both element lines per object. Catalog numbers above 99999 use Alpha-5 ids (A0000 = 100000).",
+   "rows": 16981,
+   "columns": null,
+   "bytes": 2621673
+  },
+  {
+   "file": "tle.csv",
+   "title": "The same elements as a table",
+   "note": "For joining elements to the other tables on norad_id.",
+   "rows": 16981,
+   "columns": 5,
+   "bytes": 3081421
+  },
+  {
+   "file": "dossiers.csv",
+   "title": "Hand-researched missions, flattened",
+   "note": "Cost, purpose and outcome per mission. Costs are then-year USD with a confidence label.",
+   "rows": 46,
+   "columns": 41,
+   "bytes": 60930
+  },
+  {
+   "file": "dossiers.json",
+   "title": "The same dossiers with structure intact",
+   "note": "Keeps nested purpose/results/sources and the field definitions.",
+   "rows": 46,
+   "columns": null,
+   "bytes": 137698
+  },
+  {
+   "file": "dossier_results.csv",
+   "title": "One row per dated outcome",
+   "note": "Long format: the result bullets from dossiers.csv, each with its own year and source.",
+   "rows": 136,
+   "columns": 6,
+   "bytes": 23733
+  },
+  {
+   "file": "dimensions.csv",
+   "title": "Physical size of dossier spacecraft",
+   "note": "characteristic_length_m is the largest on-orbit extent, used for true-scale rendering.",
+   "rows": 46,
+   "columns": 12,
+   "bytes": 5240
+  },
+  {
+   "file": "summary_by_category.csv",
+   "title": "Objects per category",
+   "note": "Category ids join to satellites.csv.",
+   "rows": 10,
+   "columns": 3,
+   "bytes": 302
+  },
+  {
+   "file": "summary_by_country.csv",
+   "title": "Objects per owning country",
+   "note": "Ownership as classified by Overhead, not the SATCAT owner code.",
+   "rows": 9,
+   "columns": 3,
+   "bytes": 189
+  },
+  {
+   "file": "summary_by_operator.csv",
+   "title": "Objects per operator",
+   "note": "Operator strings join to satellites.csv.",
+   "rows": 887,
+   "columns": 2,
+   "bytes": 33078
+  },
+  {
+   "file": "summary_by_orbit.csv",
+   "title": "Objects per orbit class",
+   "note": "LEO < 2,000 km, MEO, GEO near-geostationary, HEO eccentric.",
+   "rows": 4,
+   "columns": 2,
+   "bytes": 53
+  }
+ ],
+ "bundle": {
+  "file": "overhead-data.zip",
+  "bytes": 3879404
+ }
+}
