@@ -1,7 +1,8 @@
 {
-  "generated": "2026-08-01T02:58:09.634Z",
+  "generated": "2026-12-24T18:23:52.891Z",
+  "newestElements": "2026-12-24T04:31:47Z",
   "source": "CelesTrak GP element sets (celestrak.org), general perturbations catalog",
-  "total": 16123,
+  "total": 16981,
   "categories": [
     {
       "id": "station",
@@ -152,62 +153,57 @@
     {
       "id": "SpaceX (Space Exploration Technologies Corp.)",
       "label": "SpaceX (Space Exploration Technologies Corp.)",
-      "count": 10773
-    },
-    {
-      "id": "Undisclosed",
-      "label": "Undisclosed",
-      "count": 2274
+      "count": 11136
     },
     {
       "id": "Eutelsat Group",
       "label": "Eutelsat Group",
-      "count": 651
+      "count": 683
     },
     {
-      "id": "Amazon Kuiper",
-      "label": "Amazon Kuiper",
-      "count": 392
+      "id": "Amazon Leo (formerly Kuiper)",
+      "label": "Amazon Leo (formerly Kuiper)",
+      "count": 451
     },
     {
       "id": "PLA / CASC",
       "label": "PLA / CASC",
-      "count": 264
+      "count": 294
+    },
+    {
+      "id": "China SatNet",
+      "label": "China SatNet",
+      "count": 289
     },
     {
       "id": "Spacesail / Qianfan",
       "label": "Spacesail / Qianfan",
-      "count": 240
-    },
-    {
-      "id": "CNSA / commercial",
-      "label": "CNSA / commercial",
-      "count": 128
-    },
-    {
-      "id": "Russian Aerospace Forces",
-      "label": "Russian Aerospace Forces",
-      "count": 118
+      "count": 278
     },
     {
       "id": "Planet Labs PBC",
       "label": "Planet Labs PBC",
-      "count": 99
+      "count": 132
     },
     {
-      "id": "Commercial imaging",
-      "label": "Commercial imaging",
-      "count": 86
+      "id": "Russian Aerospace Forces",
+      "label": "Russian Aerospace Forces",
+      "count": 120
+    },
+    {
+      "id": "CNSA / commercial",
+      "label": "CNSA / commercial",
+      "count": 118
     },
     {
       "id": "Spire Global",
       "label": "Spire Global",
-      "count": 83
+      "count": 96
     },
     {
-      "id": "National / regional operator",
-      "label": "National / regional operator",
-      "count": 80
+      "id": "Space Development Agency",
+      "label": "Space Development Agency",
+      "count": 90
     },
     {
       "id": "Iridium Communications Inc.",
@@ -217,22 +213,27 @@
     {
       "id": "SES S.A.",
       "label": "SES S.A.",
-      "count": 69
+      "count": 72
     },
     {
-      "id": "EUSPA (EU Agency for the Space Programme) · ESA",
-      "label": "EUSPA (EU Agency for the Space Programme) · ESA",
-      "count": 49
+      "id": "Spacetime Daoyu Technology Ltd",
+      "label": "Spacetime Daoyu Technology Ltd",
+      "count": 68
     },
     {
       "id": "US Department of Defense",
       "label": "US Department of Defense",
-      "count": 46
+      "count": 64
     },
     {
-      "id": "China SatNet",
-      "label": "China SatNet",
-      "count": 46
+      "id": "Bureau 1440",
+      "label": "Bureau 1440",
+      "count": 52
+    },
+    {
+      "id": "Sitronics Group",
+      "label": "Sitronics Group",
+      "count": 45
     },
     {
       "id": "RSCC / Gazprom",
@@ -240,9 +241,14 @@
       "count": 44
     },
     {
+      "id": "HawkEye 360 Inc.",
+      "label": "HawkEye 360 Inc.",
+      "count": 43
+    },
+    {
       "id": "China Satcom",
       "label": "China Satcom",
-      "count": 41
+      "count": 42
     },
     {
       "id": "Intelsat / SES",
@@ -250,13 +256,48 @@
       "count": 40
     },
     {
+      "id": "NASA",
+      "label": "NASA",
+      "count": 40
+    },
+    {
+      "id": "Globalstar",
+      "label": "Globalstar",
+      "count": 36
+    },
+    {
       "id": "China Satellite Navigation Office · PLA Strategic Support Force",
       "label": "China Satellite Navigation Office · PLA Strategic Support Force",
-      "count": 39
+      "count": 35
+    },
+    {
+      "id": "Beijing Future Navigation Technology Co. Ltd.",
+      "label": "Beijing Future Navigation Technology Co. Ltd.",
+      "count": 35
+    },
+    {
+      "id": "Yunyao Aerospace Tech Co. (Tianjin) Ltd.",
+      "label": "Yunyao Aerospace Tech Co. (Tianjin) Ltd.",
+      "count": 34
+    },
+    {
+      "id": "EUSPA (EU Agency for the Space Programme) · ESA",
+      "label": "EUSPA (EU Agency for the Space Programme) · ESA",
+      "count": 32
     },
     {
       "id": "US Space Force",
       "label": "US Space Force",
+      "count": 30
+    },
+    {
+      "id": "China Aerospace Science and Technology Corp. (CASC)",
+      "label": "China Aerospace Science and Technology Corp. (CASC)",
+      "count": 30
+    },
+    {
+      "id": "ICEYE",
+      "label": "ICEYE",
       "count": 30
     },
     {
@@ -265,29 +306,79 @@
       "count": 28
     },
     {
-      "id": "Roscosmos · Russian Aerospace Forces",
-      "label": "Roscosmos · Russian Aerospace Forces",
+      "id": "ISRO",
+      "label": "ISRO",
       "count": 28
     },
     {
-      "id": "Globalstar",
-      "label": "Globalstar",
+      "id": "Guodian HiTech Technology Co Ltd.",
+      "label": "Guodian HiTech Technology Co Ltd.",
       "count": 28
+    },
+    {
+      "id": "Roscosmos · Russian Aerospace Forces",
+      "label": "Roscosmos · Russian Aerospace Forces",
+      "count": 27
     },
     {
       "id": "EchoStar / DirecTV",
       "label": "EchoStar / DirecTV",
-      "count": 26
-    },
-    {
-      "id": "Planet Labs",
-      "label": "Planet Labs",
       "count": 25
     },
     {
-      "id": "ISRO",
-      "label": "ISRO",
+      "id": "Kineis",
+      "label": "Kineis",
+      "count": 25
+    },
+    {
+      "id": "Italian Space Agency · OHB-I (Compagnia Generale per lo Spazio)",
+      "label": "Italian Space Agency · OHB-I (Compagnia Generale per lo Spazio)",
+      "count": 24
+    },
+    {
+      "id": "ISRO / INSAT",
+      "label": "ISRO / INSAT",
+      "count": 23
+    },
+    {
+      "id": "ESA",
+      "label": "ESA",
+      "count": 22
+    },
+    {
+      "id": "Aerospace Tianmu Satellite Tech. Co. Ltd.",
+      "label": "Aerospace Tianmu Satellite Tech. Co. Ltd.",
+      "count": 22
+    },
+    {
+      "id": "D-ORBIT",
+      "label": "D-ORBIT",
+      "count": 22
+    },
+    {
+      "id": "URUGUS S.A., Satellogic S.A., Montevideo satellite factory",
+      "label": "URUGUS S.A., Satellogic S.A., Montevideo satellite factory",
+      "count": 22
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd",
+      "label": "Chang Guang Satellite Technology Ltd",
+      "count": 21
+    },
+    {
+      "id": "Special Technology Center",
+      "label": "Special Technology Center",
       "count": 20
+    },
+    {
+      "id": "Human spaceflight",
+      "label": "Human spaceflight",
+      "count": 19
+    },
+    {
+      "id": "UnseenLabs SAS",
+      "label": "UnseenLabs SAS",
+      "count": 19
     },
     {
       "id": "SKY Perfect JSAT",
@@ -295,14 +386,39 @@
       "count": 18
     },
     {
-      "id": "China Satellite Navigation Office",
-      "label": "China Satellite Navigation Office",
+      "id": "BlackSky Global",
+      "label": "BlackSky Global",
       "count": 17
     },
     {
-      "id": "Human spaceflight",
-      "label": "Human spaceflight",
+      "id": "Plan-S Satellite and Space Technologies",
+      "label": "Plan-S Satellite and Space Technologies",
       "count": 17
+    },
+    {
+      "id": "Korea Advanced Institute for Space Technology",
+      "label": "Korea Advanced Institute for Space Technology",
+      "count": 15
+    },
+    {
+      "id": "Tomorrow.io (The Tomorrow Companies Inc.)",
+      "label": "Tomorrow.io (The Tomorrow Companies Inc.)",
+      "count": 15
+    },
+    {
+      "id": "Italian Space Agency · ArgoTec srl",
+      "label": "Italian Space Agency · ArgoTec srl",
+      "count": 15
+    },
+    {
+      "id": "Italian Space Agency",
+      "label": "Italian Space Agency",
+      "count": 14
+    },
+    {
+      "id": "JAXA",
+      "label": "JAXA",
+      "count": 14
     },
     {
       "id": "ORBCOMM",
@@ -320,19 +436,84 @@
       "count": 13
     },
     {
-      "id": "ESA",
-      "label": "ESA",
+      "id": "KARI (South Korea)",
+      "label": "KARI (South Korea)",
+      "count": 13
+    },
+    {
+      "id": "King Abdul Aziz City for Science and Technology",
+      "label": "King Abdul Aziz City for Science and Technology",
+      "count": 13
+    },
+    {
+      "id": "AST SpaceMobile",
+      "label": "AST SpaceMobile",
+      "count": 13
+    },
+    {
+      "id": "QPS Laboratories Co, Ltd.",
+      "label": "QPS Laboratories Co, Ltd.",
+      "count": 13
+    },
+    {
+      "id": "Chinese Academy of Space Technology, Beijing (CASC 5th Acad)",
+      "label": "Chinese Academy of Space Technology, Beijing (CASC 5th Acad)",
       "count": 12
     },
     {
-      "id": "European MoD",
-      "label": "European MoD",
-      "count": 11
+      "id": "China Resources Satellite Applications Center (CRESDA)",
+      "label": "China Resources Satellite Applications Center (CRESDA)",
+      "count": 12
+    },
+    {
+      "id": "Technical University of Berlin",
+      "label": "Technical University of Berlin",
+      "count": 12
+    },
+    {
+      "id": "AXELSPACE Corporation",
+      "label": "AXELSPACE Corporation",
+      "count": 12
+    },
+    {
+      "id": "Synspective Inc.",
+      "label": "Synspective Inc.",
+      "count": 12
+    },
+    {
+      "id": "Zhuzhou Space Interstellar Sat.Tech.Co.Ltd · PIESAT Information Technology Co. Ltd.",
+      "label": "Zhuzhou Space Interstellar Sat.Tech.Co.Ltd · PIESAT Information Technology Co. Ltd.",
+      "count": 12
+    },
+    {
+      "id": "ADA Space (Guoxing Aerospace Tech Co.) · Zhejiang Lab",
+      "label": "ADA Space (Guoxing Aerospace Tech Co.) · Zhejiang Lab",
+      "count": 12
     },
     {
       "id": "Roscosmos",
       "label": "Roscosmos",
       "count": 11
+    },
+    {
+      "id": "GHGSat Inc.",
+      "label": "GHGSat Inc.",
+      "count": 11
+    },
+    {
+      "id": "Capella Space Corp.",
+      "label": "Capella Space Corp.",
+      "count": 11
+    },
+    {
+      "id": "Kepler Communications Inc.",
+      "label": "Kepler Communications Inc.",
+      "count": 11
+    },
+    {
+      "id": "Turksat Satellite Comm. and Cable TV Operation AS",
+      "label": "Turksat Satellite Comm. and Cable TV Operation AS",
+      "count": 10
     },
     {
       "id": "NOAA",
@@ -350,18 +531,73 @@
       "count": 10
     },
     {
-      "id": "NASA",
-      "label": "NASA",
-      "count": 9
+      "id": "Naval Research Lab",
+      "label": "Naval Research Lab",
+      "count": 10
     },
     {
-      "id": "JAXA",
-      "label": "JAXA",
+      "id": "SpaceQuest",
+      "label": "SpaceQuest",
+      "count": 10
+    },
+    {
+      "id": "Aerospace Corp.",
+      "label": "Aerospace Corp.",
+      "count": 10
+    },
+    {
+      "id": "Ningxia Jingui Information Technology Co. Ltd. · China Aerospace Science and Technology Corp. (CASC)",
+      "label": "Ningxia Jingui Information Technology Co. Ltd. · China Aerospace Science and Technology Corp. (CASC)",
+      "count": 10
+    },
+    {
+      "id": "European MoD",
+      "label": "European MoD",
       "count": 9
     },
     {
       "id": "ISRO / NavIC",
       "label": "ISRO / NavIC",
+      "count": 9
+    },
+    {
+      "id": "ESA / Copernicus",
+      "label": "ESA / Copernicus",
+      "count": 9
+    },
+    {
+      "id": "Micro-Nano Star Space Technology Co. Ltd.",
+      "label": "Micro-Nano Star Space Technology Co. Ltd.",
+      "count": 9
+    },
+    {
+      "id": "Wurzburg Center for Telematics",
+      "label": "Wurzburg Center for Telematics",
+      "count": 9
+    },
+    {
+      "id": "Sateliot",
+      "label": "Sateliot",
+      "count": 9
+    },
+    {
+      "id": "Tel Aviv University · Israel Space Agency",
+      "label": "Tel Aviv University · Israel Space Agency",
+      "count": 9
+    },
+    {
+      "id": "Loft Orbital · EarthDaily Analytics",
+      "label": "Loft Orbital · EarthDaily Analytics",
+      "count": 9
+    },
+    {
+      "id": "Geoskan",
+      "label": "Geoskan",
+      "count": 9
+    },
+    {
+      "id": "Sirius XM Radio Inc",
+      "label": "Sirius XM Radio Inc",
       "count": 8
     },
     {
@@ -370,13 +606,88 @@
       "count": 8
     },
     {
-      "id": "ESA / Copernicus",
-      "label": "ESA / Copernicus",
+      "id": "China National Space Administration",
+      "label": "China National Space Administration",
+      "count": 8
+    },
+    {
+      "id": "Space and Upper Atmosphere Research Commission",
+      "label": "Space and Upper Atmosphere Research Commission",
+      "count": 8
+    },
+    {
+      "id": "Canadian Space Agency",
+      "label": "Canadian Space Agency",
+      "count": 8
+    },
+    {
+      "id": "National Space Research Center",
+      "label": "National Space Research Center",
+      "count": 8
+    },
+    {
+      "id": "Chinese Academy of Sciences",
+      "label": "Chinese Academy of Sciences",
+      "count": 8
+    },
+    {
+      "id": "Shanghai Academy of Space Technology (CASC 8th Acad)",
+      "label": "Shanghai Academy of Space Technology (CASC 8th Acad)",
+      "count": 8
+    },
+    {
+      "id": "Galaxy Aerospace",
+      "label": "Galaxy Aerospace",
+      "count": 8
+    },
+    {
+      "id": "Strategic Support Troops",
+      "label": "Strategic Support Troops",
+      "count": 8
+    },
+    {
+      "id": "SPUTNIX Ltd",
+      "label": "SPUTNIX Ltd",
+      "count": 8
+    },
+    {
+      "id": "ICEYE US",
+      "label": "ICEYE US",
+      "count": 8
+    },
+    {
+      "id": "NearSpaceLaunch",
+      "label": "NearSpaceLaunch",
+      "count": 8
+    },
+    {
+      "id": "LusoSpace",
+      "label": "LusoSpace",
+      "count": 8
+    },
+    {
+      "id": "Meishan Huantian Smart Tech Co Ltd",
+      "label": "Meishan Huantian Smart Tech Co Ltd",
+      "count": 8
+    },
+    {
+      "id": "ADA Space (Guoxing Aerospace Tech Co.)",
+      "label": "ADA Space (Guoxing Aerospace Tech Co.)",
       "count": 8
     },
     {
       "id": "NASA SCaN",
       "label": "NASA SCaN",
+      "count": 7
+    },
+    {
+      "id": "Arabsat, Arab League",
+      "label": "Arabsat, Arab League",
+      "count": 7
+    },
+    {
+      "id": "Egyptian Space Agency",
+      "label": "Egyptian Space Agency",
       "count": 7
     },
     {
@@ -390,33 +701,173 @@
       "count": 7
     },
     {
+      "id": "National Space Organization",
+      "label": "National Space Organization",
+      "count": 7
+    },
+    {
+      "id": "NASA · SouthWest Research Institute (Boulder)",
+      "label": "NASA · SouthWest Research Institute (Boulder)",
+      "count": 7
+    },
+    {
+      "id": "Moscow State University",
+      "label": "Moscow State University",
+      "count": 7
+    },
+    {
+      "id": "SkyKraft",
+      "label": "SkyKraft",
+      "count": 7
+    },
+    {
+      "id": "Aerospacelab",
+      "label": "Aerospacelab",
+      "count": 7
+    },
+    {
+      "id": "Umbra Labs",
+      "label": "Umbra Labs",
+      "count": 7
+    },
+    {
+      "id": "ArkEdge Space",
+      "label": "ArkEdge Space",
+      "count": 7
+    },
+    {
+      "id": "Xona Space Systems",
+      "label": "Xona Space Systems",
+      "count": 7
+    },
+    {
+      "id": "CAS Satellite Tech. Group Co. Ltd.",
+      "label": "CAS Satellite Tech. Group Co. Ltd.",
+      "count": 7
+    },
+    {
       "id": "EUMETSAT",
       "label": "EUMETSAT",
       "count": 6
     },
     {
-      "id": "ISRO / INSAT",
-      "label": "ISRO / INSAT",
+      "id": "Aerospace Defence Forces",
+      "label": "Aerospace Defence Forces",
       "count": 6
-    },
-    {
-      "id": "Viasat",
-      "label": "Viasat",
-      "count": 5
     },
     {
       "id": "Cabinet Office, Government of Japan",
       "label": "Cabinet Office, Government of Japan",
+      "count": 6
+    },
+    {
+      "id": "Algerian Space Agency",
+      "label": "Algerian Space Agency",
+      "count": 6
+    },
+    {
+      "id": "Space Logistics LLC",
+      "label": "Space Logistics LLC",
+      "count": 6
+    },
+    {
+      "id": "USAF SMC/DoD Space Test Program",
+      "label": "USAF SMC/DoD Space Test Program",
+      "count": 6
+    },
+    {
+      "id": "National Institute of Aerospace Technology",
+      "label": "National Institute of Aerospace Technology",
+      "count": 6
+    },
+    {
+      "id": "Harbin Institute of Technology",
+      "label": "Harbin Institute of Technology",
+      "count": 6
+    },
+    {
+      "id": "Beijing HEAD Aerospace Technology Co. Ltd.",
+      "label": "Beijing HEAD Aerospace Technology Co. Ltd.",
+      "count": 6
+    },
+    {
+      "id": "PlanetiQ",
+      "label": "PlanetiQ",
+      "count": 6
+    },
+    {
+      "id": "ZJUNI-SAT",
+      "label": "ZJUNI-SAT",
+      "count": 6
+    },
+    {
+      "id": "Lynk Global, Inc",
+      "label": "Lynk Global, Inc",
+      "count": 6
+    },
+    {
+      "id": "AAC Microtec/Clyde Space Ltd.",
+      "label": "AAC Microtec/Clyde Space Ltd.",
+      "count": 6
+    },
+    {
+      "id": "Baumann Moscow State Technical University",
+      "label": "Baumann Moscow State Technical University",
+      "count": 6
+    },
+    {
+      "id": "Taiwan Space Agency",
+      "label": "Taiwan Space Agency",
+      "count": 6
+    },
+    {
+      "id": "ONDO Space LLC",
+      "label": "ONDO Space LLC",
+      "count": 6
+    },
+    {
+      "id": "Fergani Space Technologies Info. Industry and Trade Inc",
+      "label": "Fergani Space Technologies Info. Industry and Trade Inc",
+      "count": 6
+    },
+    {
+      "id": "Fossa Systems",
+      "label": "Fossa Systems",
+      "count": 6
+    },
+    {
+      "id": "Pixxel",
+      "label": "Pixxel",
+      "count": 6
+    },
+    {
+      "id": "Cosmoworks Inc.",
+      "label": "Cosmoworks Inc.",
+      "count": 6
+    },
+    {
+      "id": "SingTel Optus Communications Pty",
+      "label": "SingTel Optus Communications Pty",
       "count": 5
     },
     {
-      "id": "KARI (South Korea)",
-      "label": "KARI (South Korea)",
+      "id": "Star One",
+      "label": "Star One",
       "count": 5
     },
     {
-      "id": "Italian Space Agency",
-      "label": "Italian Space Agency",
+      "id": "Hispamar Satelites S.A. · Hispasat SA",
+      "label": "Hispamar Satelites S.A. · Hispasat SA",
+      "count": 5
+    },
+    {
+      "id": "US Air Force Research Laboratories/RV (Space Vehicles Directorate)",
+      "label": "US Air Force Research Laboratories/RV (Space Vehicles Directorate)",
+      "count": 5
+    },
+    {
+      "id": "Iranian Space Agency",
+      "label": "Iranian Space Agency",
       "count": 5
     },
     {
@@ -425,13 +876,358 @@
       "count": 5
     },
     {
-      "id": "DLR / Airbus",
-      "label": "DLR / Airbus",
+      "id": "US Naval Postgraduate School",
+      "label": "US Naval Postgraduate School",
+      "count": 5
+    },
+    {
+      "id": "JHU-Applied Physics Lab · NASA",
+      "label": "JHU-Applied Physics Lab · NASA",
+      "count": 5
+    },
+    {
+      "id": "Defense Advanced Research Projects Agency",
+      "label": "Defense Advanced Research Projects Agency",
+      "count": 5
+    },
+    {
+      "id": "Zhuhai Orbital Control Engineering Ltd",
+      "label": "Zhuhai Orbital Control Engineering Ltd",
+      "count": 5
+    },
+    {
+      "id": "Mohammed bin Rashid Space Centre, EIAST",
+      "label": "Mohammed bin Rashid Space Centre, EIAST",
+      "count": 5
+    },
+    {
+      "id": "Seoul National University",
+      "label": "Seoul National University",
+      "count": 5
+    },
+    {
+      "id": "Astrocast",
+      "label": "Astrocast",
+      "count": 5
+    },
+    {
+      "id": "Fleet Space Technologies Pty Ltd",
+      "label": "Fleet Space Technologies Pty Ltd",
+      "count": 5
+    },
+    {
+      "id": "Samara National Research University",
+      "label": "Samara National Research University",
+      "count": 5
+    },
+    {
+      "id": "Xingyun Company",
+      "label": "Xingyun Company",
+      "count": 5
+    },
+    {
+      "id": "Novosibirsk State University",
+      "label": "Novosibirsk State University",
+      "count": 5
+    },
+    {
+      "id": "Twenty-First Century Aerospace Technology Co.",
+      "label": "Twenty-First Century Aerospace Technology Co.",
+      "count": 5
+    },
+    {
+      "id": "Defense Acquisition Program Administration",
+      "label": "Defense Acquisition Program Administration",
+      "count": 5
+    },
+    {
+      "id": "National Cheng Kung University",
+      "label": "National Cheng Kung University",
+      "count": 5
+    },
+    {
+      "id": "Space42 Plc",
+      "label": "Space42 Plc",
+      "count": 5
+    },
+    {
+      "id": "Royal Netherlands Air Force, Guided Missile Group",
+      "label": "Royal Netherlands Air Force, Guided Missile Group",
+      "count": 5
+    },
+    {
+      "id": "E-Space",
+      "label": "E-Space",
+      "count": 5
+    },
+    {
+      "id": "NPO Kaisant",
+      "label": "NPO Kaisant",
+      "count": 5
+    },
+    {
+      "id": "Smart Small Satellite Systems (S4) GmbH · Wurzburg Center for Telematics",
+      "label": "Smart Small Satellite Systems (S4) GmbH · Wurzburg Center for Telematics",
+      "count": 5
+    },
+    {
+      "id": "Libre Space Foundation",
+      "label": "Libre Space Foundation",
+      "count": 5
+    },
+    {
+      "id": "China Satellite Navigation Office",
+      "label": "China Satellite Navigation Office",
+      "count": 4
+    },
+    {
+      "id": "Space and Naval Warfare Systems Command, Space Field Activity",
+      "label": "Space and Naval Warfare Systems Command, Space Field Activity",
       "count": 4
     },
     {
       "id": "United States Space Force",
       "label": "United States Space Force",
+      "count": 4
+    },
+    {
+      "id": "Telesat",
+      "label": "Telesat",
+      "count": 4
+    },
+    {
+      "id": "Kazakh National Space Agnecy",
+      "label": "Kazakh National Space Agnecy",
+      "count": 4
+    },
+    {
+      "id": "Viasat",
+      "label": "Viasat",
+      "count": 4
+    },
+    {
+      "id": "US Air Force Space and Missile Center",
+      "label": "US Air Force Space and Missile Center",
+      "count": 4
+    },
+    {
+      "id": "DLR / Airbus",
+      "label": "DLR / Airbus",
+      "count": 4
+    },
+    {
+      "id": "Tokyo University",
+      "label": "Tokyo University",
+      "count": 4
+    },
+    {
+      "id": "Joint Stock Corp. VNIIEM",
+      "label": "Joint Stock Corp. VNIIEM",
+      "count": 4
+    },
+    {
+      "id": "China Manned Space Engineering Office",
+      "label": "China Manned Space Engineering Office",
+      "count": 4
+    },
+    {
+      "id": "US Army Space and Missile Defense Command (USASMDC)",
+      "label": "US Army Space and Missile Defense Command (USASMDC)",
+      "count": 4
+    },
+    {
+      "id": "Astro Digital",
+      "label": "Astro Digital",
+      "count": 4
+    },
+    {
+      "id": "Strategic Support Troops · State Surveying and Mapping Geographic Information Bureau",
+      "label": "Strategic Support Troops · State Surveying and Mapping Geographic Information Bureau",
+      "count": 4
+    },
+    {
+      "id": "Momentus Space",
+      "label": "Momentus Space",
+      "count": 4
+    },
+    {
+      "id": "KLEO Connect GmbH · Spacesail / Qianfan",
+      "label": "KLEO Connect GmbH · Spacesail / Qianfan",
+      "count": 4
+    },
+    {
+      "id": "Kleos Space SA",
+      "label": "Kleos Space SA",
+      "count": 4
+    },
+    {
+      "id": "EchoStar Global Australia",
+      "label": "EchoStar Global Australia",
+      "count": 4
+    },
+    {
+      "id": "Loft Orbital",
+      "label": "Loft Orbital",
+      "count": 4
+    },
+    {
+      "id": "PIESAT Information Technology Co. Ltd.",
+      "label": "PIESAT Information Technology Co. Ltd.",
+      "count": 4
+    },
+    {
+      "id": "SATLANTIS",
+      "label": "SATLANTIS",
+      "count": 4
+    },
+    {
+      "id": "Impulse Space Propulsion",
+      "label": "Impulse Space Propulsion",
+      "count": 4
+    },
+    {
+      "id": "Nara Space Tech",
+      "label": "Nara Space Tech",
+      "count": 4
+    },
+    {
+      "id": "True Anomaly Inc.",
+      "label": "True Anomaly Inc.",
+      "count": 4
+    },
+    {
+      "id": "Apex Space",
+      "label": "Apex Space",
+      "count": 4
+    },
+    {
+      "id": "CAS Satellite Tech. Group Co. Ltd. · Jigang Group",
+      "label": "CAS Satellite Tech. Group Co. Ltd. · Jigang Group",
+      "count": 4
+    },
+    {
+      "id": "Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "label": "Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "count": 4
+    },
+    {
+      "id": "Lanta Optical Transmission Intelligent Tech Co. Ltd.",
+      "label": "Lanta Optical Transmission Intelligent Tech Co. Ltd.",
+      "count": 4
+    },
+    {
+      "id": "EnduroSat Trading EOOD",
+      "label": "EnduroSat Trading EOOD",
+      "count": 4
+    },
+    {
+      "id": "Norwegian Space Agency",
+      "label": "Norwegian Space Agency",
+      "count": 4
+    },
+    {
+      "id": "AO Rateks",
+      "label": "AO Rateks",
+      "count": 4
+    },
+    {
+      "id": "Portuguese Air Force",
+      "label": "Portuguese Air Force",
+      "count": 4
+    },
+    {
+      "id": "Hellenic Space Centre · Orora Technologies GmbH",
+      "label": "Hellenic Space Centre · Orora Technologies GmbH",
+      "count": 4
+    },
+    {
+      "id": "Geospatial Intelligence and Satellite Services Agency",
+      "label": "Geospatial Intelligence and Satellite Services Agency",
+      "count": 4
+    },
+    {
+      "id": "EarthTraq Corp.",
+      "label": "EarthTraq Corp.",
+      "count": 4
+    },
+    {
+      "id": "Telenor",
+      "label": "Telenor",
+      "count": 3
+    },
+    {
+      "id": "IAI Space Communications Ltd.",
+      "label": "IAI Space Communications Ltd.",
+      "count": 3
+    },
+    {
+      "id": "Measat",
+      "label": "Measat",
+      "count": 3
+    },
+    {
+      "id": "Hispasat SA",
+      "label": "Hispasat SA",
+      "count": 3
+    },
+    {
+      "id": "Al Yah Satellite Communications Co. PrJsc",
+      "label": "Al Yah Satellite Communications Co. PrJsc",
+      "count": 3
+    },
+    {
+      "id": "Azerkosmos, Min. of Comms and IT.",
+      "label": "Azerkosmos, Min. of Comms and IT.",
+      "count": 3
+    },
+    {
+      "id": "PT Telecommunications of Indonesia",
+      "label": "PT Telecommunications of Indonesia",
+      "count": 3
+    },
+    {
+      "id": "KT Sat",
+      "label": "KT Sat",
+      "count": 3
+    },
+    {
+      "id": "US Space Force Space Systems Command",
+      "label": "US Space Force Space Systems Command",
+      "count": 3
+    },
+    {
+      "id": "National Institute of Space Research",
+      "label": "National Institute of Space Research",
+      "count": 3
+    },
+    {
+      "id": "German Aerospace Center",
+      "label": "German Aerospace Center",
+      "count": 3
+    },
+    {
+      "id": "Geo-Informatics and Space Technology Development Agency",
+      "label": "Geo-Informatics and Space Technology Development Agency",
+      "count": 3
+    },
+    {
+      "id": "Surrey Satellite Technology Ltd/Astrium",
+      "label": "Surrey Satellite Technology Ltd/Astrium",
+      "count": 3
+    },
+    {
+      "id": "Italian Defense Administration · Italian Space Agency",
+      "label": "Italian Defense Administration · Italian Space Agency",
+      "count": 3
+    },
+    {
+      "id": "Nanyang Technological University",
+      "label": "Nanyang Technological University",
+      "count": 3
+    },
+    {
+      "id": "Institute of Space and Astronautical Sci",
+      "label": "Institute of Space and Astronautical Sci",
       "count": 3
     },
     {
@@ -440,13 +1236,338 @@
       "count": 3
     },
     {
+      "id": "CONAE Tabanera Space Center",
+      "label": "CONAE Tabanera Space Center",
+      "count": 3
+    },
+    {
+      "id": "AMSAT North America  (Radio Amateur Satellite Corp)",
+      "label": "AMSAT North America  (Radio Amateur Satellite Corp)",
+      "count": 3
+    },
+    {
+      "id": "AMSAT-Germany",
+      "label": "AMSAT-Germany",
+      "count": 3
+    },
+    {
+      "id": "UTIAS Space Flight Laboratory",
+      "label": "UTIAS Space Flight Laboratory",
+      "count": 3
+    },
+    {
+      "id": "Nihon Daigaku",
+      "label": "Nihon Daigaku",
+      "count": 3
+    },
+    {
+      "id": "Innovative Solutions In Space B.V.",
+      "label": "Innovative Solutions In Space B.V.",
+      "count": 3
+    },
+    {
+      "id": "Julius-Maximilians-Universitat Wurzburg",
+      "label": "Julius-Maximilians-Universitat Wurzburg",
+      "count": 3
+    },
+    {
+      "id": "DMC International Imaging",
+      "label": "DMC International Imaging",
+      "count": 3
+    },
+    {
+      "id": "Shanghai Engineering Center for Microsatellites, SIMIT",
+      "label": "Shanghai Engineering Center for Microsatellites, SIMIT",
+      "count": 3
+    },
+    {
+      "id": "Statsat AS",
+      "label": "Statsat AS",
+      "count": 3
+    },
+    {
+      "id": "Tyvak Nanosatellite Systems LLC",
+      "label": "Tyvak Nanosatellite Systems LLC",
+      "count": 3
+    },
+    {
+      "id": "Aistech Space",
+      "label": "Aistech Space",
+      "count": 3
+    },
+    {
+      "id": "Beijing Normal University",
+      "label": "Beijing Normal University",
+      "count": 3
+    },
+    {
+      "id": "Spaceflight Industries Inc.",
+      "label": "Spaceflight Industries Inc.",
+      "count": 3
+    },
+    {
+      "id": "Cesium Astro, Inc.",
+      "label": "Cesium Astro, Inc.",
+      "count": 3
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Meishan Huantian Smart Tech Co Ltd",
+      "label": "Chang Guang Satellite Technology Ltd · Meishan Huantian Smart Tech Co Ltd",
+      "count": 3
+    },
+    {
+      "id": "AAC Microtec/Clyde Space Ltd. · Wyvern Inc.",
+      "label": "AAC Microtec/Clyde Space Ltd. · Wyvern Inc.",
+      "count": 3
+    },
+    {
+      "id": "Orbital Sidekick",
+      "label": "Orbital Sidekick",
+      "count": 3
+    },
+    {
+      "id": "Peter the Great St Petersburg Polytechnic Univ.",
+      "label": "Peter the Great St Petersburg Polytechnic Univ.",
+      "count": 3
+    },
+    {
+      "id": "OQ Technology",
+      "label": "OQ Technology",
+      "count": 3
+    },
+    {
+      "id": "Orbital Astronautics",
+      "label": "Orbital Astronautics",
+      "count": 3
+    },
+    {
+      "id": "Exotrail",
+      "label": "Exotrail",
+      "count": 3
+    },
+    {
+      "id": "Alba Orbital UG",
+      "label": "Alba Orbital UG",
+      "count": 3
+    },
+    {
+      "id": "Muon Space",
+      "label": "Muon Space",
+      "count": 3
+    },
+    {
+      "id": "Sidus Space Inc.",
+      "label": "Sidus Space Inc.",
+      "count": 3
+    },
+    {
+      "id": "C3S LLC",
+      "label": "C3S LLC",
+      "count": 3
+    },
+    {
+      "id": "NPO Lavochkin",
+      "label": "NPO Lavochkin",
+      "count": 3
+    },
+    {
+      "id": "SpaceOMID Co. LLC · Iran Space Research Institute",
+      "label": "SpaceOMID Co. LLC · Iran Space Research Institute",
+      "count": 3
+    },
+    {
+      "id": "NOVI LLC",
+      "label": "NOVI LLC",
+      "count": 3
+    },
+    {
+      "id": "Defense Research and Development Canada · UTIAS Space Flight Laboratory",
+      "label": "Defense Research and Development Canada · UTIAS Space Flight Laboratory",
+      "count": 3
+    },
+    {
+      "id": "Beijing Univ. of Posts and Telecommunications",
+      "label": "Beijing Univ. of Posts and Telecommunications",
+      "count": 3
+    },
+    {
+      "id": "Unknown Turkish satellite operator",
+      "label": "Unknown Turkish satellite operator",
+      "count": 3
+    },
+    {
+      "id": "BAE Systems Digital Intelligence (Detica) · BAE In-Space Missions",
+      "label": "BAE Systems Digital Intelligence (Detica) · BAE In-Space Missions",
+      "count": 3
+    },
+    {
+      "id": "Military University of Technology",
+      "label": "Military University of Technology",
+      "count": 3
+    },
+    {
+      "id": "WiseKey International Holding Ltd · Fossa Systems",
+      "label": "WiseKey International Holding Ltd · Fossa Systems",
+      "count": 3
+    },
+    {
+      "id": "United Arab Emirates Space Agency · UAE University NSSTC",
+      "label": "United Arab Emirates Space Agency · UAE University NSSTC",
+      "count": 3
+    },
+    {
+      "id": "NPO Applied Mechanics · Moscow Aviation Institute, Student KB Iskra",
+      "label": "NPO Applied Mechanics · Moscow Aviation Institute, Student KB Iskra",
+      "count": 3
+    },
+    {
+      "id": "University of Athens",
+      "label": "University of Athens",
+      "count": 3
+    },
+    {
+      "id": "Tron Future Tech · Taiwan Space Agency",
+      "label": "Tron Future Tech · Taiwan Space Agency",
+      "count": 3
+    },
+    {
+      "id": "University of Colorado, Boulder",
+      "label": "University of Colorado, Boulder",
+      "count": 3
+    },
+    {
+      "id": "Sierra Nevada Corp.",
+      "label": "Sierra Nevada Corp.",
+      "count": 3
+    },
+    {
+      "id": "Earth Fire Alliance",
+      "label": "Earth Fire Alliance",
+      "count": 3
+    },
+    {
+      "id": "StarRF (Xingkan Jiuzhou Tech Co Ltd) · Chang Guang Satellite Technology Ltd",
+      "label": "StarRF (Xingkan Jiuzhou Tech Co Ltd) · Chang Guang Satellite Technology Ltd",
+      "count": 3
+    },
+    {
+      "id": "Unknown Russian operator",
+      "label": "Unknown Russian operator",
+      "count": 3
+    },
+    {
+      "id": "Hughes Communications Inc.",
+      "label": "Hughes Communications Inc.",
+      "count": 2
+    },
+    {
+      "id": "SPAWAR PMW 146 Com Sat Program Office",
+      "label": "SPAWAR PMW 146 Com Sat Program Office",
+      "count": 2
+    },
+    {
+      "id": "HellasSat Consortium Ltd., OTE Group",
+      "label": "HellasSat Consortium Ltd., OTE Group",
+      "count": 2
+    },
+    {
+      "id": "Thuraya Satellite",
+      "label": "Thuraya Satellite",
+      "count": 2
+    },
+    {
+      "id": "Hisdesat Servicios Estrategicos SA",
+      "label": "Hisdesat Servicios Estrategicos SA",
+      "count": 2
+    },
+    {
+      "id": "Vietnam P&T Corp",
+      "label": "Vietnam P&T Corp",
+      "count": 2
+    },
+    {
+      "id": "National Oceanic and Atmospheric Administration",
+      "label": "National Oceanic and Atmospheric Administration",
+      "count": 2
+    },
+    {
+      "id": "Nilesat Inc",
+      "label": "Nilesat Inc",
+      "count": 2
+    },
+    {
+      "id": "Agencia Espacial Mexicana",
+      "label": "Agencia Espacial Mexicana",
+      "count": 2
+    },
+    {
+      "id": "Thaicom Public Company Ltd.",
+      "label": "Thaicom Public Company Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Asia Broadcast Satellite (Hong Kong) Ltd.",
+      "label": "Asia Broadcast Satellite (Hong Kong) Ltd.",
+      "count": 2
+    },
+    {
       "id": "Japan Meteorological Agency",
       "label": "Japan Meteorological Agency",
       "count": 2
     },
     {
-      "id": "Canadian Space Agency",
-      "label": "Canadian Space Agency",
+      "id": "Argentina Satellite Solutions",
+      "label": "Argentina Satellite Solutions",
+      "count": 2
+    },
+    {
+      "id": "NBN Co. Ltd. (nbn, National Broadband Network Co.)",
+      "label": "NBN Co. Ltd. (nbn, National Broadband Network Co.)",
+      "count": 2
+    },
+    {
+      "id": "Satelit Nusantara Tiga",
+      "label": "Satelit Nusantara Tiga",
+      "count": 2
+    },
+    {
+      "id": "German Research Inst. for Aviation and Spaceflight",
+      "label": "German Research Inst. for Aviation and Spaceflight",
+      "count": 2
+    },
+    {
+      "id": "Astranis UK Ltd · Anuvu",
+      "label": "Astranis UK Ltd · Anuvu",
+      "count": 2
+    },
+    {
+      "id": "European Meteorological Satellite Organization",
+      "label": "European Meteorological Satellite Organization",
+      "count": 2
+    },
+    {
+      "id": "Technion",
+      "label": "Technion",
+      "count": 2
+    },
+    {
+      "id": "Lembaga Penerbangan dan Antariksa Nasional/LAPAN",
+      "label": "Lembaga Penerbangan dan Antariksa Nasional/LAPAN",
+      "count": 2
+    },
+    {
+      "id": "Emirates Institution for Advanced Science and Technology",
+      "label": "Emirates Institution for Advanced Science and Technology",
+      "count": 2
+    },
+    {
+      "id": "STRC Space Technologies Research Institute",
+      "label": "STRC Space Technologies Research Institute",
+      "count": 2
+    },
+    {
+      "id": "Turkish Ministry of National Defense",
+      "label": "Turkish Ministry of National Defense",
       "count": 2
     },
     {
@@ -460,8 +1581,668 @@
       "count": 2
     },
     {
-      "id": "NASA (Smithsonian Astrophysical Observatory)",
-      "label": "NASA (Smithsonian Astrophysical Observatory)",
+      "id": "China Resources Satellite Applications Center (CRESDA) · National Institute of Space Research",
+      "label": "China Resources Satellite Applications Center (CRESDA) · National Institute of Space Research",
+      "count": 2
+    },
+    {
+      "id": "National University of Singapore",
+      "label": "National University of Singapore",
+      "count": 2
+    },
+    {
+      "id": "Graz University of Technology",
+      "label": "Graz University of Technology",
+      "count": 2
+    },
+    {
+      "id": "NPO Applied Mechanics",
+      "label": "NPO Applied Mechanics",
+      "count": 2
+    },
+    {
+      "id": "Aprize Satellite Inc.",
+      "label": "Aprize Satellite Inc.",
+      "count": 2
+    },
+    {
+      "id": "Tokyo Inst of Technology",
+      "label": "Tokyo Inst of Technology",
+      "count": 2
+    },
+    {
+      "id": "Istanbul Technical University",
+      "label": "Istanbul Technical University",
+      "count": 2
+    },
+    {
+      "id": "AMSAT-China (CAMSAT)",
+      "label": "AMSAT-China (CAMSAT)",
+      "count": 2
+    },
+    {
+      "id": "Zhejiang University",
+      "label": "Zhejiang University",
+      "count": 2
+    },
+    {
+      "id": "National Space Research Development Agency, Nigeria",
+      "label": "National Space Research Development Agency, Nigeria",
+      "count": 2
+    },
+    {
+      "id": "Bolivarian Agency for Space Activities",
+      "label": "Bolivarian Agency for Space Activities",
+      "count": 2
+    },
+    {
+      "id": "Ecuadorian Civilian Space Agency",
+      "label": "Ecuadorian Civilian Space Agency",
+      "count": 2
+    },
+    {
+      "id": "Project POPACS (Gil Moore)",
+      "label": "Project POPACS (Gil Moore)",
+      "count": 2
+    },
+    {
+      "id": "Weathernews Inc.",
+      "label": "Weathernews Inc.",
+      "count": 2
+    },
+    {
+      "id": "GomSpace",
+      "label": "GomSpace",
+      "count": 2
+    },
+    {
+      "id": "Tohoku University",
+      "label": "Tohoku University",
+      "count": 2
+    },
+    {
+      "id": "Group of Astrodynamics for the Use of Space Systems, GAUSS SrI",
+      "label": "Group of Astrodynamics for the Use of Space Systems, GAUSS SrI",
+      "count": 2
+    },
+    {
+      "id": "QB50 Consortium",
+      "label": "QB50 Consortium",
+      "count": 2
+    },
+    {
+      "id": "Canopus Systems US LLC",
+      "label": "Canopus Systems US LLC",
+      "count": 2
+    },
+    {
+      "id": "Tsinghua University",
+      "label": "Tsinghua University",
+      "count": 2
+    },
+    {
+      "id": "SRI International",
+      "label": "SRI International",
+      "count": 2
+    },
+    {
+      "id": "Royal Moroccan Armed Forces",
+      "label": "Royal Moroccan Armed Forces",
+      "count": 2
+    },
+    {
+      "id": "Telesat Canada (Loral)",
+      "label": "Telesat Canada (Loral)",
+      "count": 2
+    },
+    {
+      "id": "Wuhan University Aerospace Science and Tech Research Inst",
+      "label": "Wuhan University Aerospace Science and Tech Research Inst",
+      "count": 2
+    },
+    {
+      "id": "Kyushu Instiute of Technology",
+      "label": "Kyushu Instiute of Technology",
+      "count": 2
+    },
+    {
+      "id": "Shizuoka University",
+      "label": "Shizuoka University",
+      "count": 2
+    },
+    {
+      "id": "University of Colorado-Lab for Atmospheric and Space Physics",
+      "label": "University of Colorado-Lab for Atmospheric and Space Physics",
+      "count": 2
+    },
+    {
+      "id": "Georgia Institute of Technology",
+      "label": "Georgia Institute of Technology",
+      "count": 2
+    },
+    {
+      "id": "China Electronics Technology Group Co. Ltd.",
+      "label": "China Electronics Technology Group Co. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "General Atomics Electromagnetic System Group/Englewood",
+      "label": "General Atomics Electromagnetic System Group/Englewood",
+      "count": 2
+    },
+    {
+      "id": "Sun Yat-sen University",
+      "label": "Sun Yat-sen University",
+      "count": 2
+    },
+    {
+      "id": "Deya Innovation Research Institute · National University of Defense Technology",
+      "label": "Deya Innovation Research Institute · National University of Defense Technology",
+      "count": 2
+    },
+    {
+      "id": "Boston University",
+      "label": "Boston University",
+      "count": 2
+    },
+    {
+      "id": "Khrunichev State Research and Production Center",
+      "label": "Khrunichev State Research and Production Center",
+      "count": 2
+    },
+    {
+      "id": "Space Development Agency · Defense Advanced Research Projects Agency",
+      "label": "Space Development Agency · Defense Advanced Research Projects Agency",
+      "count": 2
+    },
+    {
+      "id": "China Changfeng Mechanics and Electronics Tech Academy  (CAS",
+      "label": "China Changfeng Mechanics and Electronics Tech Academy  (CAS",
+      "count": 2
+    },
+    {
+      "id": "OmniSpace LLC",
+      "label": "OmniSpace LLC",
+      "count": 2
+    },
+    {
+      "id": "Chosun University",
+      "label": "Chosun University",
+      "count": 2
+    },
+    {
+      "id": "Yonsei University",
+      "label": "Yonsei University",
+      "count": 2
+    },
+    {
+      "id": "Defense Science and Technology Agency · Singapore Technologies Electronics Ltd",
+      "label": "Defense Science and Technology Agency · Singapore Technologies Electronics Ltd",
+      "count": 2
+    },
+    {
+      "id": "National Aerospace Lab · Norwegian Defense Research Establishment",
+      "label": "National Aerospace Lab · Norwegian Defense Research Establishment",
+      "count": 2
+    },
+    {
+      "id": "Sharjah Academy of Astronomy, Space Science and Technology, U of Sharjah",
+      "label": "Sharjah Academy of Astronomy, Space Science and Technology, U of Sharjah",
+      "count": 2
+    },
+    {
+      "id": "Lockheed Martin Space Systems (Denver), Astronautics Operations",
+      "label": "Lockheed Martin Space Systems (Denver), Astronautics Operations",
+      "count": 2
+    },
+    {
+      "id": "Korea Astronomy and Space Science Institute",
+      "label": "Korea Astronomy and Space Science Institute",
+      "count": 2
+    },
+    {
+      "id": "NPO Mashinostroenie",
+      "label": "NPO Mashinostroenie",
+      "count": 2
+    },
+    {
+      "id": "Apogeo Space",
+      "label": "Apogeo Space",
+      "count": 2
+    },
+    {
+      "id": "Elliptic SpaceTime (Beijing) Tech Co Ltd.",
+      "label": "Elliptic SpaceTime (Beijing) Tech Co Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Shanghai Landspace Hongqing Technology Co., Ltd.",
+      "label": "Shanghai Landspace Hongqing Technology Co., Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Missile Defense Agency",
+      "label": "Missile Defense Agency",
+      "count": 2
+    },
+    {
+      "id": "Tsing Shen",
+      "label": "Tsing Shen",
+      "count": 2
+    },
+    {
+      "id": "Aurora Star Tech Co. Ltd.",
+      "label": "Aurora Star Tech Co. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Technical University of Kosice",
+      "label": "Technical University of Kosice",
+      "count": 2
+    },
+    {
+      "id": "Space Norway AS · US Space Force Space Systems Command",
+      "label": "Space Norway AS · US Space Force Space Systems Command",
+      "count": 2
+    },
+    {
+      "id": "Array Labs",
+      "label": "Array Labs",
+      "count": 2
+    },
+    {
+      "id": "Aethero Space",
+      "label": "Aethero Space",
+      "count": 2
+    },
+    {
+      "id": "Norwegian U of Science and Technology",
+      "label": "Norwegian U of Science and Technology",
+      "count": 2
+    },
+    {
+      "id": "Brazilian Air Force · ICEYE",
+      "label": "Brazilian Air Force · ICEYE",
+      "count": 2
+    },
+    {
+      "id": "Mohammed V University, Rabat",
+      "label": "Mohammed V University, Rabat",
+      "count": 2
+    },
+    {
+      "id": "Kuva Space Oy",
+      "label": "Kuva Space Oy",
+      "count": 2
+    },
+    {
+      "id": "Jitian Xingzhou Space Tech. Co. Ltd.",
+      "label": "Jitian Xingzhou Space Tech. Co. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Chinese Univ. of Hong Kong",
+      "label": "Chinese Univ. of Hong Kong",
+      "count": 2
+    },
+    {
+      "id": "Far Eastern Federal Univ.",
+      "label": "Far Eastern Federal Univ.",
+      "count": 2
+    },
+    {
+      "id": "Bronco Space, Cal Poly Pomona",
+      "label": "Bronco Space, Cal Poly Pomona",
+      "count": 2
+    },
+    {
+      "id": "Care Weather Technologies",
+      "label": "Care Weather Technologies",
+      "count": 2
+    },
+    {
+      "id": "Taiwan Space Agency · Pyras Technology Inc",
+      "label": "Taiwan Space Agency · Pyras Technology Inc",
+      "count": 2
+    },
+    {
+      "id": "ConstellR",
+      "label": "ConstellR",
+      "count": 2
+    },
+    {
+      "id": "Orora Technologies GmbH",
+      "label": "Orora Technologies GmbH",
+      "count": 2
+    },
+    {
+      "id": "U-Space",
+      "label": "U-Space",
+      "count": 2
+    },
+    {
+      "id": "ACME AtronOmatic, LLC",
+      "label": "ACME AtronOmatic, LLC",
+      "count": 2
+    },
+    {
+      "id": "University of North Dakota",
+      "label": "University of North Dakota",
+      "count": 2
+    },
+    {
+      "id": "Hubble Network Inc. · EnduroSat Trading EOOD",
+      "label": "Hubble Network Inc. · EnduroSat Trading EOOD",
+      "count": 2
+    },
+    {
+      "id": "NASA · University of Iowa (=SUI)",
+      "label": "NASA · University of Iowa (=SUI)",
+      "count": 2
+    },
+    {
+      "id": "Iranian Space Agency · Iran University of Science and Technology",
+      "label": "Iranian Space Agency · Iran University of Science and Technology",
+      "count": 2
+    },
+    {
+      "id": "PLA Academy of Military Science",
+      "label": "PLA Academy of Military Science",
+      "count": 2
+    },
+    {
+      "id": "Dhruva Space Pvt. Ltd.",
+      "label": "Dhruva Space Pvt. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Kaiyun United Information Tech Group Co Ltd.",
+      "label": "Kaiyun United Information Tech Group Co Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Tianhu Data Tech. Co. Ltd. · CAS Satellite Tech. Group Co. Ltd.",
+      "label": "Tianhu Data Tech. Co. Ltd. · CAS Satellite Tech. Group Co. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Space Lintech",
+      "label": "Space Lintech",
+      "count": 2
+    },
+    {
+      "id": "Saudi Space Agency",
+      "label": "Saudi Space Agency",
+      "count": 2
+    },
+    {
+      "id": "Libre Space Foundation · Hellenic Space Centre",
+      "label": "Libre Space Foundation · Hellenic Space Centre",
+      "count": 2
+    },
+    {
+      "id": "Auburn University · University of Alabama-Huntsville",
+      "label": "Auburn University · University of Alabama-Huntsville",
+      "count": 2
+    },
+    {
+      "id": "Taiwan Space Agency · Rapidtek Technologies Inc",
+      "label": "Taiwan Space Agency · Rapidtek Technologies Inc",
+      "count": 2
+    },
+    {
+      "id": "SpaceCoin/Space Telecommunications Inc. · Arrow Science and Technology",
+      "label": "SpaceCoin/Space Telecommunications Inc. · Arrow Science and Technology",
+      "count": 2
+    },
+    {
+      "id": "Hellenic Space Centre",
+      "label": "Hellenic Space Centre",
+      "count": 2
+    },
+    {
+      "id": "ASELSAN A.S.",
+      "label": "ASELSAN A.S.",
+      "count": 2
+    },
+    {
+      "id": "Xinghuo Chuanming (Beijing) Tech Co Ltd",
+      "label": "Xinghuo Chuanming (Beijing) Tech Co Ltd",
+      "count": 2
+    },
+    {
+      "id": "AZSPACE",
+      "label": "AZSPACE",
+      "count": 2
+    },
+    {
+      "id": "Korporatsii Roskosmos",
+      "label": "Korporatsii Roskosmos",
+      "count": 2
+    },
+    {
+      "id": "Belarus Academy of Sciences",
+      "label": "Belarus Academy of Sciences",
+      "count": 2
+    },
+    {
+      "id": "Open Cosmos/Barcelona",
+      "label": "Open Cosmos/Barcelona",
+      "count": 2
+    },
+    {
+      "id": "Beijing Joint Aerospace Tech Co. Ltd.",
+      "label": "Beijing Joint Aerospace Tech Co. Ltd.",
+      "count": 2
+    },
+    {
+      "id": "Unknown Chinese operator",
+      "label": "Unknown Chinese operator",
+      "count": 2
+    },
+    {
+      "id": "Satellite Vu",
+      "label": "Satellite Vu",
+      "count": 2
+    },
+    {
+      "id": "Office National d'Etudes et de Recherches Aerospatiales",
+      "label": "Office National d'Etudes et de Recherches Aerospatiales",
+      "count": 2
+    },
+    {
+      "id": "US Special Operations Command",
+      "label": "US Special Operations Command",
+      "count": 2
+    },
+    {
+      "id": "Science Tokyo",
+      "label": "Science Tokyo",
+      "count": 2
+    },
+    {
+      "id": "Hon Hai Technology Group (Foxconn) · National Central University - Shuanglianpo",
+      "label": "Hon Hai Technology Group (Foxconn) · National Central University - Shuanglianpo",
+      "count": 2
+    },
+    {
+      "id": "NuSpace Pte Ltd.",
+      "label": "NuSpace Pte Ltd.",
+      "count": 2
+    },
+    {
+      "id": "China Mobile Communications Group Co Ltd",
+      "label": "China Mobile Communications Group Co Ltd",
+      "count": 2
+    },
+    {
+      "id": "National Central University - Shuanglianpo",
+      "label": "National Central University - Shuanglianpo",
+      "count": 2
+    },
+    {
+      "id": "Sony Space Communications Corp.",
+      "label": "Sony Space Communications Corp.",
+      "count": 2
+    },
+    {
+      "id": "Skyroot Aerospace",
+      "label": "Skyroot Aerospace",
+      "count": 2
+    },
+    {
+      "id": "Star Vision · Oriental Starlink",
+      "label": "Star Vision · Oriental Starlink",
+      "count": 2
+    },
+    {
+      "id": "Northwestern Polytechnical University",
+      "label": "Northwestern Polytechnical University",
+      "count": 2
+    },
+    {
+      "id": "All2Space",
+      "label": "All2Space",
+      "count": 2
+    },
+    {
+      "id": "Fortastra",
+      "label": "Fortastra",
+      "count": 2
+    },
+    {
+      "id": "AMSAT-Spain · Hydra Space",
+      "label": "AMSAT-Spain · Hydra Space",
+      "count": 2
+    },
+    {
+      "id": "Ethereal Space (D)",
+      "label": "Ethereal Space (D)",
+      "count": 2
+    },
+    {
+      "id": "Singapore Technologies Electronics (Satellite Systems)",
+      "label": "Singapore Technologies Electronics (Satellite Systems)",
+      "count": 2
+    },
+    {
+      "id": "Huoyan Position Digital Intelligence Tech Service Co Ltd.",
+      "label": "Huoyan Position Digital Intelligence Tech Service Co Ltd.",
+      "count": 2
+    },
+    {
+      "id": "MDA",
+      "label": "MDA",
+      "count": 2
+    },
+    {
+      "id": "Lockheed Martin Space Communications Ventures · Lockheed Martin Intersputnik",
+      "label": "Lockheed Martin Space Communications Ventures · Lockheed Martin Intersputnik",
+      "count": 1
+    },
+    {
+      "id": "Worldspace Inc.",
+      "label": "Worldspace Inc.",
+      "count": 1
+    },
+    {
+      "id": "Mobile Broadcasting Corp · SK Telecom TU Media",
+      "label": "Mobile Broadcasting Corp · SK Telecom TU Media",
+      "count": 1
+    },
+    {
+      "id": "Shin Satellite Plc.",
+      "label": "Shin Satellite Plc.",
+      "count": 1
+    },
+    {
+      "id": "KT Corp. (Korea Telecom) · Agency for Defense Development",
+      "label": "KT Corp. (Korea Telecom) · Agency for Defense Development",
+      "count": 1
+    },
+    {
+      "id": "ICO North America",
+      "label": "ICO North America",
+      "count": 1
+    },
+    {
+      "id": "Terrestar Corp.",
+      "label": "Terrestar Corp.",
+      "count": 1
+    },
+    {
+      "id": "Regional African Satellite Comms. Organization · RASCOM Star QAF",
+      "label": "Regional African Satellite Comms. Organization · RASCOM Star QAF",
+      "count": 1
+    },
+    {
+      "id": "SkyTerra LP",
+      "label": "SkyTerra LP",
+      "count": 1
+    },
+    {
+      "id": "KT Corp. (Korea Telecom)",
+      "label": "KT Corp. (Korea Telecom)",
+      "count": 1
+    },
+    {
+      "id": "ST-2 Satellite Ventures · Singapore Telecom",
+      "label": "ST-2 Satellite Ventures · Singapore Telecom",
+      "count": 1
+    },
+    {
+      "id": "SES Satellite Leasing Ltd. (Isle of Man)",
+      "label": "SES Satellite Leasing Ltd. (Isle of Man)",
+      "count": 1
+    },
+    {
+      "id": "Nigcomsat (Nigerian Comm. Sat. Ltd, Federal Ministry of Science and Tech)",
+      "label": "Nigcomsat (Nigerian Comm. Sat. Ltd, Federal Ministry of Science and Tech)",
+      "count": 1
+    },
+    {
+      "id": "International Maritime Satellite Organization Ltd, · ESA",
+      "label": "International Maritime Satellite Organization Ltd, · ESA",
+      "count": 1
+    },
+    {
+      "id": "Es'hailsat, Qatar Satellite Company · Eutelsat SA",
+      "label": "Es'hailsat, Qatar Satellite Company · Eutelsat SA",
+      "count": 1
+    },
+    {
+      "id": "Bolivian Space Agency",
+      "label": "Bolivian Space Agency",
+      "count": 1
+    },
+    {
+      "id": "ABS Global Satellite Ltd.",
+      "label": "ABS Global Satellite Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Space Systems International - Monaco S.A.M. · Ministry of Communications of Turkmenistan",
+      "label": "Space Systems International - Monaco S.A.M. · Ministry of Communications of Turkmenistan",
+      "count": 1
+    },
+    {
+      "id": "SKY Mexico · DirecTV Latin America",
+      "label": "SKY Mexico · DirecTV Latin America",
+      "count": 1
+    },
+    {
+      "id": "National Authority for Science and Technology, Laos · China Asia Pacific Mobile Telecom. Satellite Co. (APMT)",
+      "label": "National Authority for Science and Technology, Laos · China Asia Pacific Mobile Telecom. Satellite Co. (APMT)",
+      "count": 1
+    },
+    {
+      "id": "Precision Electromechanics Factory",
+      "label": "Precision Electromechanics Factory",
+      "count": 1
+    },
+    {
+      "id": "PT Bank Rakyat Indonesia (Persero) Tbk.",
+      "label": "PT Bank Rakyat Indonesia (Persero) Tbk.",
       "count": 1
     },
     {
@@ -470,8 +2251,48 @@
       "count": 1
     },
     {
+      "id": "Brazilian Telecoms SA",
+      "label": "Brazilian Telecoms SA",
+      "count": 1
+    },
+    {
+      "id": "Bulgaria Sat AD",
+      "label": "Bulgaria Sat AD",
+      "count": 1
+    },
+    {
       "id": "NASA (Space Communications and Navigation)",
       "label": "NASA (Space Communications and Navigation)",
+      "count": 1
+    },
+    {
+      "id": "Yahsat Brasil",
+      "label": "Yahsat Brasil",
+      "count": 1
+    },
+    {
+      "id": "Bangladesh Communications Satellite Company Ltd",
+      "label": "Bangladesh Communications Satellite Company Ltd",
+      "count": 1
+    },
+    {
+      "id": "Es'hailsat, Qatar Satellite Company",
+      "label": "Es'hailsat, Qatar Satellite Company",
+      "count": 1
+    },
+    {
+      "id": "HellasSat Consortium Ltd., OTE Group · King Abdul Aziz City for Science and Technology",
+      "label": "HellasSat Consortium Ltd., OTE Group · King Abdul Aziz City for Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "PT Pasifik Satelit Nusantara",
+      "label": "PT Pasifik Satelit Nusantara",
+      "count": 1
+    },
+    {
+      "id": "AT&T/DirecTV",
+      "label": "AT&T/DirecTV",
       "count": 1
     },
     {
@@ -480,8 +2301,113 @@
       "count": 1
     },
     {
+      "id": "Agency for Defense Development · Defense Acquisition Program Administration",
+      "label": "Agency for Defense Development · Defense Acquisition Program Administration",
+      "count": 1
+    },
+    {
+      "id": "Cabinet Satellite Intelligence Center",
+      "label": "Cabinet Satellite Intelligence Center",
+      "count": 1
+    },
+    {
+      "id": "National Space Program Management",
+      "label": "National Space Program Management",
+      "count": 1
+    },
+    {
       "id": "Viasat Inc.",
       "label": "Viasat Inc.",
+      "count": 1
+    },
+    {
+      "id": "Astranis Bermuda Ltd",
+      "label": "Astranis Bermuda Ltd",
+      "count": 1
+    },
+    {
+      "id": "Gravity Space",
+      "label": "Gravity Space",
+      "count": 1
+    },
+    {
+      "id": "Echostar/Hughes Satellite Systems Corp · Echostar Corp",
+      "label": "Echostar/Hughes Satellite Systems Corp · Echostar Corp",
+      "count": 1
+    },
+    {
+      "id": "Ovzon AB",
+      "label": "Ovzon AB",
+      "count": 1
+    },
+    {
+      "id": "DSN Corporation",
+      "label": "DSN Corporation",
+      "count": 1
+    },
+    {
+      "id": "Astranis UK Ltd · Orbits Corp.",
+      "label": "Astranis UK Ltd · Orbits Corp.",
+      "count": 1
+    },
+    {
+      "id": "Space42 Plc · Thuraya Satellite",
+      "label": "Space42 Plc · Thuraya Satellite",
+      "count": 1
+    },
+    {
+      "id": "Israel Space Agency",
+      "label": "Israel Space Agency",
+      "count": 1
+    },
+    {
+      "id": "Islamic Republic of Iran Broadcasting",
+      "label": "Islamic Republic of Iran Broadcasting",
+      "count": 1
+    },
+    {
+      "id": "Federal Office of Defense Technology and Procurement",
+      "label": "Federal Office of Defense Technology and Procurement",
+      "count": 1
+    },
+    {
+      "id": "Defense Research and Development Canada · Directorate of Space Development (DSpaceD), Department of National Defense",
+      "label": "Defense Research and Development Canada · Directorate of Space Development (DSpaceD), Department of National Defense",
+      "count": 1
+    },
+    {
+      "id": "Google LLC",
+      "label": "Google LLC",
+      "count": 1
+    },
+    {
+      "id": "Centre Royal de Teledetection Spatiale",
+      "label": "Centre Royal de Teledetection Spatiale",
+      "count": 1
+    },
+    {
+      "id": "Iranian Research Organization for Science and Technology (OSIRI) · Iran Telecommunication Research Center",
+      "label": "Iranian Research Organization for Science and Technology (OSIRI) · Iran Telecommunication Research Center",
+      "count": 1
+    },
+    {
+      "id": "Deimos Space S.L.",
+      "label": "Deimos Space S.L.",
+      "count": 1
+    },
+    {
+      "id": "SRM (Sri Ramaswamy Memorial) University",
+      "label": "SRM (Sri Ramaswamy Memorial) University",
+      "count": 1
+    },
+    {
+      "id": "exactEarth Ltd.",
+      "label": "exactEarth Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Vietnam Academy of Science and Technology",
+      "label": "Vietnam Academy of Science and Technology",
       "count": 1
     },
     {
@@ -490,8 +2416,23 @@
       "count": 1
     },
     {
+      "id": "Elecnor Deimos (Castilla-La Mancha)",
+      "label": "Elecnor Deimos (Castilla-La Mancha)",
+      "count": 1
+    },
+    {
       "id": "NOAA · CNES · EUMETSAT · NASA",
       "label": "NOAA · CNES · EUMETSAT · NASA",
+      "count": 1
+    },
+    {
+      "id": "JV Ghalam LLP",
+      "label": "JV Ghalam LLP",
+      "count": 1
+    },
+    {
+      "id": "Slovenian Centre of Excellence for Space Sci. and Techs.",
+      "label": "Slovenian Centre of Excellence for Space Sci. and Techs.",
       "count": 1
     },
     {
@@ -505,18 +2446,23 @@
       "count": 1
     },
     {
+      "id": "Jianghuai Frontier Technology Collaborative Innovation Ctr · Galaxy Aerospace",
+      "label": "Jianghuai Frontier Technology Collaborative Innovation Ctr · Galaxy Aerospace",
+      "count": 1
+    },
+    {
       "id": "NASA · ESA (STScI operates science)",
       "label": "NASA · ESA (STScI operates science)",
       "count": 1
     },
     {
-      "id": "European Space Agency",
-      "label": "European Space Agency",
+      "id": "NASA (Smithsonian Astrophysical Observatory)",
+      "label": "NASA (Smithsonian Astrophysical Observatory)",
       "count": 1
     },
     {
-      "id": "NASA (Penn State University)",
-      "label": "NASA (Penn State University)",
+      "id": "European Space Agency",
+      "label": "European Space Agency",
       "count": 1
     },
     {
@@ -530,8 +2476,38 @@
       "count": 1
     },
     {
+      "id": "Canadian Space Agency · UTIAS Space Flight Laboratory",
+      "label": "Canadian Space Agency · UTIAS Space Flight Laboratory",
+      "count": 1
+    },
+    {
+      "id": "Space Research Center, Polish Academy of Sciences",
+      "label": "Space Research Center, Polish Academy of Sciences",
+      "count": 1
+    },
+    {
+      "id": "PES (People's Education Society) University",
+      "label": "PES (People's Education Society) University",
+      "count": 1
+    },
+    {
+      "id": "Institut fur Raumfahrtsysteme, Universitat Stuttgart",
+      "label": "Institut fur Raumfahrtsysteme, Universitat Stuttgart",
+      "count": 1
+    },
+    {
       "id": "NASA · Italian Space Agency (ASI)",
       "label": "NASA · Italian Space Agency (ASI)",
+      "count": 1
+    },
+    {
+      "id": "Chinese Academy of Sciences · ESA",
+      "label": "Chinese Academy of Sciences · ESA",
+      "count": 1
+    },
+    {
+      "id": "Deployables Cubed (DCubed) GmbH",
+      "label": "Deployables Cubed (DCubed) GmbH",
       "count": 1
     },
     {
@@ -540,13 +2516,23 @@
       "count": 1
     },
     {
+      "id": "RKK Energiya",
+      "label": "RKK Energiya",
+      "count": 1
+    },
+    {
       "id": "China Manned Space Agency (CMSA)",
       "label": "China Manned Space Agency (CMSA)",
       "count": 1
     },
     {
-      "id": "NOAA · NASA",
-      "label": "NOAA · NASA",
+      "id": "Champaign-Urbana Aerospace LLC",
+      "label": "Champaign-Urbana Aerospace LLC",
+      "count": 1
+    },
+    {
+      "id": "King Mongkut's University of Technology North Bangkok · Kyushu Instiute of Technology",
+      "label": "King Mongkut's University of Technology North Bangkok · Kyushu Instiute of Technology",
       "count": 1
     },
     {
@@ -555,8 +2541,8 @@
       "count": 1
     },
     {
-      "id": "Spain / Hisdesat",
-      "label": "Spain / Hisdesat",
+      "id": "US Navy / NASA (dead since 1964)",
+      "label": "US Navy / NASA (dead since 1964)",
       "count": 1
     },
     {
@@ -565,176 +2551,3005 @@
       "count": 1
     },
     {
-      "id": "US Navy / NASA (dead since 1964)",
-      "label": "US Navy / NASA (dead since 1964)",
+      "id": "US Air Force Space Systems Division · Lincoln Labs, Mass. Inst of Technology",
+      "label": "US Air Force Space Systems Division · Lincoln Labs, Mass. Inst of Technology",
+      "count": 1
+    },
+    {
+      "id": "USAF Space and Missile Systems Organization",
+      "label": "USAF Space and Missile Systems Organization",
+      "count": 1
+    },
+    {
+      "id": "National Reconnaissance Office · Naval Research Lab",
+      "label": "National Reconnaissance Office · Naval Research Lab",
+      "count": 1
+    },
+    {
+      "id": "United States Army · Lincoln Labs, Mass. Inst of Technology",
+      "label": "United States Army · Lincoln Labs, Mass. Inst of Technology",
+      "count": 1
+    },
+    {
+      "id": "University of Surrey Dept. of Electronic and Electrical Eng.",
+      "label": "University of Surrey Dept. of Electronic and Electrical Eng.",
+      "count": 1
+    },
+    {
+      "id": "National Space Development Adminstration",
+      "label": "National Space Development Adminstration",
+      "count": 1
+    },
+    {
+      "id": "AMSAT-Argentina",
+      "label": "AMSAT-Argentina",
+      "count": 1
+    },
+    {
+      "id": "Interferometrics Inc",
+      "label": "Interferometrics Inc",
+      "count": 1
+    },
+    {
+      "id": "Satellife Inc",
+      "label": "Satellife Inc",
+      "count": 1
+    },
+    {
+      "id": "Japanese Amateur Radio League",
+      "label": "Japanese Amateur Radio League",
+      "count": 1
+    },
+    {
+      "id": "Orbital Sciences Corp./Chandler",
+      "label": "Orbital Sciences Corp./Chandler",
+      "count": 1
+    },
+    {
+      "id": "Electro-Optical Systems Pty Ltd.",
+      "label": "Electro-Optical Systems Pty Ltd.",
+      "count": 1
+    },
+    {
+      "id": "ICO Global Communications (Holdings) Ltd",
+      "label": "ICO Global Communications (Holdings) Ltd",
+      "count": 1
+    },
+    {
+      "id": "US Naval Academy · US Air Force Space and Missile Center",
+      "label": "US Naval Academy · US Air Force Space and Missile Center",
+      "count": 1
+    },
+    {
+      "id": "Mozhaiskiy Military Space Academy",
+      "label": "Mozhaiskiy Military Space Academy",
+      "count": 1
+    },
+    {
+      "id": "Russian Institute for Space Device Engineering",
+      "label": "Russian Institute for Space Device Engineering",
+      "count": 1
+    },
+    {
+      "id": "General Armaments Dept. of the PLA",
+      "label": "General Armaments Dept. of the PLA",
+      "count": 1
+    },
+    {
+      "id": "Beijing Landview Mapping Information Technology Co.",
+      "label": "Beijing Landview Mapping Information Technology Co.",
+      "count": 1
+    },
+    {
+      "id": "OAO M. Reshetnev Information Satellite Systems · Rossiskaya oboronnaya sportivno-tekhnicheskaya organizatsiya",
+      "label": "OAO M. Reshetnev Information Satellite Systems · Rossiskaya oboronnaya sportivno-tekhnicheskaya organizatsiya",
+      "count": 1
+    },
+    {
+      "id": "Kagawa Daigaku (Kagawa U.)",
+      "label": "Kagawa Daigaku (Kagawa U.)",
+      "count": 1
+    },
+    {
+      "id": "Tokyo Metropolitan Coll. Aero. Eng.",
+      "label": "Tokyo Metropolitan Coll. Aero. Eng.",
+      "count": 1
+    },
+    {
+      "id": "Surrey Satellite Technology Ltd/Astrium · DMC International Imaging",
+      "label": "Surrey Satellite Technology Ltd/Astrium · DMC International Imaging",
+      "count": 1
+    },
+    {
+      "id": "Ecole Polytechnique F\\'ed\\'erale de Lausanne, Ecublens campus",
+      "label": "Ecole Polytechnique F\\'ed\\'erale de Lausanne, Ecublens campus",
+      "count": 1
+    },
+    {
+      "id": "Institute for Unmanned Space Experiment Free Flyer",
+      "label": "Institute for Unmanned Space Experiment Free Flyer",
+      "count": 1
+    },
+    {
+      "id": "Scuola Universitaria Professionale della Svizzera, Dipart. Tecn. Innovative",
+      "label": "Scuola Universitaria Professionale della Svizzera, Dipart. Tecn. Innovative",
+      "count": 1
+    },
+    {
+      "id": "Russian Space Forces",
+      "label": "Russian Space Forces",
+      "count": 1
+    },
+    {
+      "id": "Indian Institute of Technology, Kanpur",
+      "label": "Indian Institute of Technology, Kanpur",
+      "count": 1
+    },
+    {
+      "id": "Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB",
+      "label": "Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB",
+      "count": 1
+    },
+    {
+      "id": "NPO Lavochkin · Institut Kosmicheksiye Issledovaniya",
+      "label": "NPO Lavochkin · Institut Kosmicheksiye Issledovaniya",
+      "count": 1
+    },
+    {
+      "id": "University of California Berkeley",
+      "label": "University of California Berkeley",
+      "count": 1
+    },
+    {
+      "id": "Surrey Satellite Technology Ltd/Astrium · Surrey Space Centre, University of Surrey",
+      "label": "Surrey Satellite Technology Ltd/Astrium · Surrey Space Centre, University of Surrey",
+      "count": 1
+    },
+    {
+      "id": "Cape Peninsula University of Technology, Belleville Campus",
+      "label": "Cape Peninsula University of Technology, Belleville Campus",
+      "count": 1
+    },
+    {
+      "id": "Ministry of Science Technology and Productive Innovation",
+      "label": "Ministry of Science Technology and Productive Innovation",
+      "count": 1
+    },
+    {
+      "id": "AMSAT-NL · AMSAT-UK",
+      "label": "AMSAT-NL · AMSAT-UK",
+      "count": 1
+    },
+    {
+      "id": "US Air Force Institute of Technology, Wright-Patterson AFB",
+      "label": "US Air Force Institute of Technology, Wright-Patterson AFB",
+      "count": 1
+    },
+    {
+      "id": "University of Michigan · NASA",
+      "label": "University of Michigan · NASA",
+      "count": 1
+    },
+    {
+      "id": "Wakayama University",
+      "label": "Wakayama University",
+      "count": 1
+    },
+    {
+      "id": "National Inst. Communications Tech., Kashima Space Research",
+      "label": "National Inst. Communications Tech., Kashima Space Research",
+      "count": 1
+    },
+    {
+      "id": "Satellogic S.A.",
+      "label": "Satellogic S.A.",
+      "count": 1
+    },
+    {
+      "id": "INPE Southern Regional Space Center · Federal University of Santa Maria",
+      "label": "INPE Southern Regional Space Center · Federal University of Santa Maria",
+      "count": 1
+    },
+    {
+      "id": "Technical University of Denmark",
+      "label": "Technical University of Denmark",
+      "count": 1
+    },
+    {
+      "id": "Kyiv Polytechnic Institute",
+      "label": "Kyiv Polytechnic Institute",
+      "count": 1
+    },
+    {
+      "id": "Universita di Roma la Sapienaza (Scoula di Ingengneria Aerospaziale) · Ministry of Science and Technology",
+      "label": "Universita di Roma la Sapienaza (Scoula di Ingengneria Aerospaziale) · Ministry of Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "Dauria Aerospace",
+      "label": "Dauria Aerospace",
+      "count": 1
+    },
+    {
+      "id": "UK Space Agency",
+      "label": "UK Space Agency",
+      "count": 1
+    },
+    {
+      "id": "Technology Strategy Board, Dept. for Business, Innovation and Skills",
+      "label": "Technology Strategy Board, Dept. for Business, Innovation and Skills",
+      "count": 1
+    },
+    {
+      "id": "Salish Kootenai College",
+      "label": "Salish Kootenai College",
+      "count": 1
+    },
+    {
+      "id": "National Satellite Meteorological Center",
+      "label": "National Satellite Meteorological Center",
+      "count": 1
+    },
+    {
+      "id": "Ministry of Defense of Peru",
+      "label": "Ministry of Defense of Peru",
+      "count": 1
+    },
+    {
+      "id": "Guangdong Aerospace Tech Co Ltd.",
+      "label": "Guangdong Aerospace Tech Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "US Air Force Research Laboratories/RV (Space Vehicles Directorate) · California Polytechnic State University",
+      "label": "US Air Force Research Laboratories/RV (Space Vehicles Directorate) · California Polytechnic State University",
+      "count": 1
+    },
+    {
+      "id": "Shanghai Engineering Center for Microsatellites, SIMIT · National Satellite Meteorological Center",
+      "label": "Shanghai Engineering Center for Microsatellites, SIMIT · National Satellite Meteorological Center",
+      "count": 1
+    },
+    {
+      "id": "Northwest Nazarene University",
+      "label": "Northwest Nazarene University",
+      "count": 1
+    },
+    {
+      "id": "AMSAT North America  (Radio Amateur Satellite Corp) · Vanderbilt University",
+      "label": "AMSAT North America  (Radio Amateur Satellite Corp) · Vanderbilt University",
+      "count": 1
+    },
+    {
+      "id": "Spain / Hisdesat",
+      "label": "Spain / Hisdesat",
+      "count": 1
+    },
+    {
+      "id": "Ministry of Natural Resources · National Space Research Center",
+      "label": "Ministry of Natural Resources · National Space Research Center",
+      "count": 1
+    },
+    {
+      "id": "Department of Science and Technology · U. of the Phillipines Diliman",
+      "label": "Department of Science and Technology · U. of the Phillipines Diliman",
+      "count": 1
+    },
+    {
+      "id": "Aichi University of Technology",
+      "label": "Aichi University of Technology",
+      "count": 1
+    },
+    {
+      "id": "Sirion Global Pty Ltd. · Helios Wire",
+      "label": "Sirion Global Pty Ltd. · Helios Wire",
+      "count": 1
+    },
+    {
+      "id": "Instituto Tecnologico de Aeronautica",
+      "label": "Instituto Tecnologico de Aeronautica",
+      "count": 1
+    },
+    {
+      "id": "OHB-I (Compagnia Generale per lo Spazio)",
+      "label": "OHB-I (Compagnia Generale per lo Spazio)",
+      "count": 1
+    },
+    {
+      "id": "Aurora Insight Inc. · SpaceQuest",
+      "label": "Aurora Insight Inc. · SpaceQuest",
+      "count": 1
+    },
+    {
+      "id": "Jordan University of Science and Technology",
+      "label": "Jordan University of Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "US Coast Guard Research and Development Center · US Department of Homeland Security, Science and Technology Directorate",
+      "label": "US Coast Guard Research and Development Center · US Department of Homeland Security, Science and Technology Directorate",
+      "count": 1
+    },
+    {
+      "id": "University of North Carolina, Wilmington · Gordon and Betty Moore Foundation",
+      "label": "University of North Carolina, Wilmington · Gordon and Betty Moore Foundation",
+      "count": 1
+    },
+    {
+      "id": "China Aerospace Science and Industry Corp.",
+      "label": "China Aerospace Science and Industry Corp.",
+      "count": 1
+    },
+    {
+      "id": "Shenzhen Hangtian DongFangHong Weixing Yidong Tongxin YG",
+      "label": "Shenzhen Hangtian DongFangHong Weixing Yidong Tongxin YG",
+      "count": 1
+    },
+    {
+      "id": "Tao Zhixing Education Foundation · Guodian HiTech Technology Co Ltd.",
+      "label": "Tao Zhixing Education Foundation · Guodian HiTech Technology Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "National Space Science Center",
+      "label": "National Space Science Center",
+      "count": 1
+    },
+    {
+      "id": "Shanghai ASES Spaceflight Technology Co. Ltd.",
+      "label": "Shanghai ASES Spaceflight Technology Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Hera Systems Inc.",
+      "label": "Hera Systems Inc.",
+      "count": 1
+    },
+    {
+      "id": "GHZ-NHK BDS Agricultural Tech. Co. · Xi'an zhongke tianta keji gufen YG",
+      "label": "GHZ-NHK BDS Agricultural Tech. Co. · Xi'an zhongke tianta keji gufen YG",
+      "count": 1
+    },
+    {
+      "id": "Ethiopian Space Science and Technology Institute",
+      "label": "Ethiopian Space Science and Technology Institute",
+      "count": 1
+    },
+    {
+      "id": "Federal University of Santa Catarina",
+      "label": "Federal University of Santa Catarina",
+      "count": 1
+    },
+    {
+      "id": "Tianlian Measurement and Control Technology Co. Ltd. · China Sat space remote sensing (Jiangsu) SatTech Co Ltd",
+      "label": "Tianlian Measurement and Control Technology Co. Ltd. · China Sat space remote sensing (Jiangsu) SatTech Co Ltd",
+      "count": 1
+    },
+    {
+      "id": "Royal Australian Air Force · University of New South Wales Center for Space Eng. Research",
+      "label": "Royal Australian Air Force · University of New South Wales Center for Space Eng. Research",
+      "count": 1
+    },
+    {
+      "id": "PointView Tech LLC",
+      "label": "PointView Tech LLC",
+      "count": 1
+    },
+    {
+      "id": "NanoAvionics",
+      "label": "NanoAvionics",
+      "count": 1
+    },
+    {
+      "id": "TriSept Corporation",
+      "label": "TriSept Corporation",
+      "count": 1
+    },
+    {
+      "id": "United Arab Emirates Armed Forces",
+      "label": "United Arab Emirates Armed Forces",
+      "count": 1
+    },
+    {
+      "id": "OHB (Orbital Hochtechnologie Bremen System GmbH) · Spacesail / Qianfan",
+      "label": "OHB (Orbital Hochtechnologie Bremen System GmbH) · Spacesail / Qianfan",
+      "count": 1
+    },
+    {
+      "id": "AXELSPACE Corporation · Fukui Prefecture",
+      "label": "AXELSPACE Corporation · Fukui Prefecture",
+      "count": 1
+    },
+    {
+      "id": "Aurora Insight Inc. · NanoAvionics",
+      "label": "Aurora Insight Inc. · NanoAvionics",
+      "count": 1
+    },
+    {
+      "id": "Tyvak International · Eutelsat SA",
+      "label": "Tyvak International · Eutelsat SA",
+      "count": 1
+    },
+    {
+      "id": "Tyvak Nanosatellite Systems LLC · Lawrence Livermore National Lab",
+      "label": "Tyvak Nanosatellite Systems LLC · Lawrence Livermore National Lab",
+      "count": 1
+    },
+    {
+      "id": "Astro Digital · Orbit Fab",
+      "label": "Astro Digital · Orbit Fab",
+      "count": 1
+    },
+    {
+      "id": "Nanjing University · Shanghai Academy of Space Technology (CASC 8th Acad)",
+      "label": "Nanjing University · Shanghai Academy of Space Technology (CASC 8th Acad)",
+      "count": 1
+    },
+    {
+      "id": "Shanghai Inst. of Satellite Engineering (509 Res.Inst.)",
+      "label": "Shanghai Inst. of Satellite Engineering (509 Res.Inst.)",
+      "count": 1
+    },
+    {
+      "id": "Teikyo Scientific University",
+      "label": "Teikyo Scientific University",
+      "count": 1
+    },
+    {
+      "id": "MHI Guidance and Propulsion (Meiyo)",
+      "label": "MHI Guidance and Propulsion (Meiyo)",
+      "count": 1
+    },
+    {
+      "id": "Tokyo Inst of Technology · Tohoku University",
+      "label": "Tokyo Inst of Technology · Tohoku University",
+      "count": 1
+    },
+    {
+      "id": "Kawasaki Heavy Industries Aerospace Co.",
+      "label": "Kawasaki Heavy Industries Aerospace Co.",
+      "count": 1
+    },
+    {
+      "id": "Kochi Technical College",
+      "label": "Kochi Technical College",
+      "count": 1
+    },
+    {
+      "id": "Sen Corporation Ltd",
+      "label": "Sen Corporation Ltd",
+      "count": 1
+    },
+    {
+      "id": "Norwegian Defense Research Establishment",
+      "label": "Norwegian Defense Research Establishment",
+      "count": 1
+    },
+    {
+      "id": "Iranian Space Agency · Bonyan Danesh Shargh",
+      "label": "Iranian Space Agency · Bonyan Danesh Shargh",
+      "count": 1
+    },
+    {
+      "id": "Boeing Space Systems (HB) · Spaceflight Industries Inc.",
+      "label": "Boeing Space Systems (HB) · Spaceflight Industries Inc.",
+      "count": 1
+    },
+    {
+      "id": "Russian Aviation and Space Agency",
+      "label": "Russian Aviation and Space Agency",
+      "count": 1
+    },
+    {
+      "id": "Swedish National Space Board",
+      "label": "Swedish National Space Board",
+      "count": 1
+    },
+    {
+      "id": "Scanway S.A.",
+      "label": "Scanway S.A.",
+      "count": 1
+    },
+    {
+      "id": "EOS Data Analytics",
+      "label": "EOS Data Analytics",
+      "count": 1
+    },
+    {
+      "id": "Kuwait University",
+      "label": "Kuwait University",
+      "count": 1
+    },
+    {
+      "id": "AgilSpace",
+      "label": "AgilSpace",
+      "count": 1
+    },
+    {
+      "id": "Kairo Space",
+      "label": "Kairo Space",
+      "count": 1
+    },
+    {
+      "id": "JUSTEK Inc.",
+      "label": "JUSTEK Inc.",
+      "count": 1
+    },
+    {
+      "id": "Lumir Inc.",
+      "label": "Lumir Inc.",
+      "count": 1
+    },
+    {
+      "id": "Fucheng Satellite Factory",
+      "label": "Fucheng Satellite Factory",
+      "count": 1
+    },
+    {
+      "id": "Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "label": "Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "ImageSat International N.V. · Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB",
+      "label": "ImageSat International N.V. · Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB",
+      "count": 1
+    },
+    {
+      "id": "Launcher Inc.",
+      "label": "Launcher Inc.",
+      "count": 1
+    },
+    {
+      "id": "Azista BST Aerospace Pvt. Ltd.",
+      "label": "Azista BST Aerospace Pvt. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Aerospace (Xinjiang) Sci Tech Research Inst. Co. Ltd.",
+      "label": "Chang Guang Satellite Technology Ltd · Aerospace (Xinjiang) Sci Tech Research Inst. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Siberian State Aerospace University",
+      "label": "Siberian State Aerospace University",
+      "count": 1
+    },
+    {
+      "id": "Podol'sk School No. 29",
+      "label": "Podol'sk School No. 29",
+      "count": 1
+    },
+    {
+      "id": "QSpace Technologies (Skolkovo) · National Univ. of Science and Tech. MISiS",
+      "label": "QSpace Technologies (Skolkovo) · National Univ. of Science and Tech. MISiS",
+      "count": 1
+    },
+    {
+      "id": "Kuban State Technical University",
+      "label": "Kuban State Technical University",
+      "count": 1
+    },
+    {
+      "id": "Belarusian State Univesity",
+      "label": "Belarusian State Univesity",
+      "count": 1
+    },
+    {
+      "id": "Higher School of Economics",
+      "label": "Higher School of Economics",
+      "count": 1
+    },
+    {
+      "id": "A.A. Kadyrov Chechen State University",
+      "label": "A.A. Kadyrov Chechen State University",
+      "count": 1
+    },
+    {
+      "id": "BG Optics",
+      "label": "BG Optics",
+      "count": 1
+    },
+    {
+      "id": "VIZARD LLC · OOO New Intellectual Systems",
+      "label": "VIZARD LLC · OOO New Intellectual Systems",
+      "count": 1
+    },
+    {
+      "id": "Angkasa-X",
+      "label": "Angkasa-X",
+      "count": 1
+    },
+    {
+      "id": "Tyumen State University",
+      "label": "Tyumen State University",
+      "count": 1
+    },
+    {
+      "id": "Kuzbass State Technical University",
+      "label": "Kuzbass State Technical University",
+      "count": 1
+    },
+    {
+      "id": "C-Space",
+      "label": "C-Space",
+      "count": 1
+    },
+    {
+      "id": "Beijing Sixiang Aishu Keji YG",
+      "label": "Beijing Sixiang Aishu Keji YG",
+      "count": 1
+    },
+    {
+      "id": "Star Vision · Henan Polytechnic University",
+      "label": "Star Vision · Henan Polytechnic University",
+      "count": 1
+    },
+    {
+      "id": "Xi'an Aerospace Investment Co Ltd.",
+      "label": "Xi'an Aerospace Investment Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Open Cosmos/Barcelona · Regional Govt. of Andulusia",
+      "label": "Open Cosmos/Barcelona · Regional Govt. of Andulusia",
+      "count": 1
+    },
+    {
+      "id": "Quantum Generative Materials LLC",
+      "label": "Quantum Generative Materials LLC",
+      "count": 1
+    },
+    {
+      "id": "United States Air Force Academy",
+      "label": "United States Air Force Academy",
+      "count": 1
+    },
+    {
+      "id": "Promethee Earth Intelligence",
+      "label": "Promethee Earth Intelligence",
+      "count": 1
+    },
+    {
+      "id": "Outpost Technologies",
+      "label": "Outpost Technologies",
+      "count": 1
+    },
+    {
+      "id": "Korea (Choson), Democratic People's Republic of",
+      "label": "Korea (Choson), Democratic People's Republic of",
+      "count": 1
+    },
+    {
+      "id": "Kanazawa University",
+      "label": "Kanazawa University",
+      "count": 1
+    },
+    {
+      "id": "SITAEL SpA.",
+      "label": "SITAEL SpA.",
+      "count": 1
+    },
+    {
+      "id": "Hanwha Corporation",
+      "label": "Hanwha Corporation",
+      "count": 1
+    },
+    {
+      "id": "Zhiyi Aerospace (Beijing) Technology Co. Ltd · Tianlian Measurement and Control Technology Co. Ltd.",
+      "label": "Zhiyi Aerospace (Beijing) Technology Co. Ltd · Tianlian Measurement and Control Technology Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Instituto de Astrofiscia de Canarias (IAC)",
+      "label": "Instituto de Astrofiscia de Canarias (IAC)",
+      "count": 1
+    },
+    {
+      "id": "Micro-Nano Star Space Technology Co. Ltd. · Stilsoft",
+      "label": "Micro-Nano Star Space Technology Co. Ltd. · Stilsoft",
+      "count": 1
+    },
+    {
+      "id": "Land and Sea Space (Yantai) Info. Tech. Co. Ltd. · Oriental Spaceport (Shandong) Development Group Co., Ltd.,",
+      "label": "Land and Sea Space (Yantai) Info. Tech. Co. Ltd. · Oriental Spaceport (Shandong) Development Group Co., Ltd.,",
+      "count": 1
+    },
+    {
+      "id": "Jinan Zhixing Space Tech Co Ltd.",
+      "label": "Jinan Zhixing Space Tech Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Canon Electronics Ltd.",
+      "label": "Canon Electronics Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Japan Space Systems",
+      "label": "Japan Space Systems",
+      "count": 1
+    },
+    {
+      "id": "AAC Microtec/Clyde Space Ltd. · AAC Clyde Space AB",
+      "label": "AAC Microtec/Clyde Space Ltd. · AAC Clyde Space AB",
+      "count": 1
+    },
+    {
+      "id": "US Space Force Space Systems Command · Orion Space Solutions",
+      "label": "US Space Force Space Systems Command · Orion Space Solutions",
+      "count": 1
+    },
+    {
+      "id": "CONTEC Corp.",
+      "label": "CONTEC Corp.",
+      "count": 1
+    },
+    {
+      "id": "Space Machines Co.",
+      "label": "Space Machines Co.",
+      "count": 1
+    },
+    {
+      "id": "Atomos Space",
+      "label": "Atomos Space",
+      "count": 1
+    },
+    {
+      "id": "Open Cosmos Ltd.",
+      "label": "Open Cosmos Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Tata Advanced Systems Ltd",
+      "label": "Tata Advanced Systems Ltd",
+      "count": 1
+    },
+    {
+      "id": "Yuncheng Satellite Tech Co Ltd. · Nanjing Xinda Sat. Applications Research Inst.",
+      "label": "Yuncheng Satellite Tech Co Ltd. · Nanjing Xinda Sat. Applications Research Inst.",
+      "count": 1
+    },
+    {
+      "id": "Mumei Star Technology",
+      "label": "Mumei Star Technology",
+      "count": 1
+    },
+    {
+      "id": "China Aerospace Science and Technology Corp. (CASC) · National Space Research Center",
+      "label": "China Aerospace Science and Technology Corp. (CASC) · National Space Research Center",
+      "count": 1
+    },
+    {
+      "id": "Instituto Superior Tecnico, Lisboa",
+      "label": "Instituto Superior Tecnico, Lisboa",
+      "count": 1
+    },
+    {
+      "id": "Planetary Transportation Systems GmbH",
+      "label": "Planetary Transportation Systems GmbH",
+      "count": 1
+    },
+    {
+      "id": "Montpellier University",
+      "label": "Montpellier University",
+      "count": 1
+    },
+    {
+      "id": "Unknown US manufacturer (classified satellite)",
+      "label": "Unknown US manufacturer (classified satellite)",
+      "count": 1
+    },
+    {
+      "id": "University of Sydney",
+      "label": "University of Sydney",
+      "count": 1
+    },
+    {
+      "id": "Open Cosmos Ltd. · ESA",
+      "label": "Open Cosmos Ltd. · ESA",
+      "count": 1
+    },
+    {
+      "id": "United Kingdom Space Command",
+      "label": "United Kingdom Space Command",
+      "count": 1
+    },
+    {
+      "id": "Loft Orbital · Hydrosat",
+      "label": "Loft Orbital · Hydrosat",
+      "count": 1
+    },
+    {
+      "id": "AVS Added Value Solutions",
+      "label": "AVS Added Value Solutions",
+      "count": 1
+    },
+    {
+      "id": "Ministry of Communication and Informatics",
+      "label": "Ministry of Communication and Informatics",
+      "count": 1
+    },
+    {
+      "id": "Portland State Aerospace Society, Portland State University",
+      "label": "Portland State Aerospace Society, Portland State University",
+      "count": 1
+    },
+    {
+      "id": "University of Sydney · University of New South Wales Center for Space Eng. Research",
+      "label": "University of Sydney · University of New South Wales Center for Space Eng. Research",
+      "count": 1
+    },
+    {
+      "id": "Fraunhofer Institute for High-Speed Dynamics, EMI",
+      "label": "Fraunhofer Institute for High-Speed Dynamics, EMI",
+      "count": 1
+    },
+    {
+      "id": "Lemu Earth",
+      "label": "Lemu Earth",
+      "count": 1
+    },
+    {
+      "id": "ICEYE US · ICEYE",
+      "label": "ICEYE US · ICEYE",
+      "count": 1
+    },
+    {
+      "id": "SmartSat Cooperative Research Centre",
+      "label": "SmartSat Cooperative Research Centre",
+      "count": 1
+    },
+    {
+      "id": "NASA · Terran Orbital",
+      "label": "NASA · Terran Orbital",
+      "count": 1
+    },
+    {
+      "id": "Geely Satellite Super Factory",
+      "label": "Geely Satellite Super Factory",
+      "count": 1
+    },
+    {
+      "id": "Xiamen Tianwei Technology Co. Ltd.",
+      "label": "Xiamen Tianwei Technology Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Iran Electronics Industries · Iranian Space Agency",
+      "label": "Iran Electronics Industries · Iranian Space Agency",
+      "count": 1
+    },
+    {
+      "id": "Russian Ministry of Defense",
+      "label": "Russian Ministry of Defense",
+      "count": 1
+    },
+    {
+      "id": "Zhangye Constellation Space Tech. Co. Ltd.",
+      "label": "Zhangye Constellation Space Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "MGU-Standard Company",
+      "label": "MGU-Standard Company",
+      "count": 1
+    },
+    {
+      "id": "Bonch-Bruevich Saint Petersburg State U. of Telecom.",
+      "label": "Bonch-Bruevich Saint Petersburg State U. of Telecom.",
+      "count": 1
+    },
+    {
+      "id": "Moscow State Secondary General School 2086 · Sitronics Group",
+      "label": "Moscow State Secondary General School 2086 · Sitronics Group",
+      "count": 1
+    },
+    {
+      "id": "Moscow Tech. Univ. of Communications and Informatics",
+      "label": "Moscow Tech. Univ. of Communications and Informatics",
+      "count": 1
+    },
+    {
+      "id": "Amur State University · Harbin Institute of Technology",
+      "label": "Amur State University · Harbin Institute of Technology",
+      "count": 1
+    },
+    {
+      "id": "Southwest State University",
+      "label": "Southwest State University",
+      "count": 1
+    },
+    {
+      "id": "CAS Satellite Tech. Group Co. Ltd. · Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "label": "CAS Satellite Tech. Group Co. Ltd. · Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Sultan Qaboos University · Star Vision",
+      "label": "Sultan Qaboos University · Star Vision",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Institute of Software, Chinese Academy of Sciences",
+      "label": "Chang Guang Satellite Technology Ltd · Institute of Software, Chinese Academy of Sciences",
+      "count": 1
+    },
+    {
+      "id": "Tianlian Measurement and Control Technology Co. Ltd. · Beijing Joint Aerospace Tech Co. Ltd.",
+      "label": "Tianlian Measurement and Control Technology Co. Ltd. · Beijing Joint Aerospace Tech Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Interstellar Cloud Network Co.",
+      "label": "Interstellar Cloud Network Co.",
+      "count": 1
+    },
+    {
+      "id": "Think Orbital",
+      "label": "Think Orbital",
+      "count": 1
+    },
+    {
+      "id": "GITAI USA Inc.",
+      "label": "GITAI USA Inc.",
+      "count": 1
+    },
+    {
+      "id": "Lasar Team",
+      "label": "Lasar Team",
+      "count": 1
+    },
+    {
+      "id": "CroCube Team",
+      "label": "CroCube Team",
+      "count": 1
+    },
+    {
+      "id": "Xplore, Inc.",
+      "label": "Xplore, Inc.",
+      "count": 1
+    },
+    {
+      "id": "SpaceCoin/Space Telecommunications Inc.",
+      "label": "SpaceCoin/Space Telecommunications Inc.",
+      "count": 1
+    },
+    {
+      "id": "Space Inventor A/S · ESA",
+      "label": "Space Inventor A/S · ESA",
+      "count": 1
+    },
+    {
+      "id": "Absolut Sensing · NanoAvionics",
+      "label": "Absolut Sensing · NanoAvionics",
+      "count": 1
+    },
+    {
+      "id": "Inversion Space Co.",
+      "label": "Inversion Space Co.",
+      "count": 1
+    },
+    {
+      "id": "Media Broadcast Satellite GmbH (MBS) · Reflex Aerospace",
+      "label": "Media Broadcast Satellite GmbH (MBS) · Reflex Aerospace",
+      "count": 1
+    },
+    {
+      "id": "Uzma Engineering Sdn. Bhd. · URUGUS S.A., Satellogic S.A., Montevideo satellite factory",
+      "label": "Uzma Engineering Sdn. Bhd. · URUGUS S.A., Satellogic S.A., Montevideo satellite factory",
+      "count": 1
+    },
+    {
+      "id": "Air Force University (Jaa Fazayia)",
+      "label": "Air Force University (Jaa Fazayia)",
+      "count": 1
+    },
+    {
+      "id": "TRL Space",
+      "label": "TRL Space",
+      "count": 1
+    },
+    {
+      "id": "Hello Space Systems Teknoloji A.S.",
+      "label": "Hello Space Systems Teknoloji A.S.",
+      "count": 1
+    },
+    {
+      "id": "Seiren Co. Ltd.",
+      "label": "Seiren Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Almagest IOM Ltd. · XDLINX Space Labs",
+      "label": "Almagest IOM Ltd. · XDLINX Space Labs",
+      "count": 1
+    },
+    {
+      "id": "SatRevolution S.A. · TelePIX Co. Ltd.",
+      "label": "SatRevolution S.A. · TelePIX Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Universite du Luxembourg",
+      "label": "Universite du Luxembourg",
+      "count": 1
+    },
+    {
+      "id": "CrunchLabs",
+      "label": "CrunchLabs",
+      "count": 1
+    },
+    {
+      "id": "Hangzhou Dianzi University",
+      "label": "Hangzhou Dianzi University",
+      "count": 1
+    },
+    {
+      "id": "Tianlian Measurement and Control Technology Co. Ltd. · Final Frontier (Shandong) Aerospace Tech. Co. Ltd.",
+      "label": "Tianlian Measurement and Control Technology Co. Ltd. · Final Frontier (Shandong) Aerospace Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Korea Testing Laboratory",
+      "label": "Korea Testing Laboratory",
+      "count": 1
+    },
+    {
+      "id": "NUS High School",
+      "label": "NUS High School",
+      "count": 1
+    },
+    {
+      "id": "Botswana International University of Science and Technology",
+      "label": "Botswana International University of Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "Georgia Institute of Technology · Defense Advanced Research Projects Agency",
+      "label": "Georgia Institute of Technology · Defense Advanced Research Projects Agency",
+      "count": 1
+    },
+    {
+      "id": "Turion Space",
+      "label": "Turion Space",
+      "count": 1
+    },
+    {
+      "id": "SatRec Initiative",
+      "label": "SatRec Initiative",
+      "count": 1
+    },
+    {
+      "id": "MITRE Corporation",
+      "label": "MITRE Corporation",
+      "count": 1
+    },
+    {
+      "id": "Vestigo Aerospace · Astro Digital",
+      "label": "Vestigo Aerospace · Astro Digital",
+      "count": 1
+    },
+    {
+      "id": "Rogue Space Systems Corp.",
+      "label": "Rogue Space Systems Corp.",
+      "count": 1
+    },
+    {
+      "id": "Orbital Astronautics · Liftero",
+      "label": "Orbital Astronautics · Liftero",
+      "count": 1
+    },
+    {
+      "id": "National Space Science Agency",
+      "label": "National Space Science Agency",
+      "count": 1
+    },
+    {
+      "id": "Hex20Labs India Pvt Ltd.",
+      "label": "Hex20Labs India Pvt Ltd.",
+      "count": 1
+    },
+    {
+      "id": "University of New South Wales Center for Space Eng. Research · Defense Science and Technology Organization, Weapons Sys Div.",
+      "label": "University of New South Wales Center for Space Eng. Research · Defense Science and Technology Organization, Weapons Sys Div.",
+      "count": 1
+    },
+    {
+      "id": "Aeronomy Service, CNRS",
+      "label": "Aeronomy Service, CNRS",
+      "count": 1
+    },
+    {
+      "id": "China University of Geosciences (Wuhan) · Zhejiang Provincial Geological Institute",
+      "label": "China University of Geosciences (Wuhan) · Zhejiang Provincial Geological Institute",
+      "count": 1
+    },
+    {
+      "id": "Southern U. of Science and Technology · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "label": "Southern U. of Science and Technology · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Nanchang Hangkong (Aeronautics) Univ. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "label": "Nanchang Hangkong (Aeronautics) Univ. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Zhangye Constellation Space Tech. Co. Ltd. · Nanchang Hangkong (Aeronautics) Univ.",
+      "label": "Zhangye Constellation Space Tech. Co. Ltd. · Nanchang Hangkong (Aeronautics) Univ.",
+      "count": 1
+    },
+    {
+      "id": "Zhongke Xingrui (Starwiz)",
+      "label": "Zhongke Xingrui (Starwiz)",
+      "count": 1
+    },
+    {
+      "id": "Guoyu Zhilian Aerospace Tech Co.",
+      "label": "Guoyu Zhilian Aerospace Tech Co.",
+      "count": 1
+    },
+    {
+      "id": "Beijing Future Aerospace Sci Tech Research Inst Co Ltd · Tarim University",
+      "label": "Beijing Future Aerospace Sci Tech Research Inst Co Ltd · Tarim University",
+      "count": 1
+    },
+    {
+      "id": "Solomon Kilohertz LLC · Good Ancestor Foundation",
+      "label": "Solomon Kilohertz LLC · Good Ancestor Foundation",
+      "count": 1
+    },
+    {
+      "id": "Democritus University of Thrace",
+      "label": "Democritus University of Thrace",
+      "count": 1
+    },
+    {
+      "id": "Indonesian Defense University",
+      "label": "Indonesian Defense University",
+      "count": 1
+    },
+    {
+      "id": "Te Punaha Atea Space Institute, University of Auckland",
+      "label": "Te Punaha Atea Space Institute, University of Auckland",
+      "count": 1
+    },
+    {
+      "id": "WiseKey International Holding Ltd",
+      "label": "WiseKey International Holding Ltd",
+      "count": 1
+    },
+    {
+      "id": "Starfish Space",
+      "label": "Starfish Space",
+      "count": 1
+    },
+    {
+      "id": "Startical S.L.",
+      "label": "Startical S.L.",
+      "count": 1
+    },
+    {
+      "id": "Gilmour Space Technologies",
+      "label": "Gilmour Space Technologies",
+      "count": 1
+    },
+    {
+      "id": "Space Development Agency · York Space Systems",
+      "label": "Space Development Agency · York Space Systems",
+      "count": 1
+    },
+    {
+      "id": "Space Forge",
+      "label": "Space Forge",
+      "count": 1
+    },
+    {
+      "id": "Alen Space",
+      "label": "Alen Space",
+      "count": 1
+    },
+    {
+      "id": "Galaxia Mission Systems",
+      "label": "Galaxia Mission Systems",
+      "count": 1
+    },
+    {
+      "id": "German Research Inst. for Aviation and Spaceflight · NanoAvionics",
+      "label": "German Research Inst. for Aviation and Spaceflight · NanoAvionics",
+      "count": 1
+    },
+    {
+      "id": "University of California Berkeley · NASA",
+      "label": "University of California Berkeley · NASA",
+      "count": 1
+    },
+    {
+      "id": "TrustPoint, Inc.",
+      "label": "TrustPoint, Inc.",
+      "count": 1
+    },
+    {
+      "id": "Hydrosat",
+      "label": "Hydrosat",
+      "count": 1
+    },
+    {
+      "id": "Defense Acquisition and Logistics Organization · Defense Materiel Adminstration",
+      "label": "Defense Acquisition and Logistics Organization · Defense Materiel Adminstration",
+      "count": 1
+    },
+    {
+      "id": "Satoro Space",
+      "label": "Satoro Space",
+      "count": 1
+    },
+    {
+      "id": "Central Sci. Res. Inst. for Chemistry and Mechanics",
+      "label": "Central Sci. Res. Inst. for Chemistry and Mechanics",
+      "count": 1
+    },
+    {
+      "id": "Tyvak International · PICOSATS Srl.",
+      "label": "Tyvak International · PICOSATS Srl.",
+      "count": 1
+    },
+    {
+      "id": "NASA · USAF SMC/DoD Space Test Program",
+      "label": "NASA · USAF SMC/DoD Space Test Program",
+      "count": 1
+    },
+    {
+      "id": "Dartmouth College",
+      "label": "Dartmouth College",
+      "count": 1
+    },
+    {
+      "id": "Hunan Hangsheng Satellite Technology Co. Ltd",
+      "label": "Hunan Hangsheng Satellite Technology Co. Ltd",
+      "count": 1
+    },
+    {
+      "id": "PLA Academy of Military Science · National University of Defense Technology",
+      "label": "PLA Academy of Military Science · National University of Defense Technology",
+      "count": 1
+    },
+    {
+      "id": "Navi Beidou Info. Tech Co. Ltd. · Tianlian Measurement and Control Technology Co. Ltd.",
+      "label": "Navi Beidou Info. Tech Co. Ltd. · Tianlian Measurement and Control Technology Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Direction de la defence (D7) · LUXEOPs",
+      "label": "Direction de la defence (D7) · LUXEOPs",
+      "count": 1
+    },
+    {
+      "id": "Peking University",
+      "label": "Peking University",
+      "count": 1
+    },
+    {
+      "id": "TerraXpace, GlobalTelecom · CAS Satellite Tech. Group Co. Ltd.",
+      "label": "TerraXpace, GlobalTelecom · CAS Satellite Tech. Group Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Starcloud LLC",
+      "label": "Starcloud LLC",
+      "count": 1
+    },
+    {
+      "id": "CEVRO Univerzita",
+      "label": "CEVRO Univerzita",
+      "count": 1
+    },
+    {
+      "id": "Quaternion",
+      "label": "Quaternion",
+      "count": 1
+    },
+    {
+      "id": "Electronics and Telecommunications Research Institute",
+      "label": "Electronics and Telecommunications Research Institute",
+      "count": 1
+    },
+    {
+      "id": "Sejong University",
+      "label": "Sejong University",
+      "count": 1
+    },
+    {
+      "id": "Uzuro Tech Inc.",
+      "label": "Uzuro Tech Inc.",
+      "count": 1
+    },
+    {
+      "id": "Hancom InSpace Co",
+      "label": "Hancom InSpace Co",
+      "count": 1
+    },
+    {
+      "id": "Budapest University of Technology and Economics",
+      "label": "Budapest University of Technology and Economics",
+      "count": 1
+    },
+    {
+      "id": "Higher College of Technology · Mohammed bin Rashid Space Centre, EIAST",
+      "label": "Higher College of Technology · Mohammed bin Rashid Space Centre, EIAST",
+      "count": 1
+    },
+    {
+      "id": "i2cAT Internet Research Centre",
+      "label": "i2cAT Internet Research Centre",
+      "count": 1
+    },
+    {
+      "id": "Prisma Electronics · Hellenic Space Centre",
+      "label": "Prisma Electronics · Hellenic Space Centre",
+      "count": 1
+    },
+    {
+      "id": "Space Products and Innovation Sarl.",
+      "label": "Space Products and Innovation Sarl.",
+      "count": 1
+    },
+    {
+      "id": "Proteus Space, Inc.",
+      "label": "Proteus Space, Inc.",
+      "count": 1
+    },
+    {
+      "id": "19th Independent Geospatial Unit, Polish MoD · Ministry of National Defence",
+      "label": "19th Independent Geospatial Unit, Polish MoD · Ministry of National Defence",
+      "count": 1
+    },
+    {
+      "id": "Blue Skies Space Ltd",
+      "label": "Blue Skies Space Ltd",
+      "count": 1
+    },
+    {
+      "id": "SatRevolution S.A.",
+      "label": "SatRevolution S.A.",
+      "count": 1
+    },
+    {
+      "id": "Taiwan Space Agency · Tron Future Tech",
+      "label": "Taiwan Space Agency · Tron Future Tech",
+      "count": 1
+    },
+    {
+      "id": "Open Cosmos Ltd. · Accenture plc",
+      "label": "Open Cosmos Ltd. · Accenture plc",
+      "count": 1
+    },
+    {
+      "id": "Rutherford Appleton Laboratory · SpeQtral",
+      "label": "Rutherford Appleton Laboratory · SpeQtral",
+      "count": 1
+    },
+    {
+      "id": "IHI Corporation",
+      "label": "IHI Corporation",
+      "count": 1
+    },
+    {
+      "id": "Orora Technologies GmbH · University of the Bundeswehr Munich",
+      "label": "Orora Technologies GmbH · University of the Bundeswehr Munich",
+      "count": 1
+    },
+    {
+      "id": "Aalto University",
+      "label": "Aalto University",
+      "count": 1
+    },
+    {
+      "id": "Space Academy Nepal",
+      "label": "Space Academy Nepal",
+      "count": 1
+    },
+    {
+      "id": "Iranian Space Agency · Iran Electronics Industries",
+      "label": "Iranian Space Agency · Iran Electronics Industries",
+      "count": 1
+    },
+    {
+      "id": "TELNET Holding",
+      "label": "TELNET Holding",
+      "count": 1
+    },
+    {
+      "id": "Amur State University · Moscow Aviation Institute, Student KB Iskra",
+      "label": "Amur State University · Moscow Aviation Institute, Student KB Iskra",
+      "count": 1
+    },
+    {
+      "id": "Equinoctial University of Ecuador · Southwest State University",
+      "label": "Equinoctial University of Ecuador · Southwest State University",
+      "count": 1
+    },
+    {
+      "id": "Natl. State Research U. of Nizhny Novgorod Lobachevskiy",
+      "label": "Natl. State Research U. of Nizhny Novgorod Lobachevskiy",
+      "count": 1
+    },
+    {
+      "id": "Experimental and Design Bureau (OKB) Fifth Generation",
+      "label": "Experimental and Design Bureau (OKB) Fifth Generation",
+      "count": 1
+    },
+    {
+      "id": "Montenegro Space Research",
+      "label": "Montenegro Space Research",
+      "count": 1
+    },
+    {
+      "id": "Junior Academy of Sciences, Sakha Republic",
+      "label": "Junior Academy of Sciences, Sakha Republic",
+      "count": 1
+    },
+    {
+      "id": "Orbital Space (Kuwait)",
+      "label": "Orbital Space (Kuwait)",
+      "count": 1
+    },
+    {
+      "id": "Penn State University",
+      "label": "Penn State University",
+      "count": 1
+    },
+    {
+      "id": "Finnish Defence Forces",
+      "label": "Finnish Defence Forces",
+      "count": 1
+    },
+    {
+      "id": "Arizona State University",
+      "label": "Arizona State University",
+      "count": 1
+    },
+    {
+      "id": "Vyoma Space (Vyoma GmbH)",
+      "label": "Vyoma Space (Vyoma GmbH)",
+      "count": 1
+    },
+    {
+      "id": "Surrey Satellite Technology Ltd",
+      "label": "Surrey Satellite Technology Ltd",
+      "count": 1
+    },
+    {
+      "id": "Shanghai Commercial Satellite",
+      "label": "Shanghai Commercial Satellite",
+      "count": 1
+    },
+    {
+      "id": "Aerospace Yuxing Tech Co. Ltd. · Hunan University of Science and Technology",
+      "label": "Aerospace Yuxing Tech Co. Ltd. · Hunan University of Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "Meishan Huantian Smart Tech Co Ltd · University of Electronic Science and Technology of China",
+      "label": "Meishan Huantian Smart Tech Co Ltd · University of Electronic Science and Technology of China",
+      "count": 1
+    },
+    {
+      "id": "Meishan Huantian Smart Tech Co Ltd · Xingyuan Space (Chengdu) Info. Tech. Co. Ltd.",
+      "label": "Meishan Huantian Smart Tech Co Ltd · Xingyuan Space (Chengdu) Info. Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "-                -",
+      "label": "-                -",
+      "count": 1
+    },
+    {
+      "id": "Aerospace Yuxing Tech Co. Ltd. · Zhejiang University",
+      "label": "Aerospace Yuxing Tech Co. Ltd. · Zhejiang University",
+      "count": 1
+    },
+    {
+      "id": "Institute of Microsatellite Innovation, CAS",
+      "label": "Institute of Microsatellite Innovation, CAS",
+      "count": 1
+    },
+    {
+      "id": "Aristotle University of Thessaloniki",
+      "label": "Aristotle University of Thessaloniki",
+      "count": 1
+    },
+    {
+      "id": "Planetek Hellas EPE",
+      "label": "Planetek Hellas EPE",
+      "count": 1
+    },
+    {
+      "id": "Arquimea Research Center",
+      "label": "Arquimea Research Center",
+      "count": 1
+    },
+    {
+      "id": "Heriot-Watt University",
+      "label": "Heriot-Watt University",
+      "count": 1
+    },
+    {
+      "id": "Romanian InSpace Engineering",
+      "label": "Romanian InSpace Engineering",
+      "count": 1
+    },
+    {
+      "id": "SpaceLocker",
+      "label": "SpaceLocker",
+      "count": 1
+    },
+    {
+      "id": "Unknown Swedish operator",
+      "label": "Unknown Swedish operator",
+      "count": 1
+    },
+    {
+      "id": "Aarhus Unversity",
+      "label": "Aarhus Unversity",
+      "count": 1
+    },
+    {
+      "id": "Aiglon College",
+      "label": "Aiglon College",
+      "count": 1
+    },
+    {
+      "id": "OculloSpace",
+      "label": "OculloSpace",
+      "count": 1
+    },
+    {
+      "id": "Sandia National Laboratories (SNL-NM)",
+      "label": "Sandia National Laboratories (SNL-NM)",
+      "count": 1
+    },
+    {
+      "id": "Utah Tech University",
+      "label": "Utah Tech University",
+      "count": 1
+    },
+    {
+      "id": "Hydra Space",
+      "label": "Hydra Space",
+      "count": 1
+    },
+    {
+      "id": "Norwegian Coastal Administration · Statsat AS",
+      "label": "Norwegian Coastal Administration · Statsat AS",
+      "count": 1
+    },
+    {
+      "id": "National Taipei University of Technology · Taiwan Space Agency",
+      "label": "National Taipei University of Technology · Taiwan Space Agency",
+      "count": 1
+    },
+    {
+      "id": "California Polytechnic State University",
+      "label": "California Polytechnic State University",
+      "count": 1
+    },
+    {
+      "id": "Space Norway AS",
+      "label": "Space Norway AS",
+      "count": 1
+    },
+    {
+      "id": "K2 Space",
+      "label": "K2 Space",
+      "count": 1
+    },
+    {
+      "id": "Iota Technologies",
+      "label": "Iota Technologies",
+      "count": 1
+    },
+    {
+      "id": "WeatherStream · Orbital Micro Systems",
+      "label": "WeatherStream · Orbital Micro Systems",
+      "count": 1
+    },
+    {
+      "id": "Auburn University",
+      "label": "Auburn University",
+      "count": 1
+    },
+    {
+      "id": "US Space Force Space and Missile Center",
+      "label": "US Space Force Space and Missile Center",
+      "count": 1
+    },
+    {
+      "id": "Texas A&M University",
+      "label": "Texas A&M University",
+      "count": 1
+    },
+    {
+      "id": "Future Science Institute · Happy Science University",
+      "label": "Future Science Institute · Happy Science University",
+      "count": 1
+    },
+    {
+      "id": "Yonago National College of Technology",
+      "label": "Yonago National College of Technology",
+      "count": 1
+    },
+    {
+      "id": "Aoyama Gakuin University",
+      "label": "Aoyama Gakuin University",
+      "count": 1
+    },
+    {
+      "id": "Waseda Daigaku (Sodai)",
+      "label": "Waseda Daigaku (Sodai)",
+      "count": 1
+    },
+    {
+      "id": "Nagoya University",
+      "label": "Nagoya University",
+      "count": 1
+    },
+    {
+      "id": "Di-Nikko Engineering Co. Ltd.",
+      "label": "Di-Nikko Engineering Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Lunar Outpost",
+      "label": "Lunar Outpost",
+      "count": 1
+    },
+    {
+      "id": "Busan Metropolitan City",
+      "label": "Busan Metropolitan City",
+      "count": 1
+    },
+    {
+      "id": "Ministry of National Defence · Military Communication Works No. 1",
+      "label": "Ministry of National Defence · Military Communication Works No. 1",
+      "count": 1
+    },
+    {
+      "id": "Basalt Technologies",
+      "label": "Basalt Technologies",
+      "count": 1
+    },
+    {
+      "id": "GalaxEye",
+      "label": "GalaxEye",
+      "count": 1
+    },
+    {
+      "id": "Eycore Sp z.o.o.",
+      "label": "Eycore Sp z.o.o.",
+      "count": 1
+    },
+    {
+      "id": "Wichita State Unviersity",
+      "label": "Wichita State Unviersity",
+      "count": 1
+    },
+    {
+      "id": "University of Calgary",
+      "label": "University of Calgary",
+      "count": 1
+    },
+    {
+      "id": "TALOS · Max Planck Geschellschaft",
+      "label": "TALOS · Max Planck Geschellschaft",
+      "count": 1
+    },
+    {
+      "id": "Emtech Space S.A.",
+      "label": "Emtech Space S.A.",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Xi'an Aerospace Investment Co Ltd.",
+      "label": "Chang Guang Satellite Technology Ltd · Xi'an Aerospace Investment Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · State Administration of Cultural Heritage",
+      "label": "Chang Guang Satellite Technology Ltd · State Administration of Cultural Heritage",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Yunnan Geological and Mineral Resources Group Co Ltd",
+      "label": "Chang Guang Satellite Technology Ltd · Yunnan Geological and Mineral Resources Group Co Ltd",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Anxi County People's Government",
+      "label": "Chang Guang Satellite Technology Ltd · Anxi County People's Government",
+      "count": 1
+    },
+    {
+      "id": "Chang Guang Satellite Technology Ltd · Lichuan Municpal People's Government",
+      "label": "Chang Guang Satellite Technology Ltd · Lichuan Municpal People's Government",
+      "count": 1
+    },
+    {
+      "id": "Harvard University",
+      "label": "Harvard University",
+      "count": 1
+    },
+    {
+      "id": "University of California Santa Cruz",
+      "label": "University of California Santa Cruz",
+      "count": 1
+    },
+    {
+      "id": "University of Southern California",
+      "label": "University of Southern California",
+      "count": 1
+    },
+    {
+      "id": "Anduril Industries Inc",
+      "label": "Anduril Industries Inc",
+      "count": 1
+    },
+    {
+      "id": "Hellenic Space Centre · Open Cosmos/Aegean",
+      "label": "Hellenic Space Centre · Open Cosmos/Aegean",
+      "count": 1
+    },
+    {
+      "id": "Argo Space Corp.",
+      "label": "Argo Space Corp.",
+      "count": 1
+    },
+    {
+      "id": "Space and Planetary Exploration Lab, University of Chile",
+      "label": "Space and Planetary Exploration Lab, University of Chile",
+      "count": 1
+    },
+    {
+      "id": "University of Victoria",
+      "label": "University of Victoria",
+      "count": 1
+    },
+    {
+      "id": "Apolink",
+      "label": "Apolink",
+      "count": 1
+    },
+    {
+      "id": "City Labs",
+      "label": "City Labs",
+      "count": 1
+    },
+    {
+      "id": "Balaeric Is., Govt. of the · University of the Balearic Islands",
+      "label": "Balaeric Is., Govt. of the · University of the Balearic Islands",
+      "count": 1
+    },
+    {
+      "id": "Orbital Matter",
+      "label": "Orbital Matter",
+      "count": 1
+    },
+    {
+      "id": "NASA · University of Massachusetts Lowell",
+      "label": "NASA · University of Massachusetts Lowell",
+      "count": 1
+    },
+    {
+      "id": "Brno University of Technology",
+      "label": "Brno University of Technology",
+      "count": 1
+    },
+    {
+      "id": "Team Tumbleweed",
+      "label": "Team Tumbleweed",
+      "count": 1
+    },
+    {
+      "id": "GMV Romania · ESA",
+      "label": "GMV Romania · ESA",
+      "count": 1
+    },
+    {
+      "id": "Grahaa Space Pvt. Ltd.",
+      "label": "Grahaa Space Pvt. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Kaiyun United Information Tech Group Co Ltd. · Harbin Institute of Technology",
+      "label": "Kaiyun United Information Tech Group Co Ltd. · Harbin Institute of Technology",
+      "count": 1
+    },
+    {
+      "id": "Jiangsu Yinglong Satellite Tech Co. Ltd.",
+      "label": "Jiangsu Yinglong Satellite Tech Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Zhejiang Lab · Muxi (MetaX) Integrated Circuits",
+      "label": "Zhejiang Lab · Muxi (MetaX) Integrated Circuits",
+      "count": 1
+    },
+    {
+      "id": "Aotian Xunyu (Wuxi) Hangtian Gongye YG",
+      "label": "Aotian Xunyu (Wuxi) Hangtian Gongye YG",
+      "count": 1
+    },
+    {
+      "id": "Beijing guidao chenguang keji YG",
+      "label": "Beijing guidao chenguang keji YG",
+      "count": 1
+    },
+    {
+      "id": "Jing'an District Youth Activity Center",
+      "label": "Jing'an District Youth Activity Center",
+      "count": 1
+    },
+    {
+      "id": "University of Maribor",
+      "label": "University of Maribor",
+      "count": 1
+    },
+    {
+      "id": "Technische Universitat Wien",
+      "label": "Technische Universitat Wien",
+      "count": 1
+    },
+    {
+      "id": "Isar Aerospace Technologies GmbH",
+      "label": "Isar Aerospace Technologies GmbH",
+      "count": 1
+    },
+    {
+      "id": "Yunnan Geological and Mineral Resources Group Co Ltd · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "label": "Yunnan Geological and Mineral Resources Group Co Ltd · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Starlink (Wuxi) Aerospace Tech Co. Ltd. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "label": "Starlink (Wuxi) Aerospace Tech Co. Ltd. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Pengcheng Laboratory · Southern U. of Science and Technology",
+      "label": "Pengcheng Laboratory · Southern U. of Science and Technology",
+      "count": 1
+    },
+    {
+      "id": "Supercomputing Tech Co Ltd.",
+      "label": "Supercomputing Tech Co Ltd.",
+      "count": 1
+    },
+    {
+      "id": "CAS Institute of Mechanics",
+      "label": "CAS Institute of Mechanics",
+      "count": 1
+    },
+    {
+      "id": "Blackwing Space",
+      "label": "Blackwing Space",
+      "count": 1
+    },
+    {
+      "id": "Meridian Space",
+      "label": "Meridian Space",
+      "count": 1
+    },
+    {
+      "id": "Orbitworks",
+      "label": "Orbitworks",
+      "count": 1
+    },
+    {
+      "id": "University of the Bundeswehr Munich",
+      "label": "University of the Bundeswehr Munich",
+      "count": 1
+    },
+    {
+      "id": "BAE In-Space Missions",
+      "label": "BAE In-Space Missions",
+      "count": 1
+    },
+    {
+      "id": "Cowboy Space Corp.",
+      "label": "Cowboy Space Corp.",
+      "count": 1
+    },
+    {
+      "id": "Rheinmetall Italia SpA.",
+      "label": "Rheinmetall Italia SpA.",
+      "count": 1
+    },
+    {
+      "id": "Ken Chan (Kensat)",
+      "label": "Ken Chan (Kensat)",
+      "count": 1
+    },
+    {
+      "id": "NordSpace",
+      "label": "NordSpace",
+      "count": 1
+    },
+    {
+      "id": "Defense Materiel Adminstration · ICEYE",
+      "label": "Defense Materiel Adminstration · ICEYE",
+      "count": 1
+    },
+    {
+      "id": "Terramira",
+      "label": "Terramira",
+      "count": 1
+    },
+    {
+      "id": "Star Catcher Industries, Inc.",
+      "label": "Star Catcher Industries, Inc.",
+      "count": 1
+    },
+    {
+      "id": "UARX Space",
+      "label": "UARX Space",
+      "count": 1
+    },
+    {
+      "id": "Paraguayan Space Agency",
+      "label": "Paraguayan Space Agency",
+      "count": 1
+    },
+    {
+      "id": "UASAT",
+      "label": "UASAT",
+      "count": 1
+    },
+    {
+      "id": "Unmanned Exploration Laboratory",
+      "label": "Unmanned Exploration Laboratory",
+      "count": 1
+    },
+    {
+      "id": "StepLab",
+      "label": "StepLab",
+      "count": 1
+    },
+    {
+      "id": "OnB Space",
+      "label": "OnB Space",
+      "count": 1
+    },
+    {
+      "id": "Perigee Aerospace Inc",
+      "label": "Perigee Aerospace Inc",
+      "count": 1
+    },
+    {
+      "id": "Orbital Temple (Edson Pavoni) · Ideia Space",
+      "label": "Orbital Temple (Edson Pavoni) · Ideia Space",
+      "count": 1
+    },
+    {
+      "id": "CShark S.r.l.",
+      "label": "CShark S.r.l.",
+      "count": 1
+    },
+    {
+      "id": "TakeMe2Space Pvt Ltd · EON Space Labs Pvt Ltd.",
+      "label": "TakeMe2Space Pvt Ltd · EON Space Labs Pvt Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Portal Space Systems",
+      "label": "Portal Space Systems",
+      "count": 1
+    },
+    {
+      "id": "ViaSat Inc.",
+      "label": "ViaSat Inc.",
+      "count": 1
+    },
+    {
+      "id": "Guangzhou University · Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "label": "Guangzhou University · Zhongke Xiguang Aerospace Tech Co. Ltd.",
+      "count": 1
+    },
+    {
+      "id": "Shanghai Academy of Space Technology (CASC 8th Acad) · Laoshan Laboratory",
+      "label": "Shanghai Academy of Space Technology (CASC 8th Acad) · Laoshan Laboratory",
+      "count": 1
+    },
+    {
+      "id": "North University of China",
+      "label": "North University of China",
+      "count": 1
+    },
+    {
+      "id": "MT Lab",
+      "label": "MT Lab",
+      "count": 1
+    },
+    {
+      "id": "Russian Strategic Rocket Forces",
+      "label": "Russian Strategic Rocket Forces",
+      "count": 1
+    },
+    {
+      "id": "Amazon Leo for Government LLC",
+      "label": "Amazon Leo for Government LLC",
+      "count": 1
+    },
+    {
+      "id": "Eta Space LLC · NASA",
+      "label": "Eta Space LLC · NASA",
       "count": 1
     }
   ],
   "counts": {
     "cat": {
-      "navigation": 186,
-      "science": 49,
-      "tech": 2061,
-      "comms-geo": 458,
-      "military": 467,
-      "weather": 73,
-      "earth": 582,
-      "comms-leo": 12227,
-      "station": 19,
+      "navigation": 274,
+      "comms-geo": 461,
+      "military": 735,
+      "weather": 161,
+      "science": 139,
+      "earth": 1214,
+      "tech": 553,
+      "comms-leo": 13420,
+      "station": 23,
       "derelict": 1
     },
     "owner": {
-      "cn": 793,
-      "us": 11716,
-      "other": 2448,
-      "eu": 189,
-      "uk": 664,
-      "ru": 209,
-      "jp": 34,
-      "in": 51,
-      "intl": 19
+      "cn": 1649,
+      "eu": 648,
+      "us": 12756,
+      "uk": 745,
+      "other": 499,
+      "ru": 440,
+      "jp": 136,
+      "intl": 29,
+      "in": 79
     },
     "orbit": {
-      "GEO": 585,
-      "MEO": 184,
-      "HEO": 42,
-      "LEO": 15312
+      "GEO": 571,
+      "MEO": 180,
+      "LEO": 16185,
+      "HEO": 45
     },
     "operator": {
-      "China Satellite Navigation Office": 17,
-      "China Satellite Navigation Office · PLA Strategic Support Force": 39,
-      "NASA (Smithsonian Astrophysical Observatory)": 1,
-      "Undisclosed": 2274,
-      "ESA": 12,
-      "EUSPA (EU Agency for the Space Programme) · ESA": 49,
+      "China Satellite Navigation Office": 4,
+      "China Satellite Navigation Office · PLA Strategic Support Force": 35,
+      "EUSPA (EU Agency for the Space Programme) · ESA": 32,
       "NASA SCaN": 7,
-      "European MoD": 11,
-      "US Department of Defense": 46,
+      "Space and Naval Warfare Systems Command, Space Field Activity": 4,
+      "Hughes Communications Inc.": 2,
+      "US Department of Defense": 64,
       "Inmarsat / Viasat": 13,
-      "SES S.A.": 69,
+      "Lockheed Martin Space Communications Ventures · Lockheed Martin Intersputnik": 1,
+      "SPAWAR PMW 146 Com Sat Program Office": 2,
+      "Worldspace Inc.": 1,
+      "SES S.A.": 72,
       "Intelsat / SES": 40,
-      "EchoStar / DirecTV": 26,
-      "China Satcom": 41,
-      "National / regional operator": 80,
+      "EchoStar / DirecTV": 25,
+      "China Satcom": 42,
+      "HellasSat Consortium Ltd., OTE Group": 2,
+      "Thuraya Satellite": 2,
+      "SingTel Optus Communications Pty": 5,
       "RSCC / Gazprom": 44,
+      "Mobile Broadcasting Corp · SK Telecom TU Media": 1,
+      "Shin Satellite Plc.": 1,
       "EUMETSAT": 6,
       "Eutelsat": 28,
+      "Hisdesat Servicios Estrategicos SA": 2,
       "SKY Perfect JSAT": 18,
-      "Viasat": 5,
-      "United States Space Force": 3,
-      "ISRO / INSAT": 6,
-      "ISRO / NavIC": 8,
-      "ISRO": 20,
+      "KT Corp. (Korea Telecom) · Agency for Defense Development": 1,
+      "Arabsat, Arab League": 7,
+      "European MoD": 9,
+      "United States Space Force": 4,
+      "Telenor": 3,
+      "ICO North America": 1,
+      "Vietnam P&T Corp": 2,
+      "Star One": 5,
+      "IAI Space Communications Ltd.": 3,
+      "Turksat Satellite Comm. and Cable TV Operation AS": 10,
+      "Telesat": 4,
+      "Measat": 3,
+      "National Oceanic and Atmospheric Administration": 2,
+      "Sirius XM Radio Inc": 8,
+      "Terrestar Corp.": 1,
+      "Hispamar Satelites S.A. · Hispasat SA": 5,
+      "NASA": 40,
+      "Nilesat Inc": 2,
+      "Regional African Satellite Comms. Organization · RASCOM Star QAF": 1,
+      "SkyTerra LP": 1,
+      "ISRO / INSAT": 23,
+      "Hispasat SA": 3,
+      "KT Corp. (Korea Telecom)": 1,
+      "Al Yah Satellite Communications Co. PrJsc": 3,
+      "ST-2 Satellite Ventures · Singapore Telecom": 1,
+      "Kazakh National Space Agnecy": 4,
+      "SES Satellite Leasing Ltd. (Isle of Man)": 1,
+      "Viasat": 4,
+      "Nigcomsat (Nigerian Comm. Sat. Ltd, Federal Ministry of Science and Tech)": 1,
+      "Agencia Espacial Mexicana": 2,
+      "Azerkosmos, Min. of Comms and IT.": 3,
+      "ISRO / NavIC": 9,
+      "International Maritime Satellite Organization Ltd, · ESA": 1,
+      "ISRO": 28,
+      "Es'hailsat, Qatar Satellite Company · Eutelsat SA": 1,
+      "Aerospace Defence Forces": 6,
+      "Bolivian Space Agency": 1,
+      "Thaicom Public Company Ltd.": 2,
+      "Asia Broadcast Satellite (Hong Kong) Ltd.": 2,
       "Japan Meteorological Agency": 2,
+      "Argentina Satellite Solutions": 2,
       "China Meteorological Administration": 13,
-      "PLA / CASC": 264,
+      "ABS Global Satellite Ltd.": 1,
+      "Space Systems International - Monaco S.A.M. · Ministry of Communications of Turkmenistan": 1,
+      "SKY Mexico · DirecTV Latin America": 1,
+      "PLA / CASC": 294,
+      "NBN Co. Ltd. (nbn, National Broadband Network Co.)": 2,
+      "National Authority for Science and Technology, Laos · China Asia Pacific Mobile Telecom. Satellite Co. (APMT)": 1,
       "Roshydromet": 8,
-      "Russian Aerospace Forces": 118,
-      "CNSA / commercial": 128,
+      "Russian Aerospace Forces": 120,
+      "CNSA / commercial": 118,
+      "Precision Electromechanics Factory": 1,
+      "PT Bank Rakyat Indonesia (Persero) Tbk.": 1,
       "United States Navy / Space Force": 1,
+      "Chinese Academy of Space Technology, Beijing (CASC 5th Acad)": 12,
       "NOAA": 10,
-      "Cabinet Office, Government of Japan": 5,
+      "PT Telecommunications of Indonesia": 3,
+      "KT Sat": 3,
+      "Brazilian Telecoms SA": 1,
+      "Cabinet Office, Government of Japan": 6,
+      "Bulgaria Sat AD": 1,
       "NASA (Space Communications and Navigation)": 1,
+      "Algerian Space Agency": 6,
+      "Yahsat Brasil": 1,
+      "Bangladesh Communications Satellite Company Ltd": 1,
+      "Es'hailsat, Qatar Satellite Company": 1,
+      "KARI (South Korea)": 13,
+      "HellasSat Consortium Ltd., OTE Group · King Abdul Aziz City for Science and Technology": 1,
+      "PT Pasifik Satelit Nusantara": 1,
+      "AT&T/DirecTV": 1,
+      "ESA": 22,
       "Intelsat (acquired by SES in 2025)": 1,
+      "Space Logistics LLC": 6,
+      "Egyptian Space Agency": 7,
+      "Agency for Defense Development · Defense Acquisition Program Administration": 1,
+      "Cabinet Satellite Intelligence Center": 1,
+      "US Space Force Space Systems Command": 3,
+      "National Space Program Management": 1,
+      "US Air Force Research Laboratories/RV (Space Vehicles Directorate)": 5,
       "Viasat Inc.": 1,
-      "Roscosmos · Russian Aerospace Forces": 28,
+      "Astranis Bermuda Ltd": 1,
+      "Gravity Space": 1,
+      "Satelit Nusantara Tiga": 2,
+      "German Research Inst. for Aviation and Spaceflight": 2,
+      "Echostar/Hughes Satellite Systems Corp · Echostar Corp": 1,
+      "Ovzon AB": 1,
+      "China National Space Administration": 8,
+      "Space and Upper Atmosphere Research Commission": 8,
+      "DSN Corporation": 1,
+      "Astranis UK Ltd · Anuvu": 2,
+      "Astranis UK Ltd · Orbits Corp.": 1,
+      "Space42 Plc · Thuraya Satellite": 1,
+      "European Meteorological Satellite Organization": 2,
+      "Israel Space Agency": 1,
+      "Islamic Republic of Iran Broadcasting": 1,
+      "Roscosmos · Russian Aerospace Forces": 27,
       "US Space Force": 30,
       "United States Space Force (Space Delta 8)": 10,
       "Iridium Communications Inc.": 80,
-      "Eutelsat Group": 651,
-      "Planet Labs": 25,
-      "Planet Labs PBC": 99,
-      "NASA": 9,
+      "Federal Office of Defense Technology and Procurement": 1,
+      "US Air Force Space and Missile Center": 4,
+      "Defense Research and Development Canada · Directorate of Space Development (DSpaceD), Department of National Defense": 1,
+      "Space Development Agency": 90,
+      "Eutelsat Group": 683,
+      "Planet Labs PBC": 132,
+      "Google LLC": 1,
+      "National Institute of Space Research": 3,
+      "Technion": 2,
+      "German Aerospace Center": 3,
+      "Centre Royal de Teledetection Spatiale": 1,
       "NASA / USGS": 7,
+      "Iranian Research Organization for Science and Technology (OSIRI) · Iran Telecommunication Research Center": 1,
       "Roscosmos": 11,
-      "KARI (South Korea)": 5,
-      "Italian Space Agency": 5,
+      "Lembaga Penerbangan dan Antariksa Nasional/LAPAN": 2,
+      "Italian Space Agency": 14,
       "DLR / Airbus": 4,
       "Maxar Technologies": 10,
-      "Canadian Space Agency": 2,
-      "JAXA": 9,
+      "Canadian Space Agency": 8,
+      "China Resources Satellite Applications Center (CRESDA)": 12,
+      "Geo-Informatics and Space Technology Development Agency": 3,
+      "JAXA": 14,
+      "Deimos Space S.L.": 1,
+      "Emirates Institution for Advanced Science and Technology": 2,
+      "STRC Space Technologies Research Institute": 2,
+      "SRM (Sri Ramaswamy Memorial) University": 1,
       "CNES / Airbus": 7,
+      "exactEarth Ltd.": 1,
+      "Turkish Ministry of National Defense": 2,
       "NASA (built/launched) · USGS (operates)": 2,
+      "Vietnam Academy of Science and Technology": 1,
       "NASA · JAXA": 1,
       "ESA · European Commission (Copernicus)": 2,
+      "Tokyo University": 4,
+      "Elecnor Deimos (Castilla-La Mancha)": 1,
+      "China Resources Satellite Applications Center (CRESDA) · National Institute of Space Research": 2,
+      "Surrey Satellite Technology Ltd/Astrium": 3,
+      "National University of Singapore": 2,
       "NOAA · CNES · EUMETSAT · NASA": 1,
-      "ESA / Copernicus": 8,
+      "ESA / Copernicus": 9,
+      "BlackSky Global": 17,
+      "National Space Organization": 7,
+      "JV Ghalam LLP": 1,
+      "King Abdul Aziz City for Science and Technology": 13,
+      "Italian Defense Administration · Italian Space Agency": 3,
+      "Slovenian Centre of Excellence for Space Sci. and Techs.": 1,
       "ESA · EUMETSAT · NASA · NOAA · CNES": 1,
       "NASA · CNES (with CSA and UK Space Agency)": 1,
+      "Iranian Space Agency": 5,
+      "Joint Stock Corp. VNIIEM": 4,
+      "Jianghuai Frontier Technology Collaborative Innovation Ctr · Galaxy Aerospace": 1,
+      "National Space Research Center": 8,
+      "Korea Advanced Institute for Space Technology": 15,
       "NASA · ESA (STScI operates science)": 1,
+      "NASA (Smithsonian Astrophysical Observatory)": 1,
       "European Space Agency": 1,
-      "NASA (Penn State University)": 1,
       "NASA · US DOE · France · Germany · Italy · Japan · Sweden": 1,
+      "Nanyang Technological University": 3,
       "NASA (Caltech)": 1,
+      "Graz University of Technology": 2,
+      "Institute of Space and Astronautical Sci": 3,
       "Swarm / SpaceX": 3,
+      "Canadian Space Agency · UTIAS Space Flight Laboratory": 1,
+      "Space Research Center, Polish Academy of Sciences": 1,
       "CAS / CNSA": 5,
+      "PES (People's Education Society) University": 1,
+      "Institut fur Raumfahrtsysteme, Universitat Stuttgart": 1,
+      "Chinese Academy of Sciences": 8,
+      "Technical University of Berlin": 12,
       "NASA · Italian Space Agency (ASI)": 1,
-      "Spire Global": 83,
-      "SpaceX (Space Exploration Technologies Corp.)": 10773,
+      "Chinese Academy of Sciences · ESA": 1,
+      "Spire Global": 96,
+      "Deployables Cubed (DCubed) GmbH": 1,
+      "SpaceX (Space Exploration Technologies Corp.)": 11136,
       "NASA · Roscosmos · ESA · JAXA · CSA": 1,
+      "RKK Energiya": 1,
       "China Manned Space Agency (CMSA)": 1,
-      "Human spaceflight": 17,
-      "NOAA · NASA": 1,
+      "Human spaceflight": 19,
+      "China Manned Space Engineering Office": 4,
+      "Champaign-Urbana Aerospace LLC": 1,
+      "King Mongkut's University of Technology North Bangkok · Kyushu Instiute of Technology": 1,
+      "NASA · SouthWest Research Institute (Boulder)": 7,
       "EUMETSAT · ESA": 1,
-      "ORBCOMM": 14,
-      "Globalstar": 28,
-      "Spain / Hisdesat": 1,
+      "Aerospace Tianmu Satellite Tech. Co. Ltd.": 22,
+      "US Navy / NASA (dead since 1964)": 1,
+      "CONAE Tabanera Space Center": 3,
       "NASA · GFZ German Research Centre for Geosciences": 1,
-      "China SatNet": 46,
-      "Commercial imaging": 86,
-      "Spacesail / Qianfan": 240,
-      "Amazon Kuiper": 392,
-      "US Navy / NASA (dead since 1964)": 1
+      "Naval Research Lab": 10,
+      "US Air Force Space Systems Division · Lincoln Labs, Mass. Inst of Technology": 1,
+      "USAF Space and Missile Systems Organization": 1,
+      "National Reconnaissance Office · Naval Research Lab": 1,
+      "United States Army · Lincoln Labs, Mass. Inst of Technology": 1,
+      "AMSAT North America  (Radio Amateur Satellite Corp)": 3,
+      "AMSAT-Germany": 3,
+      "University of Surrey Dept. of Electronic and Electrical Eng.": 1,
+      "National Space Development Adminstration": 1,
+      "AMSAT-Argentina": 1,
+      "Interferometrics Inc": 1,
+      "Satellife Inc": 1,
+      "NPO Applied Mechanics": 2,
+      "Japanese Amateur Radio League": 1,
+      "USAF SMC/DoD Space Test Program": 6,
+      "ORBCOMM": 14,
+      "Orbital Sciences Corp./Chandler": 1,
+      "Electro-Optical Systems Pty Ltd.": 1,
+      "ICO Global Communications (Holdings) Ltd": 1,
+      "US Naval Academy · US Air Force Space and Missile Center": 1,
+      "Aprize Satellite Inc.": 2,
+      "Tokyo Inst of Technology": 2,
+      "Mozhaiskiy Military Space Academy": 1,
+      "Russian Institute for Space Device Engineering": 1,
+      "SpaceQuest": 10,
+      "General Armaments Dept. of the PLA": 1,
+      "National Institute of Aerospace Technology": 6,
+      "China Aerospace Science and Technology Corp. (CASC)": 30,
+      "Beijing Landview Mapping Information Technology Co.": 1,
+      "Globalstar": 36,
+      "UTIAS Space Flight Laboratory": 3,
+      "Nihon Daigaku": 3,
+      "OAO M. Reshetnev Information Satellite Systems · Rossiskaya oboronnaya sportivno-tekhnicheskaya organizatsiya": 1,
+      "Kagawa Daigaku (Kagawa U.)": 1,
+      "Tokyo Metropolitan Coll. Aero. Eng.": 1,
+      "Surrey Satellite Technology Ltd/Astrium · DMC International Imaging": 1,
+      "Ecole Polytechnique F\\'ed\\'erale de Lausanne, Ecublens campus": 1,
+      "Istanbul Technical University": 2,
+      "AMSAT-China (CAMSAT)": 2,
+      "Institute for Unmanned Space Experiment Free Flyer": 1,
+      "Scuola Universitaria Professionale della Svizzera, Dipart. Tecn. Innovative": 1,
+      "Russian Space Forces": 1,
+      "Zhejiang University": 2,
+      "National Space Research Development Agency, Nigeria": 2,
+      "Indian Institute of Technology, Kanpur": 1,
+      "Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB": 1,
+      "NPO Lavochkin · Institut Kosmicheksiye Issledovaniya": 1,
+      "US Army Space and Missile Defense Command (USASMDC)": 4,
+      "University of California Berkeley": 1,
+      "Bolivarian Agency for Space Activities": 2,
+      "Surrey Satellite Technology Ltd/Astrium · Surrey Space Centre, University of Surrey": 1,
+      "Ecuadorian Civilian Space Agency": 2,
+      "Project POPACS (Gil Moore)": 2,
+      "Cape Peninsula University of Technology, Belleville Campus": 1,
+      "Weathernews Inc.": 2,
+      "Innovative Solutions In Space B.V.": 3,
+      "GomSpace": 2,
+      "Ministry of Science Technology and Productive Innovation": 1,
+      "AMSAT-NL · AMSAT-UK": 1,
+      "Julius-Maximilians-Universitat Wurzburg": 3,
+      "US Air Force Institute of Technology, Wright-Patterson AFB": 1,
+      "University of Michigan · NASA": 1,
+      "Wakayama University": 1,
+      "National Inst. Communications Tech., Kashima Space Research": 1,
+      "Tohoku University": 2,
+      "Group of Astrodynamics for the Use of Space Systems, GAUSS SrI": 2,
+      "Satellogic S.A.": 1,
+      "INPE Southern Regional Space Center · Federal University of Santa Maria": 1,
+      "QB50 Consortium": 2,
+      "Technical University of Denmark": 1,
+      "Canopus Systems US LLC": 2,
+      "Kyiv Polytechnic Institute": 1,
+      "Universita di Roma la Sapienaza (Scoula di Ingengneria Aerospaziale) · Ministry of Science and Technology": 1,
+      "Aerospace Corp.": 10,
+      "Dauria Aerospace": 1,
+      "UK Space Agency": 1,
+      "Technology Strategy Board, Dept. for Business, Innovation and Skills": 1,
+      "Tsinghua University": 2,
+      "DMC International Imaging": 3,
+      "Harbin Institute of Technology": 6,
+      "Chang Guang Satellite Technology Ltd": 21,
+      "Salish Kootenai College": 1,
+      "US Naval Postgraduate School": 5,
+      "SRI International": 2,
+      "National Satellite Meteorological Center": 1,
+      "Ministry of Defense of Peru": 1,
+      "Guangdong Aerospace Tech Co Ltd.": 1,
+      "JHU-Applied Physics Lab · NASA": 5,
+      "US Air Force Research Laboratories/RV (Space Vehicles Directorate) · California Polytechnic State University": 1,
+      "Shanghai Academy of Space Technology (CASC 8th Acad)": 8,
+      "Shanghai Engineering Center for Microsatellites, SIMIT · National Satellite Meteorological Center": 1,
+      "Shanghai Engineering Center for Microsatellites, SIMIT": 3,
+      "Statsat AS": 3,
+      "Tyvak Nanosatellite Systems LLC": 3,
+      "Astro Digital": 4,
+      "Royal Moroccan Armed Forces": 2,
+      "Beijing HEAD Aerospace Technology Co. Ltd.": 6,
+      "Northwest Nazarene University": 1,
+      "AMSAT North America  (Radio Amateur Satellite Corp) · Vanderbilt University": 1,
+      "Strategic Support Troops · State Surveying and Mapping Geographic Information Bureau": 4,
+      "Telesat Canada (Loral)": 2,
+      "Micro-Nano Star Space Technology Co. Ltd.": 9,
+      "Spain / Hisdesat": 1,
+      "Defense Advanced Research Projects Agency": 5,
+      "Zhuhai Orbital Control Engineering Ltd": 5,
+      "Wuhan University Aerospace Science and Tech Research Inst": 2,
+      "Beijing Future Navigation Technology Co. Ltd.": 35,
+      "Ministry of Natural Resources · National Space Research Center": 1,
+      "Mohammed bin Rashid Space Centre, EIAST": 5,
+      "Kyushu Instiute of Technology": 2,
+      "Department of Science and Technology · U. of the Phillipines Diliman": 1,
+      "Shizuoka University": 2,
+      "Aichi University of Technology": 1,
+      "University of Colorado-Lab for Atmospheric and Space Physics": 2,
+      "Sirion Global Pty Ltd. · Helios Wire": 1,
+      "HawkEye 360 Inc.": 43,
+      "Aistech Space": 3,
+      "Georgia Institute of Technology": 2,
+      "Seoul National University": 5,
+      "Instituto Tecnologico de Aeronautica": 1,
+      "OHB-I (Compagnia Generale per lo Spazio)": 1,
+      "Aurora Insight Inc. · SpaceQuest": 1,
+      "Astrocast": 5,
+      "ICEYE": 30,
+      "Jordan University of Science and Technology": 1,
+      "US Coast Guard Research and Development Center · US Department of Homeland Security, Science and Technology Directorate": 1,
+      "Fleet Space Technologies Pty Ltd": 5,
+      "University of North Carolina, Wilmington · Gordon and Betty Moore Foundation": 1,
+      "China Aerospace Science and Industry Corp.": 1,
+      "AXELSPACE Corporation": 12,
+      "Shenzhen Hangtian DongFangHong Weixing Yidong Tongxin YG": 1,
+      "China Electronics Technology Group Co. Ltd.": 2,
+      "Tao Zhixing Education Foundation · Guodian HiTech Technology Co Ltd.": 1,
+      "General Atomics Electromagnetic System Group/Englewood": 2,
+      "Momentus Space": 4,
+      "National Space Science Center": 1,
+      "Beijing Normal University": 3,
+      "Shanghai ASES Spaceflight Technology Co. Ltd.": 1,
+      "Ningxia Jingui Information Technology Co. Ltd. · China Aerospace Science and Technology Corp. (CASC)": 10,
+      "KLEO Connect GmbH · Spacesail / Qianfan": 4,
+      "Hera Systems Inc.": 1,
+      "GHZ-NHK BDS Agricultural Tech. Co. · Xi'an zhongke tianta keji gufen YG": 1,
+      "Ethiopian Space Science and Technology Institute": 1,
+      "Sun Yat-sen University": 2,
+      "Deya Innovation Research Institute · National University of Defense Technology": 2,
+      "Federal University of Santa Catarina": 1,
+      "Tianlian Measurement and Control Technology Co. Ltd. · China Sat space remote sensing (Jiangsu) SatTech Co Ltd": 1,
+      "Samara National Research University": 5,
+      "Galaxy Aerospace": 8,
+      "Xingyun Company": 5,
+      "Boston University": 2,
+      "Royal Australian Air Force · University of New South Wales Center for Space Eng. Research": 1,
+      "PlanetiQ": 6,
+      "PointView Tech LLC": 1,
+      "Moscow State University": 7,
+      "Novosibirsk State University": 5,
+      "Wurzburg Center for Telematics": 9,
+      "Guodian HiTech Technology Co Ltd.": 28,
+      "Kleos Space SA": 4,
+      "NanoAvionics": 1,
+      "TriSept Corporation": 1,
+      "United Arab Emirates Armed Forces": 1,
+      "Khrunichev State Research and Production Center": 2,
+      "OHB (Orbital Hochtechnologie Bremen System GmbH) · Spacesail / Qianfan": 1,
+      "Spaceflight Industries Inc.": 3,
+      "D-ORBIT": 22,
+      "GHGSat Inc.": 11,
+      "AXELSPACE Corporation · Fukui Prefecture": 1,
+      "Aurora Insight Inc. · NanoAvionics": 1,
+      "Tyvak International · Eutelsat SA": 1,
+      "Tyvak Nanosatellite Systems LLC · Lawrence Livermore National Lab": 1,
+      "Twenty-First Century Aerospace Technology Co.": 5,
+      "EchoStar Global Australia": 4,
+      "Space Development Agency · Defense Advanced Research Projects Agency": 2,
+      "Loft Orbital": 4,
+      "Astro Digital · Orbit Fab": 1,
+      "Cesium Astro, Inc.": 3,
+      "Nanjing University · Shanghai Academy of Space Technology (CASC 8th Acad)": 1,
+      "Shanghai Inst. of Satellite Engineering (509 Res.Inst.)": 1,
+      "Teikyo Scientific University": 1,
+      "MHI Guidance and Propulsion (Meiyo)": 1,
+      "Tokyo Inst of Technology · Tohoku University": 1,
+      "Kawasaki Heavy Industries Aerospace Co.": 1,
+      "Kochi Technical College": 1,
+      "Sen Corporation Ltd": 1,
+      "UnseenLabs SAS": 19,
+      "China Changfeng Mechanics and Electronics Tech Academy  (CAS": 2,
+      "ZJUNI-SAT": 6,
+      "OmniSpace LLC": 2,
+      "Norwegian Defense Research Establishment": 1,
+      "URUGUS S.A., Satellogic S.A., Montevideo satellite factory": 22,
+      "Spacetime Daoyu Technology Ltd": 68,
+      "Chosun University": 2,
+      "Yonsei University": 2,
+      "Defense Science and Technology Agency · Singapore Technologies Electronics Ltd": 2,
+      "Iranian Space Agency · Bonyan Danesh Shargh": 1,
+      "Boeing Space Systems (HB) · Spaceflight Industries Inc.": 1,
+      "AST SpaceMobile": 13,
+      "Synspective Inc.": 12,
+      "Russian Aviation and Space Agency": 1,
+      "Swedish National Space Board": 1,
+      "Chang Guang Satellite Technology Ltd · Meishan Huantian Smart Tech Co Ltd": 3,
+      "Scanway S.A.": 1,
+      "Plan-S Satellite and Space Technologies": 17,
+      "National Aerospace Lab · Norwegian Defense Research Establishment": 2,
+      "Lynk Global, Inc": 6,
+      "EOS Data Analytics": 1,
+      "SkyKraft": 7,
+      "Kuwait University": 1,
+      "Sharjah Academy of Astronomy, Space Science and Technology, U of Sharjah": 2,
+      "AAC Microtec/Clyde Space Ltd.": 6,
+      "Lockheed Martin Space Systems (Denver), Astronautics Operations": 2,
+      "PIESAT Information Technology Co. Ltd.": 4,
+      "Strategic Support Troops": 8,
+      "AAC Microtec/Clyde Space Ltd. · Wyvern Inc.": 3,
+      "AgilSpace": 1,
+      "Korea Astronomy and Space Science Institute": 2,
+      "Kairo Space": 1,
+      "JUSTEK Inc.": 1,
+      "Lumir Inc.": 1,
+      "NPO Mashinostroenie": 2,
+      "Fucheng Satellite Factory": 1,
+      "Changsha Research Inst. Space Instrument Tech. Co. Ltd.": 1,
+      "SATLANTIS": 4,
+      "Aerospacelab": 7,
+      "ImageSat International N.V. · Fuerza Aerea de Chile, ECS Fasat, Los Cerrillos AFB": 1,
+      "Orbital Sidekick": 3,
+      "Launcher Inc.": 1,
+      "Azista BST Aerospace Pvt. Ltd.": 1,
+      "Chang Guang Satellite Technology Ltd · Aerospace (Xinjiang) Sci Tech Research Inst. Co. Ltd.": 1,
+      "Siberian State Aerospace University": 1,
+      "Bureau 1440": 52,
+      "Baumann Moscow State Technical University": 6,
+      "Podol'sk School No. 29": 1,
+      "QSpace Technologies (Skolkovo) · National Univ. of Science and Tech. MISiS": 1,
+      "Kuban State Technical University": 1,
+      "Belarusian State Univesity": 1,
+      "Sitronics Group": 45,
+      "SPUTNIX Ltd": 8,
+      "Higher School of Economics": 1,
+      "A.A. Kadyrov Chechen State University": 1,
+      "BG Optics": 1,
+      "Special Technology Center": 20,
+      "VIZARD LLC · OOO New Intellectual Systems": 1,
+      "Peter the Great St Petersburg Polytechnic Univ.": 3,
+      "Angkasa-X": 1,
+      "Tyumen State University": 1,
+      "Kuzbass State Technical University": 1,
+      "China SatNet": 289,
+      "C-Space": 1,
+      "Beijing Sixiang Aishu Keji YG": 1,
+      "Star Vision · Henan Polytechnic University": 1,
+      "Xi'an Aerospace Investment Co Ltd.": 1,
+      "Capella Space Corp.": 11,
+      "Taiwan Space Agency": 6,
+      "OQ Technology": 3,
+      "Orbital Astronautics": 3,
+      "Open Cosmos/Barcelona · Regional Govt. of Andulusia": 1,
+      "Quantum Generative Materials LLC": 1,
+      "United States Air Force Academy": 1,
+      "Exotrail": 3,
+      "Umbra Labs": 7,
+      "Kepler Communications Inc.": 11,
+      "Impulse Space Propulsion": 4,
+      "Promethee Earth Intelligence": 1,
+      "Nara Space Tech": 4,
+      "Apogeo Space": 2,
+      "Outpost Technologies": 1,
+      "Korea (Choson), Democratic People's Republic of": 1,
+      "Defense Acquisition Program Administration": 5,
+      "Kanazawa University": 1,
+      "SITAEL SpA.": 1,
+      "Elliptic SpaceTime (Beijing) Tech Co Ltd.": 2,
+      "Hanwha Corporation": 1,
+      "Zhiyi Aerospace (Beijing) Technology Co. Ltd · Tianlian Measurement and Control Technology Co. Ltd.": 1,
+      "Shanghai Landspace Hongqing Technology Co., Ltd.": 2,
+      "Instituto de Astrofiscia de Canarias (IAC)": 1,
+      "QPS Laboratories Co, Ltd.": 13,
+      "Alba Orbital UG": 3,
+      "Yunyao Aerospace Tech Co. (Tianjin) Ltd.": 34,
+      "Micro-Nano Star Space Technology Co. Ltd. · Stilsoft": 1,
+      "Land and Sea Space (Yantai) Info. Tech. Co. Ltd. · Oriental Spaceport (Shandong) Development Group Co., Ltd.,": 1,
+      "Jinan Zhixing Space Tech Co Ltd.": 1,
+      "Missile Defense Agency": 2,
+      "Canon Electronics Ltd.": 1,
+      "Japan Space Systems": 1,
+      "AAC Microtec/Clyde Space Ltd. · AAC Clyde Space AB": 1,
+      "Muon Space": 3,
+      "ICEYE US": 8,
+      "US Space Force Space Systems Command · Orion Space Solutions": 1,
+      "CONTEC Corp.": 1,
+      "True Anomaly Inc.": 4,
+      "Space Machines Co.": 1,
+      "Apex Space": 4,
+      "Atomos Space": 1,
+      "Sidus Space Inc.": 3,
+      "Open Cosmos Ltd.": 1,
+      "Tata Advanced Systems Ltd": 1,
+      "Tsing Shen": 2,
+      "Yuncheng Satellite Tech Co Ltd. · Nanjing Xinda Sat. Applications Research Inst.": 1,
+      "Aurora Star Tech Co. Ltd.": 2,
+      "Mumei Star Technology": 1,
+      "Kineis": 25,
+      "China Aerospace Science and Technology Corp. (CASC) · National Space Research Center": 1,
+      "Technical University of Kosice": 2,
+      "Instituto Superior Tecnico, Lisboa": 1,
+      "Planetary Transportation Systems GmbH": 1,
+      "Montpellier University": 1,
+      "Spacesail / Qianfan": 278,
+      "Space Norway AS · US Space Force Space Systems Command": 2,
+      "Unknown US manufacturer (classified satellite)": 1,
+      "University of Sydney": 1,
+      "Open Cosmos Ltd. · ESA": 1,
+      "Array Labs": 2,
+      "C3S LLC": 3,
+      "Tomorrow.io (The Tomorrow Companies Inc.)": 15,
+      "United Kingdom Space Command": 1,
+      "Loft Orbital · Hydrosat": 1,
+      "AVS Added Value Solutions": 1,
+      "Ministry of Communication and Informatics": 1,
+      "Portland State Aerospace Society, Portland State University": 1,
+      "Aethero Space": 2,
+      "University of Sydney · University of New South Wales Center for Space Eng. Research": 1,
+      "Fraunhofer Institute for High-Speed Dynamics, EMI": 1,
+      "Norwegian U of Science and Technology": 2,
+      "Lemu Earth": 1,
+      "Sateliot": 9,
+      "Brazilian Air Force · ICEYE": 2,
+      "ICEYE US · ICEYE": 1,
+      "Mohammed V University, Rabat": 2,
+      "SmartSat Cooperative Research Centre": 1,
+      "Kuva Space Oy": 2,
+      "NASA · Terran Orbital": 1,
+      "Jitian Xingzhou Space Tech. Co. Ltd.": 2,
+      "Geely Satellite Super Factory": 1,
+      "Xiamen Tianwei Technology Co. Ltd.": 1,
+      "Iran Electronics Industries · Iranian Space Agency": 1,
+      "Russian Ministry of Defense": 1,
+      "Zhangye Constellation Space Tech. Co. Ltd.": 1,
+      "Chinese Univ. of Hong Kong": 2,
+      "CAS Satellite Tech. Group Co. Ltd. · Jigang Group": 4,
+      "MGU-Standard Company": 1,
+      "Far Eastern Federal Univ.": 2,
+      "Bonch-Bruevich Saint Petersburg State U. of Telecom.": 1,
+      "Moscow State Secondary General School 2086 · Sitronics Group": 1,
+      "NPO Lavochkin": 3,
+      "SpaceOMID Co. LLC · Iran Space Research Institute": 3,
+      "Moscow Tech. Univ. of Communications and Informatics": 1,
+      "Amur State University · Harbin Institute of Technology": 1,
+      "Southwest State University": 1,
+      "Zhuzhou Space Interstellar Sat.Tech.Co.Ltd · PIESAT Information Technology Co. Ltd.": 12,
+      "CAS Satellite Tech. Group Co. Ltd. · Zhongke Xiguang Aerospace Tech Co. Ltd.": 1,
+      "Sultan Qaboos University · Star Vision": 1,
+      "Zhongke Xiguang Aerospace Tech Co. Ltd.": 4,
+      "Chang Guang Satellite Technology Ltd · Institute of Software, Chinese Academy of Sciences": 1,
+      "Tianlian Measurement and Control Technology Co. Ltd. · Beijing Joint Aerospace Tech Co. Ltd.": 1,
+      "Lanta Optical Transmission Intelligent Tech Co. Ltd.": 4,
+      "Interstellar Cloud Network Co.": 1,
+      "Think Orbital": 1,
+      "ONDO Space LLC": 6,
+      "Bronco Space, Cal Poly Pomona": 2,
+      "GITAI USA Inc.": 1,
+      "Lasar Team": 1,
+      "CroCube Team": 1,
+      "Xplore, Inc.": 1,
+      "SpaceCoin/Space Telecommunications Inc.": 1,
+      "Space Inventor A/S · ESA": 1,
+      "EnduroSat Trading EOOD": 4,
+      "Absolut Sensing · NanoAvionics": 1,
+      "Care Weather Technologies": 2,
+      "National Cheng Kung University": 5,
+      "Inversion Space Co.": 1,
+      "Media Broadcast Satellite GmbH (MBS) · Reflex Aerospace": 1,
+      "Uzma Engineering Sdn. Bhd. · URUGUS S.A., Satellogic S.A., Montevideo satellite factory": 1,
+      "NOVI LLC": 3,
+      "ArkEdge Space": 7,
+      "Air Force University (Jaa Fazayia)": 1,
+      "Fergani Space Technologies Info. Industry and Trade Inc": 6,
+      "Taiwan Space Agency · Pyras Technology Inc": 2,
+      "TRL Space": 1,
+      "Defense Research and Development Canada · UTIAS Space Flight Laboratory": 3,
+      "ConstellR": 2,
+      "Hello Space Systems Teknoloji A.S.": 1,
+      "Seiren Co. Ltd.": 1,
+      "Fossa Systems": 6,
+      "Almagest IOM Ltd. · XDLINX Space Labs": 1,
+      "Orora Technologies GmbH": 2,
+      "SatRevolution S.A. · TelePIX Co. Ltd.": 1,
+      "Universite du Luxembourg": 1,
+      "Italian Space Agency · ArgoTec srl": 15,
+      "Space42 Plc": 5,
+      "Pixxel": 6,
+      "Norwegian Space Agency": 4,
+      "CrunchLabs": 1,
+      "Hangzhou Dianzi University": 1,
+      "Tianlian Measurement and Control Technology Co. Ltd. · Final Frontier (Shandong) Aerospace Tech. Co. Ltd.": 1,
+      "Korea Testing Laboratory": 1,
+      "NUS High School": 1,
+      "Tel Aviv University · Israel Space Agency": 9,
+      "Botswana International University of Science and Technology": 1,
+      "Georgia Institute of Technology · Defense Advanced Research Projects Agency": 1,
+      "Turion Space": 1,
+      "NearSpaceLaunch": 8,
+      "SatRec Initiative": 1,
+      "MITRE Corporation": 1,
+      "Vestigo Aerospace · Astro Digital": 1,
+      "Rogue Space Systems Corp.": 1,
+      "Orbital Astronautics · Liftero": 1,
+      "National Space Science Agency": 1,
+      "Hex20Labs India Pvt Ltd.": 1,
+      "U-Space": 2,
+      "University of New South Wales Center for Space Eng. Research · Defense Science and Technology Organization, Weapons Sys Div.": 1,
+      "Aeronomy Service, CNRS": 1,
+      "LusoSpace": 8,
+      "Amazon Leo (formerly Kuiper)": 451,
+      "ADA Space (Guoxing Aerospace Tech Co.) · Zhejiang Lab": 12,
+      "China University of Geosciences (Wuhan) · Zhejiang Provincial Geological Institute": 1,
+      "Southern U. of Science and Technology · Changsha Research Inst. Space Instrument Tech. Co. Ltd.": 1,
+      "Nanchang Hangkong (Aeronautics) Univ. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.": 1,
+      "Zhangye Constellation Space Tech. Co. Ltd. · Nanchang Hangkong (Aeronautics) Univ.": 1,
+      "Beijing Univ. of Posts and Telecommunications": 3,
+      "Zhongke Xingrui (Starwiz)": 1,
+      "Guoyu Zhilian Aerospace Tech Co.": 1,
+      "Beijing Future Aerospace Sci Tech Research Inst Co Ltd · Tarim University": 1,
+      "Solomon Kilohertz LLC · Good Ancestor Foundation": 1,
+      "Democritus University of Thrace": 1,
+      "ACME AtronOmatic, LLC": 2,
+      "Indonesian Defense University": 1,
+      "Te Punaha Atea Space Institute, University of Auckland": 1,
+      "University of North Dakota": 2,
+      "WiseKey International Holding Ltd": 1,
+      "Starfish Space": 1,
+      "Startical S.L.": 1,
+      "Gilmour Space Technologies": 1,
+      "Xona Space Systems": 7,
+      "Space Development Agency · York Space Systems": 1,
+      "Space Forge": 1,
+      "Cosmoworks Inc.": 6,
+      "Alen Space": 1,
+      "Galaxia Mission Systems": 1,
+      "German Research Inst. for Aviation and Spaceflight · NanoAvionics": 1,
+      "University of California Berkeley · NASA": 1,
+      "Hubble Network Inc. · EnduroSat Trading EOOD": 2,
+      "TrustPoint, Inc.": 1,
+      "Royal Netherlands Air Force, Guided Missile Group": 5,
+      "Hydrosat": 1,
+      "Loft Orbital · EarthDaily Analytics": 9,
+      "Defense Acquisition and Logistics Organization · Defense Materiel Adminstration": 1,
+      "Satoro Space": 1,
+      "Central Sci. Res. Inst. for Chemistry and Mechanics": 1,
+      "Tyvak International · PICOSATS Srl.": 1,
+      "NASA · University of Iowa (=SUI)": 2,
+      "NASA · USAF SMC/DoD Space Test Program": 1,
+      "Dartmouth College": 1,
+      "Geoskan": 9,
+      "AO Rateks": 4,
+      "Iranian Space Agency · Iran University of Science and Technology": 2,
+      "Hunan Hangsheng Satellite Technology Co. Ltd": 1,
+      "CAS Satellite Tech. Group Co. Ltd.": 7,
+      "PLA Academy of Military Science": 2,
+      "PLA Academy of Military Science · National University of Defense Technology": 1,
+      "Navi Beidou Info. Tech Co. Ltd. · Tianlian Measurement and Control Technology Co. Ltd.": 1,
+      "E-Space": 5,
+      "Direction de la defence (D7) · LUXEOPs": 1,
+      "Dhruva Space Pvt. Ltd.": 2,
+      "Kaiyun United Information Tech Group Co Ltd.": 2,
+      "Peking University": 1,
+      "Tianhu Data Tech. Co. Ltd. · CAS Satellite Tech. Group Co. Ltd.": 2,
+      "TerraXpace, GlobalTelecom · CAS Satellite Tech. Group Co. Ltd.": 1,
+      "Unknown Turkish satellite operator": 3,
+      "Starcloud LLC": 1,
+      "CEVRO Univerzita": 1,
+      "Space Lintech": 2,
+      "Quaternion": 1,
+      "Electronics and Telecommunications Research Institute": 1,
+      "Sejong University": 1,
+      "Uzuro Tech Inc.": 1,
+      "Hancom InSpace Co": 1,
+      "Saudi Space Agency": 2,
+      "Budapest University of Technology and Economics": 1,
+      "Libre Space Foundation · Hellenic Space Centre": 2,
+      "Higher College of Technology · Mohammed bin Rashid Space Centre, EIAST": 1,
+      "i2cAT Internet Research Centre": 1,
+      "Prisma Electronics · Hellenic Space Centre": 1,
+      "BAE Systems Digital Intelligence (Detica) · BAE In-Space Missions": 3,
+      "Space Products and Innovation Sarl.": 1,
+      "Auburn University · University of Alabama-Huntsville": 2,
+      "Italian Space Agency · OHB-I (Compagnia Generale per lo Spazio)": 24,
+      "Taiwan Space Agency · Rapidtek Technologies Inc": 2,
+      "Proteus Space, Inc.": 1,
+      "Military University of Technology": 3,
+      "SpaceCoin/Space Telecommunications Inc. · Arrow Science and Technology": 2,
+      "Hellenic Space Centre": 2,
+      "19th Independent Geospatial Unit, Polish MoD · Ministry of National Defence": 1,
+      "Blue Skies Space Ltd": 1,
+      "SatRevolution S.A.": 1,
+      "Taiwan Space Agency · Tron Future Tech": 1,
+      "Open Cosmos Ltd. · Accenture plc": 1,
+      "Rutherford Appleton Laboratory · SpeQtral": 1,
+      "IHI Corporation": 1,
+      "Orora Technologies GmbH · University of the Bundeswehr Munich": 1,
+      "ASELSAN A.S.": 2,
+      "Aalto University": 1,
+      "WiseKey International Holding Ltd · Fossa Systems": 3,
+      "United Arab Emirates Space Agency · UAE University NSSTC": 3,
+      "Meishan Huantian Smart Tech Co Ltd": 8,
+      "Xinghuo Chuanming (Beijing) Tech Co Ltd": 2,
+      "Space Academy Nepal": 1,
+      "AZSPACE": 2,
+      "NPO Applied Mechanics · Moscow Aviation Institute, Student KB Iskra": 3,
+      "Korporatsii Roskosmos": 2,
+      "Iranian Space Agency · Iran Electronics Industries": 1,
+      "TELNET Holding": 1,
+      "NPO Kaisant": 5,
+      "Amur State University · Moscow Aviation Institute, Student KB Iskra": 1,
+      "Equinoctial University of Ecuador · Southwest State University": 1,
+      "Natl. State Research U. of Nizhny Novgorod Lobachevskiy": 1,
+      "Belarus Academy of Sciences": 2,
+      "Experimental and Design Bureau (OKB) Fifth Generation": 1,
+      "Montenegro Space Research": 1,
+      "Junior Academy of Sciences, Sakha Republic": 1,
+      "Orbital Space (Kuwait)": 1,
+      "Penn State University": 1,
+      "Finnish Defence Forces": 1,
+      "Arizona State University": 1,
+      "Vyoma Space (Vyoma GmbH)": 1,
+      "Surrey Satellite Technology Ltd": 1,
+      "Open Cosmos/Barcelona": 2,
+      "Shanghai Commercial Satellite": 1,
+      "Beijing Joint Aerospace Tech Co. Ltd.": 2,
+      "Aerospace Yuxing Tech Co. Ltd. · Hunan University of Science and Technology": 1,
+      "Meishan Huantian Smart Tech Co Ltd · University of Electronic Science and Technology of China": 1,
+      "Meishan Huantian Smart Tech Co Ltd · Xingyuan Space (Chengdu) Info. Tech. Co. Ltd.": 1,
+      "-                -": 1,
+      "Aerospace Yuxing Tech Co. Ltd. · Zhejiang University": 1,
+      "Institute of Microsatellite Innovation, CAS": 1,
+      "Unknown Chinese operator": 2,
+      "Aristotle University of Thessaloniki": 1,
+      "Planetek Hellas EPE": 1,
+      "Arquimea Research Center": 1,
+      "University of Athens": 3,
+      "Heriot-Watt University": 1,
+      "Romanian InSpace Engineering": 1,
+      "SpaceLocker": 1,
+      "Unknown Swedish operator": 1,
+      "Aarhus Unversity": 1,
+      "Tron Future Tech · Taiwan Space Agency": 3,
+      "Aiglon College": 1,
+      "OculloSpace": 1,
+      "Sandia National Laboratories (SNL-NM)": 1,
+      "Utah Tech University": 1,
+      "Hydra Space": 1,
+      "Norwegian Coastal Administration · Statsat AS": 1,
+      "National Taipei University of Technology · Taiwan Space Agency": 1,
+      "California Polytechnic State University": 1,
+      "University of Colorado, Boulder": 3,
+      "Satellite Vu": 2,
+      "Office National d'Etudes et de Recherches Aerospatiales": 2,
+      "Sierra Nevada Corp.": 3,
+      "Space Norway AS": 1,
+      "K2 Space": 1,
+      "Portuguese Air Force": 4,
+      "Iota Technologies": 1,
+      "WeatherStream · Orbital Micro Systems": 1,
+      "Auburn University": 1,
+      "US Special Operations Command": 2,
+      "US Space Force Space and Missile Center": 1,
+      "Texas A&M University": 1,
+      "Future Science Institute · Happy Science University": 1,
+      "Yonago National College of Technology": 1,
+      "Science Tokyo": 2,
+      "Aoyama Gakuin University": 1,
+      "Waseda Daigaku (Sodai)": 1,
+      "Nagoya University": 1,
+      "Di-Nikko Engineering Co. Ltd.": 1,
+      "Lunar Outpost": 1,
+      "Hon Hai Technology Group (Foxconn) · National Central University - Shuanglianpo": 2,
+      "Hellenic Space Centre · Orora Technologies GmbH": 4,
+      "Busan Metropolitan City": 1,
+      "NuSpace Pte Ltd.": 2,
+      "Ministry of National Defence · Military Communication Works No. 1": 1,
+      "Basalt Technologies": 1,
+      "GalaxEye": 1,
+      "Eycore Sp z.o.o.": 1,
+      "Wichita State Unviersity": 1,
+      "University of Calgary": 1,
+      "TALOS · Max Planck Geschellschaft": 1,
+      "Emtech Space S.A.": 1,
+      "Chang Guang Satellite Technology Ltd · Xi'an Aerospace Investment Co Ltd.": 1,
+      "China Mobile Communications Group Co Ltd": 2,
+      "Chang Guang Satellite Technology Ltd · State Administration of Cultural Heritage": 1,
+      "Chang Guang Satellite Technology Ltd · Yunnan Geological and Mineral Resources Group Co Ltd": 1,
+      "Chang Guang Satellite Technology Ltd · Anxi County People's Government": 1,
+      "Chang Guang Satellite Technology Ltd · Lichuan Municpal People's Government": 1,
+      "Harvard University": 1,
+      "University of California Santa Cruz": 1,
+      "Earth Fire Alliance": 3,
+      "Smart Small Satellite Systems (S4) GmbH · Wurzburg Center for Telematics": 5,
+      "University of Southern California": 1,
+      "Anduril Industries Inc": 1,
+      "National Central University - Shuanglianpo": 2,
+      "Hellenic Space Centre · Open Cosmos/Aegean": 1,
+      "Argo Space Corp.": 1,
+      "Geospatial Intelligence and Satellite Services Agency": 4,
+      "Sony Space Communications Corp.": 2,
+      "Space and Planetary Exploration Lab, University of Chile": 1,
+      "University of Victoria": 1,
+      "Apolink": 1,
+      "City Labs": 1,
+      "Balaeric Is., Govt. of the · University of the Balearic Islands": 1,
+      "EarthTraq Corp.": 4,
+      "Orbital Matter": 1,
+      "NASA · University of Massachusetts Lowell": 1,
+      "Brno University of Technology": 1,
+      "Team Tumbleweed": 1,
+      "GMV Romania · ESA": 1,
+      "Grahaa Space Pvt. Ltd.": 1,
+      "Skyroot Aerospace": 2,
+      "Kaiyun United Information Tech Group Co Ltd. · Harbin Institute of Technology": 1,
+      "Jiangsu Yinglong Satellite Tech Co. Ltd.": 1,
+      "Zhejiang Lab · Muxi (MetaX) Integrated Circuits": 1,
+      "Aotian Xunyu (Wuxi) Hangtian Gongye YG": 1,
+      "Beijing guidao chenguang keji YG": 1,
+      "Star Vision · Oriental Starlink": 2,
+      "Jing'an District Youth Activity Center": 1,
+      "University of Maribor": 1,
+      "Technische Universitat Wien": 1,
+      "Isar Aerospace Technologies GmbH": 1,
+      "Yunnan Geological and Mineral Resources Group Co Ltd · Changsha Research Inst. Space Instrument Tech. Co. Ltd.": 1,
+      "Starlink (Wuxi) Aerospace Tech Co. Ltd. · Changsha Research Inst. Space Instrument Tech. Co. Ltd.": 1,
+      "Pengcheng Laboratory · Southern U. of Science and Technology": 1,
+      "Supercomputing Tech Co Ltd.": 1,
+      "StarRF (Xingkan Jiuzhou Tech Co Ltd) · Chang Guang Satellite Technology Ltd": 3,
+      "Northwestern Polytechnical University": 2,
+      "CAS Institute of Mechanics": 1,
+      "Blackwing Space": 1,
+      "Meridian Space": 1,
+      "Orbitworks": 1,
+      "University of the Bundeswehr Munich": 1,
+      "BAE In-Space Missions": 1,
+      "Cowboy Space Corp.": 1,
+      "Rheinmetall Italia SpA.": 1,
+      "Ken Chan (Kensat)": 1,
+      "NordSpace": 1,
+      "Defense Materiel Adminstration · ICEYE": 1,
+      "Terramira": 1,
+      "Star Catcher Industries, Inc.": 1,
+      "All2Space": 2,
+      "UARX Space": 1,
+      "Fortastra": 2,
+      "Paraguayan Space Agency": 1,
+      "UASAT": 1,
+      "Unmanned Exploration Laboratory": 1,
+      "StepLab": 1,
+      "OnB Space": 1,
+      "Perigee Aerospace Inc": 1,
+      "ADA Space (Guoxing Aerospace Tech Co.)": 8,
+      "Libre Space Foundation": 5,
+      "Orbital Temple (Edson Pavoni) · Ideia Space": 1,
+      "CShark S.r.l.": 1,
+      "AMSAT-Spain · Hydra Space": 2,
+      "TakeMe2Space Pvt Ltd · EON Space Labs Pvt Ltd.": 1,
+      "Ethereal Space (D)": 2,
+      "Singapore Technologies Electronics (Satellite Systems)": 2,
+      "Portal Space Systems": 1,
+      "ViaSat Inc.": 1,
+      "Guangzhou University · Zhongke Xiguang Aerospace Tech Co. Ltd.": 1,
+      "Shanghai Academy of Space Technology (CASC 8th Acad) · Laoshan Laboratory": 1,
+      "North University of China": 1,
+      "MT Lab": 1,
+      "Unknown Russian operator": 3,
+      "Huoyan Position Digital Intelligence Tech Service Co Ltd.": 2,
+      "Russian Strategic Rocket Forces": 1,
+      "MDA": 2,
+      "Amazon Leo for Government LLC": 1,
+      "Eta Space LLC · NASA": 1
     }
   },
   "topOperators": [
     [
       "SpaceX (Space Exploration Technologies Corp.)",
-      10773
-    ],
-    [
-      "Undisclosed",
-      2274
+      11136
     ],
     [
       "Eutelsat Group",
-      651
+      683
     ],
     [
-      "Amazon Kuiper",
-      392
+      "Amazon Leo (formerly Kuiper)",
+      451
     ],
     [
       "PLA / CASC",
-      264
+      294
+    ],
+    [
+      "China SatNet",
+      289
     ],
     [
       "Spacesail / Qianfan",
-      240
-    ],
-    [
-      "CNSA / commercial",
-      128
-    ],
-    [
-      "Russian Aerospace Forces",
-      118
+      278
     ],
     [
       "Planet Labs PBC",
-      99
+      132
     ],
     [
-      "Commercial imaging",
-      86
+      "Russian Aerospace Forces",
+      120
+    ],
+    [
+      "CNSA / commercial",
+      118
     ],
     [
       "Spire Global",
-      83
+      96
     ],
     [
-      "National / regional operator",
-      80
+      "Space Development Agency",
+      90
     ],
     [
       "Iridium Communications Inc.",
@@ -742,63 +5557,74 @@
     ],
     [
       "SES S.A.",
-      69
+      72
     ],
     [
-      "EUSPA (EU Agency for the Space Programme) · ESA",
-      49
+      "Spacetime Daoyu Technology Ltd",
+      68
     ],
     [
       "US Department of Defense",
-      46
+      64
     ],
     [
-      "China SatNet",
-      46
+      "Bureau 1440",
+      52
+    ],
+    [
+      "Sitronics Group",
+      45
     ],
     [
       "RSCC / Gazprom",
       44
     ],
     [
+      "HawkEye 360 Inc.",
+      43
+    ],
+    [
       "China Satcom",
-      41
+      42
     ],
     [
       "Intelsat / SES",
       40
     ],
     [
-      "China Satellite Navigation Office · PLA Strategic Support Force",
-      39
-    ],
-    [
-      "US Space Force",
-      30
-    ],
-    [
-      "Eutelsat",
-      28
-    ],
-    [
-      "Roscosmos · Russian Aerospace Forces",
-      28
+      "NASA",
+      40
     ],
     [
       "Globalstar",
-      28
+      36
+    ],
+    [
+      "China Satellite Navigation Office · PLA Strategic Support Force",
+      35
+    ],
+    [
+      "Beijing Future Navigation Technology Co. Ltd.",
+      35
     ]
   ],
   "enrichment": {
-    "generated": "2026-08-01T02:58:09.269Z",
+    "generated": "2026-12-24T18:22:01.771Z",
     "ucsAsOf": "2023-05-01",
-    "matched": 5026,
-    "bareMatched": 1410,
+    "matched": 4750,
+    "bareMatched": 1361,
     "sources": [
       "ucs",
       "eoportal",
       "nssdc",
       "gunter"
     ]
+  },
+  "gcat": {
+    "name": "GCAT (J. McDowell, planet4589.org/space/gcat)",
+    "url": "https://planet4589.org/space/gcat/",
+    "license": "CC-BY 4.0",
+    "asOf": "2026-12-23",
+    "matched": 16981
   }
 }

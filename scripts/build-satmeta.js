@@ -5,7 +5,7 @@
  *   - SatNOGS DB (status, website, names, image) for smallsat descriptions
  *   - CEOS EO Handbook (instruments + applications) for EO/weather matches
  *
- *   node scripts/build-satmeta.js [--skip-fetch] [--ceos-limit=80]
+ *   node scripts/build-satmeta.js [--skip-fetch] [--ceos-limit=N]
  *
  * Reads   data/catalog.json (optional filter)
  * Writes  data/satmeta.json, data/raw-satcat.csv, data/raw-satnogs.json
@@ -13,13 +13,15 @@
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, execFile } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
-const UA = 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; research use)';
+const UA = process.env.OVERHEAD_UA
+  || 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; research use)';
 
-const SATCAT_URL = 'https://celestrak.org/satcat/records.php?GROUP=active&FORMAT=CSV';
+// The full catalog, not GROUP=active: we also track a few objects that are no longer active.
+const SATCAT_URL = 'https://celestrak.org/pub/satcat.csv';
 const SATNOGS_URL = 'https://db.satnogs.org/api/satellites/?format=json';
 const CEOS_INDEX = 'https://database.eohandbook.com/database/missionindex.aspx';
 const CEOS_MISSION = (id) => `https://database.eohandbook.com/database/missionsummary.aspx?missionID=${id}`;
@@ -27,7 +29,7 @@ const CEOS_MISSION = (id) => `https://database.eohandbook.com/database/missionsu
 const args = process.argv.slice(2);
 const SKIP_FETCH = args.includes('--skip-fetch');
 const ceosLimitArg = args.find((a) => a.startsWith('--ceos-limit='));
-const CEOS_LIMIT = ceosLimitArg ? parseInt(ceosLimitArg.split('=')[1], 10) : 80;
+const CEOS_LIMIT = ceosLimitArg ? parseInt(ceosLimitArg.split('=')[1], 10) : Infinity;
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -52,6 +54,13 @@ function curlText(url, maxTime = 40) {
   return res.stdout || '';
 }
 
+function curlTextAsync(url, maxTime) {
+  return new Promise((resolve) => {
+    execFile('curl', ['-fsSL', '--max-time', String(maxTime), '-A', UA, url],
+      { encoding: 'utf8', maxBuffer: 6 * 1024 * 1024 }, (err, stdout) => resolve(err ? null : stdout));
+  });
+}
+
 function normName(s) {
   return String(s || '')
     .toUpperCase()
@@ -71,6 +80,22 @@ const OPS_LABEL = {
   D: 'Decayed',
   '?': 'Unknown',
 };
+
+/** CEOS launch dates: "11 Feb 2013", "Feb 2013" or "2013". */
+function parseCeosDate(text) {
+  const m = (text || '').trim().match(/^(?:(?:(\d{1,2}) )?([A-Z][a-z]{2})[a-z]* )?(\d{4})$/);
+  if (!m) return null;
+  const precision = m[1] ? 'day' : m[2] ? 'month' : 'year';
+  return { text: m[0], precision, ms: Date.parse(`${m[1] || 1} ${m[2] || 'Jan'} ${m[3]} UTC`) };
+}
+
+/** Agree within 3 days, or on the month or year when that is all CEOS gives. */
+function datesAgree(ceos, iso) {
+  if (!ceos || !iso) return false;
+  const digits = { month: 7, year: 4 }[ceos.precision];
+  if (digits) return new Date(ceos.ms).toISOString().slice(0, digits) === iso.slice(0, digits);
+  return Math.abs(ceos.ms - Date.parse(iso)) <= 3 * 86400000;
+}
 
 function parseCsv(text) {
   const rows = [];
@@ -107,21 +132,14 @@ function loadCatalog() {
   const fi = Object.fromEntries(catalog.fields.map((f, i) => [f, i]));
   const byNorad = new Map();
   const byName = new Map();
-  const eoNorads = new Set();
   for (const row of catalog.sats) {
     const norad = row[fi.norad];
     const name = row[fi.name];
-    const cat = catalog.fields && row[fi.cat];
-    // cat is index into meta categories — we don't have meta here; use name heuristics too
     byNorad.set(norad, { norad, name, orbit: row[fi.orbit] });
     const nn = normName(name);
     if (nn && !byName.has(nn)) byName.set(nn, norad);
-    // rough EO/weather/science filter from name tokens for CEOS targeting
-    if (/LANDSAT|SENTINEL|TERRA|AQUA|AURA|NOAA|GOES|METOP|HIMAWARI|MODIS|ICEYE|FLOCK|SKYSAT|WORLDVIEW|SPOT|PLEIADES|GAOFEN|RESOURCESAT|CARTOSAT|KOMPSAT|ALOS|RADARSAT|SMAP|SWOT|GPM|JASON|CRYOSAT|SMOS|ENMAP|PRISMA|CAPELLA|BLACKSKY|NUSAT|TANDEM|TERRASAR/.test(nn)) {
-      eoNorads.add(norad);
-    }
   }
-  return { byNorad, byName, eoNorads, total: catalog.sats.length };
+  return { byNorad, byName, total: catalog.sats.length };
 }
 
 async function main() {
@@ -168,6 +186,20 @@ async function main() {
   }
   console.log(`SATCAT joined: ${satcatHits}`);
 
+  // SATCAT dates satellites released from the ISS to 1998, the station's own launch.
+  const gcatPath = path.join(DATA, 'gcat.json');
+  if (fs.existsSync(gcatPath)) {
+    const dates = JSON.parse(fs.readFileSync(gcatPath, 'utf8')).launchDates || {};
+    let fixed = 0;
+    for (const [norad, date] of Object.entries(dates)) {
+      if (!byNorad[norad] || byNorad[norad].launchDate === date) continue;
+      byNorad[norad].launchDate = date;
+      byNorad[norad].launchSite = undefined; // also the station's
+      fixed++;
+    }
+    console.log(`Launch dates corrected from GCAT: ${fixed}`);
+  }
+
   // ---- SatNOGS ----
   const satnogs = JSON.parse(fs.readFileSync(satnogsPath, 'utf8'));
   let satnogsHits = 0;
@@ -206,61 +238,76 @@ async function main() {
   console.log(`SatNOGS joined: ${satnogsHits}`);
 
   // ---- CEOS EO Handbook (mission index → summaries) ----
+  // A mission is joined by the NORAD number on its page, or by name when the page has
+  // none. Either way the launch dates must agree: names alone put GOES-1 on GOES 16.
   let ceosHits = 0;
   if (CEOS_LIMIT > 0) {
     console.log('Fetching CEOS mission index…');
-    const indexHtml = curlText(CEOS_INDEX, 45) || '';
-    const missions = [];
-    const re = /data-mission-id="(\d+)"\s+title="([^"]+)"/gi;
-    let m;
-    while ((m = re.exec(indexHtml))) {
-      missions.push({ id: m[1], name: m[2].trim() });
+    const ceosPath = path.join(DATA, 'raw-ceos.json');
+    const cached = SKIP_FETCH && fs.existsSync(ceosPath) ? JSON.parse(fs.readFileSync(ceosPath, 'utf8')) : null;
+    const indexHtml = cached ? cached.index : curlText(CEOS_INDEX, 45) || '';
+    const missions = new Map();
+    for (const row of indexHtml.split(/<tr class="mission-row/).slice(1)) {
+      const m = row.match(/data-mission-id="(\d+)"\s+title="([^"]+)"/i);
+      if (!m || missions.has(m[1])) continue;
+      if (/title="(Planned|Approved|Considered|Prototype|Being developed)[^"]*"/i.test(row)) continue; // not launched
+      missions.set(m[1], { id: m[1], name: m[2].trim() });
     }
-    console.log(`  ${missions.length} missions in index`);
+    const toFetch = [...missions.values()].slice(0, CEOS_LIMIT);
+    console.log(`  ${toFetch.length} launched missions; reading their pages…`);
 
-    // Prefer NORAD join from handbook pages for EO-ish catalog names.
-    const candidates = [];
-    for (const mission of missions) {
-      const nn = normName(mission.name);
-      if (!nn || nn.startsWith('SEE ')) continue;
-      let norad = catalog?.byName.get(nn);
-      if (!norad && catalog) {
-        for (const [cn, n] of catalog.byName) {
-          if (cn === nn || cn.startsWith(`${nn} `) || nn.startsWith(`${cn} `)
-            || cn.startsWith(nn) || nn.startsWith(cn)) {
-            // Prefer EO heuristic names when ambiguous
-            if (catalog.eoNorads.has(n) || cn.length >= 4) { norad = n; break; }
-          }
-        }
+    // A few at a time: quick without leaning on the CEOS server.
+    let nextPage = 0;
+    let failed = 0;
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      while (nextPage < toFetch.length) {
+        const mission = toFetch[nextPage++];
+        mission.html = cached?.pages[mission.id];
+        if (mission.html) continue;
+        mission.html = await curlTextAsync(CEOS_MISSION(mission.id), 25);
+        if (!mission.html) failed++;
+        await sleep(150);
       }
-      if (norad) candidates.push({ ...mission, norad });
-    }
-    // De-dupe by norad (first mission name wins)
-    const seen = new Set();
-    const unique = [];
-    for (const c of candidates) {
-      if (seen.has(c.norad)) continue;
-      seen.add(c.norad);
-      unique.push(c);
-    }
-    const toFetch = unique.slice(0, CEOS_LIMIT);
-    console.log(`  name-matched ${unique.length}; fetching ${toFetch.length} summaries…`);
+    }));
+    fs.writeFileSync(ceosPath, JSON.stringify({
+      index: indexHtml,
+      pages: Object.fromEntries(toFetch.filter((m) => m.html).map((m) => [m.id, m.html])),
+    }));
+    if (failed) console.log(`  ${failed} pages failed to load`);
 
+    const joins = [];
+    let mismatched = 0;
     for (const mission of toFetch) {
-      const html = curlText(CEOS_MISSION(mission.id), 25);
-      await sleep(250);
-      if (!html) continue;
-
-      let norad = mission.norad;
-      const noradM = html.match(/lblNoradNumberLink[\s\S]*?CATNR=(\d+)/i)
-        || html.match(/NORAD Catalog[^0-9]*(\d{3,6})/i);
-      if (noradM) {
-        const n = parseInt(noradM[1], 10);
-        if (Number.isFinite(n) && (!catalog || catalog.byNorad.has(n))) norad = n;
+      if (!mission.html) continue;
+      const launched = parseCeosDate((mission.html.match(/lblLaunchDate">([^<]*)/) || [])[1]);
+      const onPage = Number((mission.html.match(/CATNR=(\d+)/i) || [])[1]) || null;
+      const sameLaunch = (norad) => datesAgree(launched, byNorad[String(norad)]?.launchDate);
+      if (onPage) {
+        if (!byNorad[String(onPage)]) continue; // no longer tracked
+        const sameName = normName(catalog?.byNorad.get(onPage)?.name) === normName(mission.name);
+        if (sameLaunch(onPage) || sameName) joins.push({ mission, norad: onPage, by: 'norad' });
+        else {
+          mismatched++;
+          console.log(`  skip ${mission.name}: NORAD ${onPage} was launched ${byNorad[String(onPage)].launchDate}, not ${launched?.text}`);
+        }
+        continue;
       }
+      if (!launched || launched.precision === 'year' || !catalog) continue;
+      const nn = normName(mission.name);
+      if (nn.length < 3) continue;
+      const hits = [...catalog.byName].filter(([cn, n]) => (
+        (cn === nn || cn.startsWith(`${nn} `) || nn.startsWith(`${cn} `) || cn.replace(/ /g, '') === nn.replace(/ /g, ''))
+        && sameLaunch(n)));
+      if (hits.length) joins.push({ mission, norad: hits[0][1], by: 'name' });
+    }
 
-      const key = String(norad);
-      const entry = byNorad[key] || { norad };
+    // NORAD joins first, so a name match never takes a satellite's own page away.
+    joins.sort((a, b) => (a.by === b.by ? 0 : a.by === 'norad' ? -1 : 1));
+    const byHow = { norad: 0, name: 0 };
+    for (const { mission, norad, by } of joins) {
+      const html = mission.html;
+      const entry = byNorad[String(norad)];
+      if (entry.ceos) continue;
       const ceos = {
         missionId: mission.id,
         name: mission.name,
@@ -285,10 +332,10 @@ async function main() {
       if (titles.length) ceos.instruments = [...new Set(titles)];
       if (!ceos.instruments.length && !ceos.applications) continue;
       entry.ceos = ceos;
-      byNorad[key] = entry;
+      byHow[by]++;
       ceosHits++;
     }
-    console.log(`CEOS joined: ${ceosHits}`);
+    console.log(`CEOS joined: ${ceosHits} (${byHow.norad} by NORAD, ${byHow.name} by name and launch date; ${mismatched} skipped)`);
   }
 
   const payload = {

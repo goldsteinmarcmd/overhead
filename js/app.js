@@ -177,6 +177,7 @@ const dataPromise = Promise.all([
   fetchJson('data/dimensions.json'),
   fetchJson('data/enrichment.json').catch(() => null),
   fetchJson('data/satmeta.json').catch(() => null),
+  fetchJson('data/gcat.json').catch(() => null),
 ]);
 
 let dayMap;
@@ -323,9 +324,10 @@ let curated;
 let dimensions;
 let enrichment;
 let satmeta;
+let gcat;
 try {
   // Started earlier, in parallel with the Earth textures.
-  [meta, catalog, curated, dimensions, enrichment, satmeta] = await dataPromise;
+  [meta, catalog, curated, dimensions, enrichment, satmeta, gcat] = await dataPromise;
 } catch (err) {
   console.error(err);
   statusEl.textContent = 'Couldn’t load the satellite catalog — check your connection and refresh.';
@@ -367,6 +369,23 @@ function enrichmentFor(norad) {
 function satmetaFor(norad) {
   return satmeta?.byNorad?.[String(norad)] || null;
 }
+
+// GCAT rows keep repeated strings in tables; this turns one row back into an object.
+const GCAT_TABLES = {
+  purpose: 'purposes', sector: 'sectors', discipline: 'disciplines', owner: 'owners',
+  state: 'states', maker: 'makers', bus: 'buses', program: 'programs',
+};
+const gcatRowByNorad = new Map((gcat?.sats || []).map((row) => [row[0], row]));
+
+function gcatFor(norad) {
+  const row = gcatRowByNorad.get(norad);
+  if (!row) return null;
+  return Object.fromEntries(gcat.fields.map((f, i) => {
+    const table = GCAT_TABLES[f];
+    return [f, table ? gcat[table][row[i]] ?? null : row[i]];
+  }));
+}
+const gcatSizeIdx = gcat ? gcat.fields.indexOf('sizeM') : -1;
 
 const COVER_UPDATE_MS = 45000;
 let coverTimer = null;
@@ -430,6 +449,8 @@ function lengthMForRow(row) {
   }
   const norad = String(row[fi.norad]);
   if (lengthByKey.has(norad)) return lengthByKey.get(norad);
+  const measured = gcatRowByNorad.get(row[fi.norad])?.[gcatSizeIdx];
+  if (measured) return measured;
   const catId = cats[row[fi.cat]]?.id;
   return categoryLengthM[catId] ?? 2;
 }
@@ -1535,9 +1556,11 @@ function renderPanel(row, dossier) {
 
   if (!dossier) {
     const enrich = enrichmentFor(row[fi.norad]);
-    const purposeBlock = enrich
+    const g = gcatFor(row[fi.norad]);
+    const purposeFrom = enrich?.summary ? 'the UCS Satellite Database' : (g?.purpose ? 'GCAT' : '');
+    const purposeBlock = enrich?.summary
       ? renderEnrichmentPurpose(enrich)
-      : `<section class="dossier-block">
+      : g?.purpose ? renderGcatPurpose(g) : `<section class="dossier-block">
           <p class="eyebrow">Purpose</p>
           <p class="dossier-lead">${escapeHtml(cat?.label ? `Catalogued as ${cat.label.toLowerCase()} — no hand-researched mission dossier yet.` : 'No hand-researched mission dossier yet.')}</p>
         </section>`;
@@ -1565,9 +1588,10 @@ function renderPanel(row, dossier) {
         <div class="cost-card wide"><div class="label">Inclination</div><div class="value">${row[fi.incDeg]}°</div></div>
       </div>
       <ul class="facts">
+        ${gcatFactRows(g)}
         ${satmetaFactRows(smeta, row)}
       </ul>
-      <p class="note">${escapeHtml(sizeScaleNote())} Classification is rule-based from the catalog name.${enrich ? ' Purpose line is from the UCS Satellite Database (auto-joined), not a hand dossier.' : ''} LEO craft move — “currently over” is the live ground track, not a fixed service area.</p>
+      <p class="note">${escapeHtml(sizeScaleNote())} Classification comes from catalog-name rules, then GCAT.${purposeFrom ? ` Purpose line is from ${purposeFrom} (auto-joined), not a hand dossier.` : ''} LEO craft move — “currently over” is the live ground track, not a fixed service area.</p>
     `;
     $('open-op')?.addEventListener('click', () => openBrowse('operator', operatorName));
     $('open-country')?.addEventListener('click', () => openBrowse('country', country.id));
@@ -1651,6 +1675,16 @@ function renderPanel(row, dossier) {
   $('panel-back')?.addEventListener('click', () => showSky());
   if (imgCfg) fillLastImage($('sat-image-slot'), imgCfg, { token: imageryToken });
   startCoverageUpdates();
+}
+
+function gcatFactRows(g) {
+  if (!g) return '';
+  const row = (k, v) => `<li><span class="k">${k}</span><span>${escapeHtml(v)}</span></li>`;
+  const bits = [];
+  if (g.massKg) bits.push(row('Mass', `${g.massEstimated ? '~' : ''}${g.massKg.toLocaleString()} kg${g.massEstimated ? ' (estimate)' : ''}`));
+  if (g.maker) bits.push(row('Maker', g.maker));
+  if (g.bus) bits.push(row('Platform', g.bus));
+  return bits.join('');
 }
 
 function satmetaFactRows(meta, row, { skipLaunchStatus = false } = {}) {
@@ -1770,6 +1804,24 @@ function renderEnrichmentPurpose(enrich) {
       <p class="dossier-lead">${escapeHtml(enrich.summary)}</p>
       ${users ? `<div class="chip-row">${users}</div>` : ''}
       ${metaBits.join('')}
+    </section>
+  `;
+}
+
+/** Purpose for satellites the UCS database never covered (launched after 2023-05-01). */
+function renderGcatPurpose(g) {
+  const metaBit = (k, v) => (v
+    ? `<div class="dossier-meta"><span class="k">${k}</span><span>${escapeHtml(v)}</span></div>`
+    : '');
+  const asOf = gcat.source.asOf ? ` (as of ${gcat.source.asOf})` : '';
+  return `
+    <section class="dossier-block">
+      <p class="eyebrow">Purpose</p>
+      <p class="dossier-lead">${escapeHtml(g.purpose)}${g.discipline ? ` — ${escapeHtml(g.discipline)}` : ''}.${g.comment ? ` ${escapeHtml(g.comment)}.` : ''}</p>
+      ${g.sector ? `<div class="chip-row"><span class="chip">${escapeHtml(g.sector)}</span></div>` : ''}
+      ${metaBit('Owner', g.owner)}
+      ${metaBit('Program', g.program)}
+      <div class="dossier-meta"><span class="k">Source</span><span><a class="narrative-link" href="${escapeHtml(gcat.source.url)}" target="_blank" rel="noopener noreferrer">GCAT, J. McDowell</a>${escapeHtml(asOf)}</span></div>
     </section>
   `;
 }

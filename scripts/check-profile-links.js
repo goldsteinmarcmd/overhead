@@ -5,7 +5,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'profile-link-check.json');
-const UA = 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; link check)';
+const UA = process.env.OVERHEAD_UA
+  || 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; link check)';
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 12;
 
@@ -105,7 +106,34 @@ async function probe(url, method) {
   }
 }
 
+/**
+ * Sites whose status code can't be trusted: both send 200 for pages that don't exist,
+ * and eoPortal sometimes sends 404 for ones that do. The page title settles it.
+ */
+const REAL_PAGE = [
+  [/^https?:\/\/nssdc\.gsfc\.nasa\.gov\/nmc\/spacecraft\//i, /<title>[^<]*Spacecraft - Details/i],
+  [/^https?:\/\/www\.eoportal\.org\/satellite-missions\//i, /<title[^>]*>(?!\s*Page not found)[^<]+ - eoPortal/i],
+];
+
+async function checkByTitle(url, title) {
+  let last;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await sleep(500);
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const ok = res.ok && title.test(await res.text());
+      last = { method: 'GET', status: res.status, statusText: res.statusText, finalUrl: res.url || url, ok, error: ok ? null : 'no such page behind this link' };
+      if (ok) return last;
+    } catch (err) {
+      last = { method: 'GET', status: null, statusText: null, finalUrl: url, ok: false, error: err?.message || String(err) };
+    }
+  }
+  return last;
+}
+
 async function checkUrl(url) {
+  const special = REAL_PAGE.find(([site]) => site.test(url));
+  if (special) return checkByTitle(url, special[1]);
   const head = await probe(url, 'HEAD');
   if (head.ok) return head;
 

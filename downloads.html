@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data — Overhead</title>
+  <meta name="description" content="Download the Overhead satellite catalog — orbits, launch records, purpose text and hand-researched mission costs as CSV and JSON." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    /* app.css locks scrolling for the globe; a text page needs it back. */
+    html, body { overflow: auto; height: auto; }
+
+    .doc {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .doc h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 0 0 0.5rem;
+    }
+    .doc h2 {
+      font-size: 1.05rem;
+      margin: 2.25rem 0 0.6rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .doc p, .doc li, .doc td, .doc th, .doc dd { color: var(--muted); line-height: 1.55; }
+    .doc a { color: var(--accent); }
+    .doc .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .lede { color: var(--ink) !important; font-size: 1.05rem; }
+
+    .bundle {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0.25rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: rgba(76, 201, 240, 0.06);
+    }
+    .bundle a {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+    }
+    .bundle span { color: var(--muted); font-size: 0.9rem; }
+
+    table.files { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    table.files th, table.files td {
+      text-align: left;
+      padding: 0.5rem 0.6rem 0.5rem 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+    table.files th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    table.files td.num { text-align: right; white-space: nowrap; font-family: var(--font-mono); }
+    table.files a { font-family: var(--font-mono); text-decoration: none; border-bottom: 1px solid var(--line); }
+    table.files .note { display: block; margin-top: 0.15rem; font-size: 0.86rem; opacity: 0.85; }
+
+    pre {
+      margin: 0.75rem 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: rgba(5, 8, 15, 0.6);
+    }
+    pre, code { font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink); }
+    code { color: var(--ink); }
+
+    dl.dict { margin: 0.5rem 0 0; }
+    dl.dict dt {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-top: 0.7rem;
+    }
+    dl.dict dd { margin: 0.15rem 0 0; font-size: 0.93rem; }
+
+    .caveat { margin: 0.6rem 0; }
+    .caveat strong { color: var(--ink); }
+    .stamp { font-size: 0.86rem; font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <a class="back" href="./">← Overhead</a>
+    <h1>Data</h1>
+    <p class="lede">
+      Everything behind the globe, as flat files you can open in a spreadsheet, pandas, R or DuckDB.
+      No API key, no sign-up, no rate limit.
+    </p>
+    <p class="stamp" id="stamp">Loading file list…</p>
+
+    <div class="bundle" id="bundle" hidden>
+      <a id="bundle-link" href="downloads/overhead-data.zip" download>overhead-data.zip</a>
+      <span id="bundle-size"></span>
+      <span>— every file below, one download</span>
+    </div>
+
+    <h2>Files</h2>
+    <table class="files">
+      <thead>
+        <tr><th>File</th><th class="num">Rows</th><th class="num">Size</th></tr>
+      </thead>
+      <tbody id="file-rows">
+        <tr><td colspan="3">
+          If this list is empty, browse <a href="downloads/">downloads/</a> directly.
+        </td></tr>
+      </tbody>
+    </table>
+
+    <h2>Start here</h2>
+    <p>
+      <code>satellites.csv</code> is the table most questions need: one row per tracked object,
+      with orbit, launch record and purpose text already joined — no assembly required.
+    </p>
+<pre><code>import pandas as pd
+
+sats = pd.read_csv("satellites.csv")
+sats.groupby("country")["norad_id"].count().sort_values(ascending=False)</code></pre>
+<pre><code>-- DuckDB reads it in place, straight off the web
+SELECT category_label, count(*) AS objects
+FROM 'https://goldsteinmarcmd.github.io/overhead/downloads/satellites.csv'
+GROUP BY 1 ORDER BY 2 DESC;</code></pre>
+<pre><code>const sats = await fetch('https://goldsteinmarcmd.github.io/overhead/downloads/satellites.json')
+  .then((r) => r.json());
+sats.filter((s) => s.orbit_class === 'GEO' &amp;&amp; s.purpose === 'Communications').length;</code></pre>
+
+    <h2>How the tables join</h2>
+    <ul>
+      <li><code>norad_id</code> — links <code>satellites.csv</code> and <code>tle.csv</code>.</li>
+      <li><code>dossier_key</code> — links <code>satellites.csv</code>, <code>dossiers.csv</code>,
+          <code>dossier_results.csv</code> and <code>dimensions.csv</code>.</li>
+      <li><code>category</code>, <code>country_code</code>, <code>operator</code> — link to the
+          <code>summary_*.csv</code> tables.</li>
+    </ul>
+    <p>
+      A <code>dossier_key</code> is either a NORAD id as text (<code>25544</code>) or a constellation
+      id (<code>starlink</code>), so a single dossier can cover thousands of objects.
+      <code>objects_matched</code> in <code>dossiers.csv</code> says how many.
+    </p>
+
+    <h2>satellites.csv columns</h2>
+    <dl class="dict">
+      <dt>norad_id · cospar_id · name</dt>
+      <dd>Catalog number, international designator, and the CelesTrak object name.</dd>
+
+      <dt>category · category_label · country_code · country · operator</dt>
+      <dd>Overhead's own classification: name rules first, then GCAT. Useful for filtering; not an authority.</dd>
+
+      <dt>orbit_class · perigee_km · apogee_km · inclination_deg · eccentricity · mean_motion_rev_per_day · period_min</dt>
+      <dd>Orbit geometry derived from the element set. Altitudes are above Earth's equatorial radius (6,378 km).</dd>
+
+      <dt>tle_epoch_utc</dt>
+      <dd>When the element set was valid. Everything orbital in the row is only as fresh as this.</dd>
+
+      <dt>launch_date · launch_site · object_type · ops_status</dt>
+      <dd>From the CelesTrak SATCAT. <code>object_type</code> is PAY (payload), R/B (rocket body), DEB, UNK.</dd>
+
+      <dt>purpose · purpose_detail · purpose_source · purpose_as_of</dt>
+      <dd>From the UCS Satellite Database where it has the object (frozen at its last release, 2023-05-01),
+          otherwise from GCAT, which is still updated. <code>purpose_source</code> says which; the two use
+          different wording, so check it before grouping by purpose.</dd>
+
+      <dt>purpose_users · ucs_operator · ucs_comments</dt>
+      <dd>UCS only, operator-reported. Empty for anything launched after 2023-05-01.</dd>
+
+      <dt>sector · owner · owner_state · manufacturer · bus · program</dt>
+      <dd>From GCAT. <code>sector</code> is commercial, civil government, defense, or amateur / academic.
+          <code>owner_state</code> is GCAT's own country code.</dd>
+
+      <dt>mass_kg · mass_is_estimate · size_m · size_is_estimate</dt>
+      <dd>From GCAT. Launch mass and largest dimension including solar panels. Many are estimates.</dd>
+
+      <dt>satnogs_description · ceos_instruments · ceos_applications</dt>
+      <dd>SatNOGS smallsat notes and CEOS instrument lists where a mission matched.</dd>
+
+      <dt>nssdca_url · eoportal_url</dt>
+      <dd>NASA NSSDCA and ESA eoPortal mission pages. Filled only where the page really exists,
+          so about 100 satellites have one.</dd>
+
+      <dt>has_dossier · dossier_key</dt>
+      <dd>Whether a hand-researched dossier covers this object, and which one.</dd>
+    </dl>
+
+    <h2>Read before you publish a number</h2>
+    <p class="caveat">
+      <strong>Positions are visualization-grade.</strong> SGP4 on public element sets: kilometres of
+      error, worse for high-drag or recently manoeuvred objects. Not for conjunction or ops work.
+    </p>
+    <p class="caveat">
+      <strong>Costs are not comparable line items.</strong> Each figure carries a confidence label
+      (<code>published</code>, <code>reported</code>, <code>estimated</code>, <code>undisclosed</code>)
+      and is in then-year dollars, not inflation-adjusted. Read <code>cost_build_note</code> first.
+    </p>
+    <p class="caveat">
+      <strong>Constellation dossier costs are not on one basis.</strong> Most are a per-satellite
+      unit cost (Starlink ~$800k each); a few are programme totals (QZSS).
+      <code>cost_build_display</code> and <code>cost_build_note</code> say which — joining
+      <code>dossiers.csv</code> onto 17k rows and summing blindly produces a number that means nothing.
+    </p>
+    <p class="caveat">
+      <strong>Catalog numbers now go past 99999.</strong> The TLE format only has room for five
+      characters, so newer objects use Alpha-5 ids in their element lines (<code>A1778</code> = 101778).
+      Older SGP4 libraries may reject those. <code>norad_id</code> is always the plain number.
+    </p>
+
+    <h2>Sources and attribution</h2>
+    <table class="files">
+      <tbody>
+        <tr><td><a href="https://celestrak.org">CelesTrak</a></td><td>TLEs, SATCAT launch dates and status</td></tr>
+        <tr><td><a href="https://www.ucs.org/resources/satellite-database">UCS Satellite Database</a></td><td>purpose, users, operator comments (to 2023-05-01)</td></tr>
+        <tr><td><a href="https://planet4589.org/space/gcat/">GCAT, J. McDowell</a> (CC BY 4.0)</td><td>purpose since 2023, sector, owner, maker, mass, size</td></tr>
+        <tr><td><a href="https://db.satnogs.org">SatNOGS DB</a></td><td>smallsat descriptions</td></tr>
+        <tr><td><a href="https://database.eohandbook.com">CEOS</a> · <a href="https://www.eoportal.org">ESA eoPortal</a></td><td>Earth-observation instruments and mission pages</td></tr>
+        <tr><td><a href="https://nssdc.gsfc.nasa.gov">NASA NSSDCA</a></td><td>spacecraft archive links</td></tr>
+        <tr><td>Overhead dossiers</td><td>cost, purpose, results, dimensions</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Upstream data keeps its own terms — check each link before redistributing. The hand-researched
+      dossier text and the joins in these files are CC BY 4.0: credit
+      “Overhead (goldsteinmarcmd.github.io/overhead)”.
+      Full data dictionary and caveats: <a href="downloads/README.md">downloads/README.md</a>.
+      Found an error? <a href="https://github.com/goldsteinmarcmd/overhead/issues">Open an issue</a>.
+    </p>
+  </div>
+
+  <script type="module">
+    import { initAnalytics } from './js/analytics.js';
+    initAnalytics({
+      collectUrl: 'https://terrytime-xytglqjhja-ew.a.run.app',
+      siteId: 'overhead',
+      productName: 'Overhead',
+      privacyUrl: 'privacy.html',
+    });
+  </script>
+  <script>
+    const fmtBytes = (b) => {
+      if (!Number.isFinite(b)) return '';
+      if (b >= 1048576) return `${(b / 1048576).toFixed(1)} MB`;
+      if (b >= 1024) return `${Math.round(b / 1024)} KB`;
+      return `${b} B`;
+    };
+    const fmtRows = (n) => (Number.isFinite(n) ? n.toLocaleString() : '');
+
+    fetch('downloads/manifest.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((m) => {
+        const stamp = document.getElementById('stamp');
+        stamp.textContent = [
+          `Built ${String(m.generated).slice(0, 10)}`,
+          `element sets from ${String(m.catalogGenerated).slice(0, 10)}`,
+          `${m.objects.toLocaleString()} objects`,
+          `${m.dossiers} researched dossiers`,
+        ].join(' · ');
+
+        if (m.bundle) {
+          document.getElementById('bundle-size').textContent = fmtBytes(m.bundle.bytes);
+          document.getElementById('bundle-link').setAttribute('href', `downloads/${m.bundle.file}`);
+          document.getElementById('bundle').hidden = false;
+        }
+
+        const tbody = document.getElementById('file-rows');
+        tbody.replaceChildren(...m.files.map((f) => {
+          const tr = document.createElement('tr');
+
+          const tdFile = document.createElement('td');
+          const a = document.createElement('a');
+          a.href = `downloads/${f.file}`;
+          a.textContent = f.file;
+          a.setAttribute('download', '');
+          const note = document.createElement('span');
+          note.className = 'note';
+          note.textContent = f.note || f.title || '';
+          tdFile.append(a, note);
+
+          const tdRows = document.createElement('td');
+          tdRows.className = 'num';
+          tdRows.textContent = fmtRows(f.rows);
+
+          const tdSize = document.createElement('td');
+          tdSize.className = 'num';
+          tdSize.textContent = fmtBytes(f.bytes);
+
+          tr.append(tdFile, tdRows, tdSize);
+          return tr;
+        }));
+      })
+      .catch(() => {
+        document.getElementById('stamp').textContent =
+          'File list unavailable — browse downloads/ directly.';
+      });
+  </script>
+</body>
+</html>

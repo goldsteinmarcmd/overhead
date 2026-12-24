@@ -16,8 +16,10 @@
       "costLaunch": "Cost to place it in orbit.",
       "maintenance": "What it currently costs to keep flying, per year.",
       "purpose": "Why the spacecraft (or constellation) exists: one-sentence intent, users, key instruments/measures.",
-      "results": "What it has delivered: headline outcome, dated bullets with sources, and what it still produces today."
-    }
+      "results": "What it has delivered: headline outcome, dated bullets with sources, and what it still produces today.",
+      "status": "Where the mission stands. Checked on the statusReviewed date against the SATCAT status, and against operator news where there was any."
+    },
+    "statusReviewed": "2026-12-23"
   },
   "satellites": [
     {
@@ -60,7 +62,7 @@
         "confidence": "published",
         "note": "~$1.3B station operations & research, ~$1.8B crew and cargo transport. Roscosmos/ESA/JAXA/CSA spend on top of this."
       },
-      "status": "Operational — retirement planned for 2030–2031 via a controlled deorbit vehicle (SpaceX, $843M contract)",
+      "status": "Operational — deorbit planned for around the end of 2030 using a SpaceX-built vehicle ($843M contract); a Senate bill would extend it to 2032",
       "designLife": "Certified through 2030",
       "mass": "~450,000 kg",
       "orbitClass": "LEO",
@@ -231,13 +233,14 @@
         "confidence": "published",
         "note": "NASA astrophysics operating line for Hubble. No longer serviceable — the Shuttle retired in 2011, and three of six gyroscopes remain; the telescope has flown in reduced one-gyro mode since 2024."
       },
-      "status": "Operational — orbit decaying, reentry expected in the 2030s without a reboost mission",
+      "status": "Operational — NASA projects reentry in 2033–2034 without a reboost, and asked industry for reboost options in October 2026",
       "designLife": "15 years (has flown 36)",
       "mass": "11,110 kg",
       "orbitClass": "LEO",
       "sources": [
         "NASA FY budget requests, Astrophysics division",
-        "NASA/STScI Hubble program office"
+        "NASA/STScI Hubble program office",
+        "NASA Hubble reboost request for information, October 2026"
       ],
       "purpose": {
         "summary": "Observe the universe in ultraviolet, visible, and near-infrared from above Earth’s atmosphere.",
@@ -321,13 +324,15 @@
         "confidence": "published",
         "note": "NASA's FY2025 request proposed winding Chandra down; the operating budget was cut sharply and the mission's future is reviewed annually."
       },
-      "status": "Operational but budget-threatened — thermal degradation limits observing angles",
+      "status": "Operational but budget-threatened — the FY2027 request would cancel it; House appropriators would keep it running",
       "designLife": "5 years (has flown 26)",
       "mass": "4,790 kg",
       "orbitClass": "HEO",
       "sources": [
         "NASA FY2025 Budget Request",
-        "Chandra X-ray Center operating reports"
+        "Chandra X-ray Center operating reports",
+        "AAS summary of the FY2027 President’s Budget Request",
+        "The Planetary Society, House FY2027 appropriations summary"
       ],
       "purpose": {
         "summary": "Map the high-energy universe in X-rays — black holes, galaxy clusters, supernova remnants.",
@@ -411,13 +416,14 @@
         "confidence": "reported",
         "note": "One of NASA's cheaper operating astrophysics missions."
       },
-      "status": "Operational",
+      "status": "Operational — the FY2027 budget request would cancel it",
       "designLife": "5 years (goal 10; has flown 18)",
       "mass": "4,303 kg",
       "orbitClass": "LEO",
       "sources": [
         "NASA Astrophysics Division budget",
-        "NASA Fermi mission pages"
+        "NASA Fermi mission pages",
+        "AAS summary of the FY2027 President’s Budget Request"
       ],
       "purpose": {
         "summary": "All-sky gamma-ray observatory for high-energy transients and the extragalactic background.",
@@ -566,15 +572,17 @@
         "usdPerYear": 8000000,
         "display": "~$8M/yr",
         "confidence": "reported",
-        "note": "Faced a proposed FY2025 termination; reprieved. A 2024–2025 orbital decay problem prompted a commercial reboost study."
+        "note": "Faced a proposed FY2025 termination; reprieved. Rising solar activity then pulled the orbit down faster than planned, and NASA paid Katalyst Space $30M to attempt a reboost."
       },
-      "status": "Operational — orbit decaying faster than planned",
+      "status": "Reentered 4 November 2026 — science ended in October after a commercial reboost attempt failed",
       "designLife": "2 years (has flown 21)",
       "mass": "1,470 kg",
       "orbitClass": "LEO",
       "sources": [
         "NASA Astrophysics Senior Review",
-        "NASA FY2025 Budget Request"
+        "NASA FY2025 Budget Request",
+        "NASA Swift blog, October–November 2026",
+        "SpacePolicyOnline, 19 August 2026"
       ],
       "purpose": {
         "summary": "Rapid multi-wavelength follow-up of gamma-ray bursts and other transients.",
@@ -602,9 +610,15 @@
             "year": 2022,
             "confidence": "published",
             "source": "NASA Swift / Fermi GRB 221009A papers"
+          },
+          {
+            "confidence": "published",
+            "text": "Reentered over North Sumatra on 4 November 2026 after 22 years in orbit. Katalyst’s LINK spacecraft had been sent to raise its orbit, but attitude-control problems ended the attempt in August.",
+            "year": 2026,
+            "source": "NASA Swift blog / Spaceflight Now / SpacePolicyOnline"
           }
         ],
-        "stillDoing": "Rapid GRB and multi-messenger follow-up despite accelerated orbital decay (NASA GSFC / Penn State)."
+        "stillDoing": "Mission over. No new observations."
       }
     },
     {
@@ -801,15 +815,16 @@
         "usdPerYear": 20000000,
         "display": "~$20M/yr",
         "confidence": "estimated",
-        "note": "Now drifting out of its controlled orbit — NASA stopped maintaining the mean local time in 2020 as fuel ran low."
+        "note": "Drifting since 2020, when NASA stopped maintaining the mean local time as fuel ran low. The last of the fuel is being used to lower the orbit."
       },
-      "status": "Operational but drifting — instruments degrading, decommissioning expected ~2026",
+      "status": "Science ended 1 December 2026 — lowering its orbit before final power-off in January 2027",
       "designLife": "6 years (has flown 26)",
       "mass": "5,190 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
         "NASA Earth Science Division budget",
-        "NASA EOS project office"
+        "NASA EOS project office",
+        "NASA Science News, “NASA’s Terra Mission to End”, 17 November 2026"
       ],
       "purpose": {
         "summary": "Flagship Earth Observing System platform for climate, atmosphere, land, and ocean processes.",
@@ -851,9 +866,15 @@
             "year": 2001,
             "confidence": "published",
             "source": "NASA/METI ASTER"
+          },
+          {
+            "confidence": "published",
+            "text": "Stopped collecting science data on 1 December 2026, almost 27 years into a mission designed for six.",
+            "year": 2026,
+            "source": "NASA Science News, 17 November 2026"
           }
         ],
-        "stillDoing": "Continuing climate and disaster-support data products via NASA EOSDIS (aging platform)."
+        "stillDoing": "No new science data. The 27-year record stays free and public through NASA EOSDIS."
       }
     },
     {
@@ -896,12 +917,13 @@
         "confidence": "estimated",
         "note": "Left the A-Train in 2022 as fuel depleted; now drifting."
       },
-      "status": "Operational but drifting — passivation planned",
+      "status": "Operational but drifting — NASA’s 2026 review recommended continuing into FY2027",
       "designLife": "6 years (has flown 24)",
       "mass": "2,934 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
-        "NASA Earth Science Division budget"
+        "NASA Earth Science Division budget",
+        "2026 NASA Earth Science Senior Review Summary Report"
       ],
       "purpose": {
         "summary": "Afternoon Earth Observing System satellite focused on the water cycle and atmosphere.",
@@ -1335,13 +1357,14 @@
         "confidence": "published",
         "note": "The EU Copernicus programme's total budget is ~€5.8B for 2021–2027, covering all Sentinels, ground segment and data distribution."
       },
-      "status": "Operational — its twin Sentinel-1B failed in December 2021 and was replaced by Sentinel-1C in 2024",
+      "status": "Retired — operations ended 30 June 2026; Sentinel-1C and Sentinel-1D now fly the mission",
       "designLife": "7 years (has flown 12)",
       "mass": "2,300 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
         "ESA Copernicus programme documentation",
-        "EU Multiannual Financial Framework 2021–2027"
+        "EU Multiannual Financial Framework 2021–2027",
+        "ESA Sentinel Online, 30 June 2026"
       ],
       "purpose": {
         "summary": "All-weather C-band radar imaging for Copernicus — land, ice, maritime, and emergency response.",
@@ -1380,9 +1403,15 @@
             "year": 2015,
             "confidence": "published",
             "source": "EUMETSAT / national ice services using S-1"
+          },
+          {
+            "confidence": "published",
+            "text": "Retired on 30 June 2026 after 12 years, once Sentinel-1C and Sentinel-1D were both fully operational.",
+            "year": 2026,
+            "source": "ESA Sentinel Online"
           }
         ],
-        "stillDoing": "Operational Copernicus SAR (constellation status varies as A/B/C units age/replace)."
+        "stillDoing": "Mission over for this satellite. Sentinel-1C and Sentinel-1D continue the service."
       }
     },
     {
@@ -1425,12 +1454,13 @@
         "confidence": "published",
         "note": "See Sentinel-1A."
       },
-      "status": "Operational",
+      "status": "Operational — extension campaign alongside Sentinel-2B and 2C, planned to the end of 2026",
       "designLife": "7 years (has flown 11)",
       "mass": "1,140 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
-        "ESA Copernicus programme documentation"
+        "ESA Copernicus programme documentation",
+        "Copernicus — Sentinel-2A extension campaign prolonged until the end of 2026"
       ],
       "purpose": {
         "summary": "High-resolution multispectral optical imaging for land monitoring under Copernicus.",
@@ -1465,7 +1495,7 @@
             "source": "Copernicus user uptake reports"
           }
         ],
-        "stillDoing": "Operational multispectral land imaging; open data via Copernicus Data Space."
+        "stillDoing": "Extra land imaging on top of the main Sentinel-2B and 2C pair, which it handed over to in early 2025. Data stays open via Copernicus Data Space."
       }
     },
     {
@@ -1508,13 +1538,14 @@
         "confidence": "published",
         "note": "Operated inside the JPSS ground system — see NOAA-20."
       },
-      "status": "Operational",
+      "status": "Deorbited 12 December 2026 — NOAA-20 and NOAA-21 carry on its work",
       "designLife": "5 years (has flown 14)",
       "mass": "2,128 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
         "NOAA JPSS program budget",
-        "GAO NPOESS reports"
+        "GAO NPOESS reports",
+        "NOAA NESDIS, Suomi NPP mission page (December 2026)"
       ],
       "purpose": {
         "summary": "Bridge NOAA/NASA polar orbiter for weather and climate continuity after the POES/EOS era.",
@@ -1550,9 +1581,15 @@
             "year": 2012,
             "confidence": "published",
             "source": "NOAA JPSS"
+          },
+          {
+            "confidence": "published",
+            "text": "Deliberately deorbited after 15 years: science data ended 2 November 2026, then 10 burns over 12 days lowered it by about 600 km for a controlled reentry over the South Pacific on 12 December.",
+            "year": 2026,
+            "source": "NOAA NESDIS"
           }
         ],
-        "stillDoing": "Aging but historically critical polar weather/climate observations."
+        "stillDoing": "Mission over. NOAA-20 and NOAA-21 supply the same VIIRS, CrIS and ATMS observations."
       }
     },
     {
@@ -1595,16 +1632,17 @@
         "confidence": "published",
         "note": "NOAA's JPSS line covers satellites, ground system and operations. Lifecycle cost through 2038 is ~$11.3B."
       },
-      "status": "Operational — primary US afternoon-orbit weather satellite",
+      "status": "Operational — secondary US afternoon-orbit weather satellite, behind NOAA-21 since March 2024",
       "designLife": "7 years",
       "mass": "2,540 kg",
       "orbitClass": "LEO (sun-synchronous)",
       "sources": [
         "NOAA budget submissions",
-        "GAO-24 JPSS assessments"
+        "GAO-24 JPSS assessments",
+        "NOAA — NOAA-21 now the primary satellite in the JPSS fleet (Mar 2024)"
       ],
       "purpose": {
-        "summary": "Primary JPSS-1 polar satellite for operational weather forecasting and climate monitoring.",
+        "summary": "First JPSS polar satellite, for operational weather forecasting and climate monitoring.",
         "users": [
           "civil",
           "science"
@@ -1637,7 +1675,7 @@
             "source": "NOAA / NASA VIIRS"
           }
         ],
-        "stillDoing": "Operational polar weather satellite in the JPSS constellation."
+        "stillDoing": "Backs up NOAA-21 in the afternoon orbit; its soundings and imagery still feed forecasts."
       }
     },
     {
@@ -1686,7 +1724,8 @@
       "orbitClass": "GEO",
       "sources": [
         "NOAA GOES-R program budget",
-        "GAO-06-993 and follow-on GOES-R cost reports"
+        "GAO-06-993 and follow-on GOES-R cost reports",
+        "NOAA — GOES-19 declared operational GOES-East (Apr 2025)"
       ],
       "purpose": {
         "summary": "Geostationary weather satellite for the Americas — continuous imagery and severe-storm warning support.",
@@ -1726,7 +1765,7 @@
             "source": "NOAA/NWS"
           }
         ],
-        "stillDoing": "Operational GOES East (roles rotate with newer GOES-R series satellites)."
+        "stillDoing": "In storage at 104.7°W as the backup for NOAA’s geostationary fleet. GOES-19 took over as GOES East on 7 April 2025."
       }
     },
     {
@@ -2005,14 +2044,15 @@
         "confidence": "published",
         "note": "Covers constellation operations, sustainment and the ground segment. The OCX ground control program alone has cost over $7B and ran roughly eight years late."
       },
-      "status": "Operational — 31 satellites usable across Blocks IIR, IIR-M, IIF and III",
+      "status": "Operational — 32 satellites across Blocks IIR, IIR-M, IIF and III; the tenth and last GPS III launched in April 2026",
       "designLife": "15 years",
       "mass": "3,880 kg",
       "orbitClass": "MEO (20,180 km, 6 planes at 55°)",
       "sources": [
         "GAO-21-105 Weapon Systems Annual Assessment",
         "GPS IIIF Selected Acquisition Report, December 2022 (DoD)",
-        "SpaceNews, GPS III cost growth reporting"
+        "SpaceNews, GPS III cost growth reporting",
+        "Lockheed Martin press release, 21 April 2026"
       ],
       "purpose": {
         "summary": "Next-generation US Global Positioning System satellites — more accurate, robust civil and military PNT.",
@@ -2046,14 +2086,20 @@
             "year": 2020,
             "confidence": "published",
             "source": "USSF / Lockheed Martin GPS III"
+          },
+          {
+            "confidence": "published",
+            "text": "SV10, the final GPS III satellite, launched on 21 April 2026, completing the block.",
+            "year": 2026,
+            "source": "Lockheed Martin"
           }
         ],
-        "stillDoing": "Growing GPS III fraction of the operational GPS constellation (Space Force)."
+        "stillDoing": "Growing GPS III share of the constellation, with production moved on to GPS IIIF (Space Force)."
       }
     },
     {
       "constellation": "galileo",
-      "matchPrefix": "GSAT",
+      "matchPrefix": "GSAT0",
       "name": "Galileo",
       "shortName": "Galileo",
       "category": "navigation",
@@ -2092,14 +2138,15 @@
         "confidence": "published",
         "note": "EU allocated €9.0B to Galileo and EGNOS for 2021–2027 covering operations, replenishment and the second generation."
       },
-      "status": "Operational — 24 usable satellites plus spares; Galileo Second Generation in development",
+      "status": "Operational — 34 satellites in orbit; four first-generation satellites still to launch, Second Generation in development",
       "designLife": "12 years",
       "mass": "733 kg (FOC)",
       "orbitClass": "MEO (23,222 km, 3 planes at 56°)",
       "sources": [
         "EU Space Programme Regulation 2021/696",
         "ESA Galileo programme documentation",
-        "EUSPA"
+        "EUSPA",
+        "ESA, “Two new Galileo satellites enter service”, July 2026"
       ],
       "purpose": {
         "summary": "Europe’s independent global navigation satellite system for civil positioning, navigation, and timing.",
@@ -2179,7 +2226,7 @@
         "confidence": "undisclosed",
         "note": "Replenishment launches continue at a few per year."
       },
-      "status": "Operational — 30+ satellites in a mixed MEO/IGSO/GEO architecture",
+      "status": "Operational — the whole BeiDou system, generations 2 and 3, has 50 satellites in service",
       "designLife": "12 years",
       "mass": "1,000–4,600 kg depending on orbit",
       "orbitClass": "MEO 21,528 km + IGSO + GEO",
@@ -2215,6 +2262,12 @@
             "year": 2020,
             "confidence": "published",
             "source": "CSNO BeiDou service description"
+          },
+          {
+            "confidence": "reported",
+            "text": "China reported completing an in-orbit upgrade of the whole constellation in July 2026.",
+            "year": 2026,
+            "source": "CGTN / China Daily"
           }
         ],
         "stillDoing": "Operational global BDS-3 PNT and value-added services; replenishment continues."
@@ -2262,14 +2315,15 @@
         "confidence": "estimated",
         "note": "Sanctions since 2022 have constrained access to radiation-hardened foreign components, slowing GLONASS-K2 production."
       },
-      "status": "Operational — ~24–26 satellites, several past design life",
+      "status": "Operational — 23 satellites in service on 19 December 2026, several past design life",
       "designLife": "7 years (M) / 10 years (K)",
       "mass": "1,415 kg (M) / 935 kg (K)",
       "orbitClass": "MEO (19,140 km, 3 planes at 64.8°)",
       "sources": [
         "Russian Federal Space Program documents",
         "ISS Reshetnev",
-        "Information-Analytical Centre (glonass-iac.ru)"
+        "Information-Analytical Centre (glonass-iac.ru)",
+        "GLONASS constellation status, glonass-iac.ru, 19 December 2026"
       ],
       "purpose": {
         "summary": "Russia’s global navigation satellite system.",
@@ -2344,12 +2398,13 @@
         "confidence": "undisclosed",
         "note": "Operated under a PFI service contract; expanding to 7 satellites."
       },
-      "status": "Operational — expanding to a 7-satellite constellation",
+      "status": "Operational — six satellites in orbit after QZS-7 launched in August 2026; QZS-5 was lost in a December 2025 launch failure",
       "designLife": "15 years",
       "mass": "4,000 kg",
       "orbitClass": "IGSO (quasi-zenith) + GEO",
       "sources": [
-        "Cabinet Office of Japan QZSS documentation"
+        "Cabinet Office of Japan QZSS documentation",
+        "JAXA press release, 11 August 2026"
       ],
       "purpose": {
         "summary": "Japan’s regional GNSS augmentation for the Asia-Oceania region.",
@@ -2378,9 +2433,15 @@
             "year": 2020,
             "confidence": "published",
             "source": "Cabinet Office QZSS / UNOOSA briefings"
+          },
+          {
+            "confidence": "published",
+            "text": "QZS-7 reached orbit in August 2026. QZS-5 had been lost with its H3 rocket on 22 December 2025.",
+            "year": 2026,
+            "source": "JAXA"
           }
         ],
-        "stillDoing": "Operational regional PNT and CLAS; constellation expanding toward seven satellites."
+        "stillDoing": "Operational regional PNT and CLAS; still one satellite short of the planned seven."
       }
     },
     {
@@ -2394,12 +2455,12 @@
       "flag": "🇺🇸",
       "manufacturer": "SpaceX, Redmond, Washington",
       "built": {
-        "text": "Announced 2015. Production reached ~5 satellites per day by 2023. Generations: v0.9 (2019), v1.0, v1.5 with laser links (2021), v2 mini (2023), v3 for Starship (2025).",
+        "text": "Announced 2015. Production reached ~5 satellites per day by 2023. Generations: v0.9 (2019), v1.0, v1.5 with laser links (2021), v2 mini (2023), v2 mini Optimized (2024), v3 on Starship (September 2026).",
         "year": 2019
       },
       "launched": {
         "date": "2019-05-23",
-        "vehicle": "Falcon 9 Block 5 — 60 at a time initially, now 20–28 v2 mini per flight",
+        "vehicle": "Falcon 9 Block 5 — 60 at a time initially, now 20–28 v2 mini per flight; v3 flies on Starship, 26 at a time",
         "site": "Cape Canaveral, Kennedy and Vandenberg"
       },
       "settled": {
@@ -2426,12 +2487,13 @@
       },
       "status": "Operational — the largest satellite constellation ever built, and roughly two-thirds of all active satellites",
       "designLife": "~5 years",
-      "mass": "260 kg (v1.0) / 730 kg (v2 mini)",
+      "mass": "260 kg (v1.0) / 530–960 kg (v2 mini variants) / ~2,000 kg (v3)",
       "orbitClass": "LEO (mostly 540–570 km at 43°, 53°, 70° and 97° polar)",
       "sources": [
         "SpaceX Gen2 Starlink FCC filings",
         "Elon Musk public statements on unit cost",
-        "SpaceNews and Wikipedia 'List of Starlink launches' for cadence"
+        "SpaceNews and Wikipedia 'List of Starlink launches' for cadence",
+        "GCAT (J. McDowell) for satellite versions and masses"
       ],
       "purpose": {
         "summary": "Low-Earth-orbit broadband constellation to deliver internet where fiber and cellular are scarce or contested.",
@@ -2450,10 +2512,10 @@
         "headline": "Largest satellite constellation ever — consumer and government broadband at scale.",
         "bullets": [
           {
-            "text": "Millions of users across 100+ countries; primary connectivity for many rural and maritime customers.",
-            "year": 2024,
+            "text": "12 million subscribers by the end of June 2026, across more than 160 countries and markets.",
+            "year": 2026,
             "confidence": "reported",
-            "source": "SpaceX Starlink updates / regulatory filings"
+            "source": "SpaceX quarterly figures via LeoSat Network"
           },
           {
             "text": "Became critical wartime and disaster connectivity (notably Ukraine and hurricane responses).",
@@ -2466,6 +2528,12 @@
             "year": 2021,
             "confidence": "published",
             "source": "FCC / IAU / NASA orbital debris discussions"
+          },
+          {
+            "text": "First v3 satellites reached orbit on Starship on 28 September 2026; 52 were up by mid-November.",
+            "year": 2026,
+            "confidence": "reported",
+            "source": "CelesTrak SATCAT / GCAT"
           }
         ],
         "stillDoing": "Rapidly expanding LEO broadband; military/government variants (e.g. Starshield) alongside consumer service."
@@ -2510,16 +2578,17 @@
         "usdPerYear": 0,
         "display": "Undisclosed",
         "confidence": "undisclosed",
-        "note": "OneWeb went bankrupt in March 2020 after raising $3.4B, was bought by the UK government and Bharti for $1B, and merged with Eutelsat in 2023. A second-generation constellation is planned."
+        "note": "OneWeb went bankrupt in March 2020 after raising $3.4B, was bought by the UK government and Bharti for $1B, and merged with Eutelsat in 2023. Replacing the first generation takes a planned 669 new satellites, built by Airbus."
       },
-      "status": "Operational — 648 satellites",
+      "status": "Operational — 683 satellites in orbit, including the first 32 replacements launched on 7 December 2026",
       "designLife": "7 years",
       "mass": "150 kg",
       "orbitClass": "LEO (1,200 km, 12 planes at 87.9° — near-polar)",
       "sources": [
         "Eutelsat Group annual reports",
         "Airbus OneWeb Satellites",
-        "UK Government OneWeb acquisition documents"
+        "UK Government OneWeb acquisition documents",
+        "Eutelsat press release, December 2026"
       ],
       "purpose": {
         "summary": "LEO broadband constellation (Eutelsat OneWeb) for enterprise and government connectivity.",
@@ -2548,6 +2617,12 @@
             "year": 2024,
             "confidence": "reported",
             "source": "Eutelsat–Intelsat LEO partnership release"
+          },
+          {
+            "confidence": "published",
+            "text": "First 32 of a planned 669 replacement satellites launched on a Falcon 9 on 7 December 2026.",
+            "year": 2026,
+            "source": "Eutelsat / Data Center Dynamics"
           }
         ],
         "stillDoing": "Commercial LEO broadband ramp-up as ground gateways and landing rights expand."
@@ -2833,13 +2908,14 @@
         "confidence": "published",
         "note": "The clearest public example of what a satellite failure actually costs. Viasat recorded a $420M insurance recovery and the third ViaSat-3 was re-planned around the loss."
       },
-      "status": "Degraded — antenna deployment failure, operating at a fraction of design capacity",
+      "status": "Degraded — antenna deployment failure left it at a fraction of design capacity; ViaSat-3 F2 now covers the Americas",
       "designLife": "15 years",
       "mass": "6,400 kg",
       "orbitClass": "GEO",
       "sources": [
         "Viasat SEC filings and investor calls, 2023–2024",
-        "SpaceNews coverage of the ViaSat-3 anomaly"
+        "SpaceNews coverage of the ViaSat-3 anomaly",
+        "Viasat press release, 17 September 2026"
       ],
       "purpose": {
         "summary": "Ultra-high-capacity GEO broadband satellite for the Americas.",
@@ -2867,9 +2943,15 @@
             "year": 2024,
             "confidence": "reported",
             "source": "Viasat investor updates / SpaceNews"
+          },
+          {
+            "confidence": "published",
+            "text": "ViaSat-3 F2 entered service over the Americas in September 2026, weeks after F3 did over Asia-Pacific, completing the constellation F1 was meant to start.",
+            "year": 2026,
+            "source": "Viasat press releases / Via Satellite"
           }
         ],
-        "stillDoing": "Limited-capacity Ka-band services over the Americas pending later ViaSat-3 constellation adjustments."
+        "stillDoing": "Limited-capacity Ka-band service alongside ViaSat-3 F2 (Americas) and F3 (Asia-Pacific)."
       }
     },
     {
@@ -3310,13 +3392,14 @@
         "confidence": "undisclosed",
         "note": "EUMETSAT operates the spacecraft; NASA and NOAA fund instruments and data processing."
       },
-      "status": "Operational — Sentinel-6B launched 2025 to continue the series",
+      "status": "Operational — the sea-level reference until Sentinel-6B takes over, planned for January 2027",
       "designLife": "5.5 years",
       "mass": "1,192 kg",
       "orbitClass": "LEO (1,336 km reference orbit)",
       "sources": [
         "NASA Launch Services contract announcement, 2017",
-        "EUMETSAT Sentinel-6 programme"
+        "EUMETSAT Sentinel-6 programme",
+        "NASA/JPL, Sentinel-6B handover update, November 2026"
       ],
       "purpose": {
         "summary": "Reference sea-level altimetry mission continuing the TOPEX/Jason climate record (Sentinel-6 Michael Freilich).",
@@ -3350,7 +3433,7 @@
             "source": "Sentinel-6 mission overview"
           }
         ],
-        "stillDoing": "Operational reference altimetry; twin Sentinel-6B planned for continuity."
+        "stillDoing": "Reference altimetry, flying 30 seconds from its twin Sentinel-6B while the two are cross-calibrated."
       }
     },
     {
@@ -3393,13 +3476,14 @@
         "confidence": "estimated",
         "note": "Now an interleaved backup to Sentinel-6."
       },
-      "status": "Operational in a drifting/interleaved orbit",
+      "status": "Partially operational in a long-repeat orbit — partners plan to end support on 31 December 2027",
       "designLife": "5 years (has flown 10)",
       "mass": "553 kg",
       "orbitClass": "LEO (1,336 km)",
       "sources": [
         "NOAA NESDIS",
-        "NASA Launch Services"
+        "NASA Launch Services",
+        "Jason-3 project status, Ocean Surface Topography Science Team meeting 2026"
       ],
       "purpose": {
         "summary": "Precision ocean altimeter bridging Jason-2 and Sentinel-6 for sea-level and ocean circulation.",

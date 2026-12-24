@@ -1,22 +1,25 @@
 #!/usr/bin/env node
 /**
- * Builds the runtime catalog from raw CelesTrak TLE downloads.
+ * Builds the runtime catalog from raw CelesTrak element-set downloads.
  *
  *   node build.js
  *
- * Reads   data/raw-*.txt, data/supplement.txt, data/curated.json
+ * Reads   data/raw-gp-*.csv, data/curated.json
+ *         data/gcat.json        (optional; classifies what the name rules miss)
  *         data/enrichment.json  (optional; UCS purpose + narrative links)
  * Writes  data/catalog.json     (every tracked object + classification)
  *         data/meta.json        (counts, generation time, legend)
  *         data/by-country.json  (country id → satellite list)
  *         data/by-operator.json (operator name → satellite list)
  *
- * Re-run `fetch.sh` first to refresh the TLEs.
+ * Re-run `fetch.sh` first to refresh the elements, and `node scripts/build-gcat.js`
+ * so new objects are classified.
  * Purpose enrichment: `node scripts/build-enrichment.js` (or `./fetch.sh --enrichment`).
  */
 
 const fs = require('fs');
 const path = require('path');
+const { ommToTle, parseGpCsv } = require('./scripts/lib/omm');
 
 const DATA = path.join(__dirname, 'data');
 
@@ -56,14 +59,14 @@ const RULES = [
   [/^STARLINK/,                            'comms-leo',  'us',   'SpaceX'],
   [/^ONEWEB/,                              'comms-leo',  'uk',   'Eutelsat OneWeb'],
   [/^(QIANFAN|SPACESAIL|G[6-9]0|CHUTIAN)/, 'comms-leo',  'cn',   'Spacesail / Qianfan'],
-  [/^(GUOWANG|SATNET|CENTISPACE)/,         'comms-leo',  'cn',   'China SatNet'],
-  [/^KUIPER/,                              'comms-leo',  'us',   'Amazon Kuiper'],
+  [/^(HULIANWANG|GUOWANG|SATNET)/,         'comms-leo',  'cn',   'China SatNet'],
+  [/^(KUIPER|AMAZON LEO)/,                 'comms-leo',  'us',   'Amazon Leo (formerly Kuiper)'],
   [/^IRIDIUM/,                             'comms-leo',  'us',   'Iridium Communications'],
   [/^GLOBALSTAR/,                          'comms-leo',  'us',   'Globalstar'],
   [/^ORBCOMM/,                             'comms-leo',  'us',   'ORBCOMM'],
   [/^(SWARM|SPACEBEE)/,                    'comms-leo',  'us',   'Swarm / SpaceX'],
   [/^(LEMUR|SPIRE)/,                       'earth',      'us',   'Spire Global'],
-  [/^(FLOCK|SKYSAT|PELICAN|TANAGER|EDDA)/, 'earth',      'us',   'Planet Labs'],
+  [/^(FLOCK|SKYSAT|PELICAN|TANAGER|EDDA)/, 'earth',      'us',   'Planet Labs PBC'],
 
   // Crewed stations
   [/^(ISS|CSS|TIANGONG|ZARYA|NAUKA|PROGRESS|SOYUZ-MS|CREW DRAGON|TIANZHOU|SHENZHOU|CYGNUS|DRAGON)/,
@@ -146,49 +149,89 @@ const RULES = [
                                            'comms-geo',  'other','National / regional operator'],
 ];
 
-function classify(name, group) {
-  const n = name.toUpperCase().trim();
-  for (const [re, cat, owner, operator] of RULES) {
-    if (re.test(n)) return { cat, owner, operator };
+/** Rule operators that only say "somebody else": GCAT's real owner is better. */
+const GENERIC_OPERATORS = new Set(['Commercial imaging', 'National / regional operator']);
+
+const STATE_TO_OWNER = {
+  US: 'us', CN: 'cn', HK: 'cn', RU: 'ru', SU: 'ru', UK: 'uk', J: 'jp', IN: 'in',
+  ...Object.fromEntries(('F D I E L FI GR NL B S DK P AT HU CZ PL BG RO SI SK IE EE LT LV HR CY MT N CH IS MC UA '
+    + 'I-ESA I-EU I-EUM I-EUT I-ESRO').split(' ').map((c) => [c, 'eu'])),
+};
+
+/** GCAT state code → country filter id. Other I-* codes are international bodies. */
+function ownerFromState(state) {
+  if (!state) return null;
+  return STATE_TO_OWNER[state] || (state.startsWith('I-') ? 'intl' : 'other');
+}
+
+/** GCAT category + class → our category ids. First of two categories wins. */
+function categoryFromGcat(g, orbitClass) {
+  const c = (g.category || '').replace(/[?*]/g, '').split('/')[0];
+  if (!c) return null;
+  if (c === 'NAV') return 'navigation';
+  if (c === 'MET' || c === 'MET-RO') return 'weather';
+  if (c === 'SS') return 'station';
+  if (/D/.test(g.class || '')) return 'military';
+  if (c === 'COM') {
+    if (g.class === 'A') return 'tech'; // amateur-radio cubesats
+    return orbitClass === 'LEO' ? 'comms-leo' : 'comms-geo';
   }
-  // Fall back on the CelesTrak group the object was listed under.
-  if (group === 'glo-ops')  return { cat: 'navigation', owner: 'ru', operator: 'Roscosmos / GLONASS' };
-  if (group === 'military') return { cat: 'military',   owner: 'other', operator: 'Undisclosed' };
-  if (group === 'geo')      return { cat: 'comms-geo',  owner: 'other', operator: 'Undisclosed' };
-  if (group === 'science')  return { cat: 'science',    owner: 'other', operator: 'Undisclosed' };
-  if (group === 'weather')  return { cat: 'weather',    owner: 'other', operator: 'Undisclosed' };
-  if (group === 'resource') return { cat: 'earth',      owner: 'other', operator: 'Undisclosed' };
-  return { cat: 'tech', owner: 'other', operator: 'Undisclosed' };
+  if (['IMG', 'IMG-R', 'EOSCI', 'GEOD', 'SIG'].includes(c)) return 'earth';
+  if (['AST', 'SCI', 'BIO', 'MGRAV', 'PLAN'].includes(c)) return 'science';
+  return 'tech';
+}
+
+/**
+ * Name rules first (they are hand-checked), then GCAT, then the CelesTrak group.
+ * GCAT also fills in the country or operator where a rule left it open.
+ */
+function classify(name, group, g, orbitClass) {
+  const n = name.toUpperCase().trim();
+  const gcatOwner = ownerFromState(g?.state);
+  for (const [re, cat, owner, operator] of RULES) {
+    if (!re.test(n)) continue;
+    return {
+      cat,
+      owner: owner === 'other' && gcatOwner ? gcatOwner : owner,
+      operator: GENERIC_OPERATORS.has(operator) && g?.owner ? g.owner : operator,
+      by: 'rule',
+    };
+  }
+  if (group === 'glo-ops') return { cat: 'navigation', owner: 'ru', operator: 'Roscosmos / GLONASS', by: 'group' };
+  const gcatCat = g ? categoryFromGcat(g, orbitClass) : null;
+  const byGroup = { military: 'military', geo: 'comms-geo', science: 'science', weather: 'weather', resource: 'earth' }[group];
+  return {
+    cat: gcatCat || byGroup || 'tech',
+    owner: gcatOwner || 'other',
+    operator: g?.owner || 'Undisclosed',
+    by: gcatCat ? 'gcat' : 'group',
+  };
 }
 
 // ------------------------------------------------------------------ parsing
 
-function parseTle(text, group, sink) {
-  const L = text.split(/\r?\n/);
-  for (let i = 0; i + 2 < L.length; i++) {
-    const name = L[i].trim();
-    const l1 = L[i + 1], l2 = L[i + 2];
-    if (!name || !l1 || !l1.startsWith('1 ') || !l2.startsWith('2 ')) continue;
-    const norad = parseInt(l1.slice(2, 7), 10);
-    if (!Number.isFinite(norad)) continue;
-    if (!sink.has(norad)) sink.set(norad, { norad, name, l1, l2, group });
-    i += 2;
-  }
-}
-
 const sats = new Map();
 
 // Group files first so each object keeps its most specific group label,
-// then the full active catalog to sweep up everything else.
+// then the extras, then the full active catalog to sweep up everything else.
+const LAST = ['raw-gp-extra.csv', 'raw-gp-active.csv'];
 const files = fs.readdirSync(DATA)
-  .filter((f) => f.startsWith('raw-') && f.endsWith('.txt'))
-  .sort((a, b) => (a === 'raw-active.txt' ? 1 : b === 'raw-active.txt' ? -1 : 0));
+  .filter((f) => /^raw-gp-.*\.csv$/.test(f))
+  .sort((a, b) => LAST.indexOf(a) - LAST.indexOf(b) || a.localeCompare(b));
+if (!files.includes('raw-gp-active.csv')) throw new Error('data/raw-gp-active.csv is missing. Run ./fetch.sh first.');
 
 for (const f of files) {
-  parseTle(fs.readFileSync(path.join(DATA, f), 'utf8'), f.slice(4, -4), sats);
-}
-if (fs.existsSync(path.join(DATA, 'supplement.txt'))) {
-  parseTle(fs.readFileSync(path.join(DATA, 'supplement.txt'), 'utf8'), 'supplement', sats);
+  const group = f.slice('raw-gp-'.length, -'.csv'.length);
+  for (const r of parseGpCsv(fs.readFileSync(path.join(DATA, f), 'utf8'), f)) {
+    const norad = Number(r.NORAD_CAT_ID);
+    const seen = sats.get(norad);
+    // Group files can be a few hours older than the active list: keep the newest elements.
+    if (seen) {
+      if (r.EPOCH > seen.epoch) Object.assign(seen, ommToTle(r), { epoch: r.EPOCH });
+      continue;
+    }
+    sats.set(norad, { norad, name: r.OBJECT_NAME, group, epoch: r.EPOCH, ...ommToTle(r) });
+  }
 }
 
 // ------------------------------------------------------ orbit class + output
@@ -221,6 +264,24 @@ if (fs.existsSync(enrichmentPath)) {
   enrichment = JSON.parse(fs.readFileSync(enrichmentPath, 'utf8'));
 }
 
+// GCAT rows with the string-table indexes resolved.
+const gcatByNorad = new Map();
+let gcatSource = null;
+const gcatPath = path.join(DATA, 'gcat.json');
+if (fs.existsSync(gcatPath)) {
+  const gcat = JSON.parse(fs.readFileSync(gcatPath, 'utf8'));
+  const G = Object.fromEntries(gcat.fields.map((f, i) => [f, i]));
+  gcatSource = gcat.source;
+  for (const row of gcat.sats) {
+    gcatByNorad.set(row[G.norad], {
+      category: row[G.category],
+      class: row[G.class],
+      owner: gcat.owners[row[G.owner]] ?? null,
+      state: gcat.states[row[G.state]] ?? null,
+    });
+  }
+}
+
 // Bind each dossier to a NORAD id, or to a constellation prefix.
 const dossierByNorad = new Map();
 const dossierByPrefix = [];
@@ -237,12 +298,14 @@ const counts = { cat: {}, owner: {}, orbit: {}, operator: {} };
 let skipped = 0;
 let enrichmentHits = 0;
 let enrichmentBareHits = 0;
+let newestEpoch = '';
+const classifiedBy = {};
 
 for (const s of sats.values()) {
   const orb = orbitOf(s.l2);
   if (!orb) { skipped++; continue; }
 
-  const c = classify(s.name, s.group);
+  const c = classify(s.name, s.group, gcatByNorad.get(s.norad), orb.cls);
   const dossier = dossierByNorad.get(s.norad)
     || dossierByPrefix.find((d) => s.name.toUpperCase().startsWith(d.matchPrefix)
         && (!d.matchGroup || d.matchGroup === s.group));
@@ -250,6 +313,10 @@ for (const s of sats.values()) {
   // A dossier is authoritative — it was researched by hand.
   const cat = dossier ? dossier.category : c.cat;
   const operator = dossier ? dossier.operator : c.operator;
+
+  const by = dossier ? 'dossier' : c.by;
+  classifiedBy[by] = (classifiedBy[by] || 0) + 1;
+  if (s.epoch > newestEpoch && Date.parse(`${s.epoch}Z`) <= Date.now()) newestEpoch = s.epoch;
 
   const enriched = enrichment?.byNorad?.[String(s.norad)];
   if (enriched) {
@@ -292,6 +359,7 @@ const operators = topOperators.map(([id, count]) => ({ id, label: id, count }));
 
 fs.writeFileSync(path.join(DATA, 'meta.json'), JSON.stringify({
   generated: new Date().toISOString(),
+  newestElements: `${newestEpoch.slice(0, 19)}Z`,
   source: 'CelesTrak GP element sets (celestrak.org), general perturbations catalog',
   total: out.length,
   categories: CATEGORIES,
@@ -308,6 +376,7 @@ fs.writeFileSync(path.join(DATA, 'meta.json'), JSON.stringify({
     bareMatched: enrichmentBareHits,
     sources: Object.keys(enrichment.sources || {}),
   } : null,
+  gcat: gcatSource ? { ...gcatSource, matched: out.filter((row) => gcatByNorad.has(row[0])).length } : null,
 }, null, 2));
 
 const satEntry = (row) => ({
@@ -381,6 +450,12 @@ console.log(`by-operator.json  ${Object.keys(byOperator).length} operators`);
 console.log(`orbit classes ${Object.entries(counts.orbit).map(([k, v]) => `${k}:${v}`).join('  ')}`);
 console.log(`countries     ${Object.entries(counts.owner).sort((a,b)=>b[1]-a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
 console.log(`categories    ${Object.entries(counts.cat).sort((a,b)=>b[1]-a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
+console.log(`classified by ${Object.entries(classifiedBy).map(([k, v]) => `${k}:${v}`).join('  ')}`);
+if (!gcatSource) console.log('gcat          none — run: node scripts/build-gcat.js');
+for (const d of curated.satellites) {
+  const key = d.norad != null ? String(d.norad) : d.constellation;
+  if (!out.some((row) => row[10] === key)) console.log(`no elements   dossier "${d.name}" matches nothing in orbit`);
+}
 console.log(`dossiers      ${out.filter((r) => r[10]).length} objects matched to ${curated.satellites.length} researched entries`);
 if (enrichment) {
   console.log(`enrichment    ${enrichmentHits} UCS/narrative joins (${enrichmentBareHits} without hand dossier)`);

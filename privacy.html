@@ -9,6 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/app.css" />
   <style>
+    /* app.css locks scrolling for the globe; a text page needs it back. */
+    html, body { overflow: auto; height: auto; }
+
     .privacy {
       max-width: 40rem;
       margin: 0 auto;
@@ -96,6 +99,7 @@
       Questions about this policy: open an issue on
       <a href="https://github.com/goldsteinmarcmd/overhead">github.com/goldsteinmarcmd/overhead</a>.
     </p>
+    <p><a href="downloads.html">Download the data</a> · <a href="./">Overhead</a></p>
   </div>
   <script type="module">
     import { initAnalytics, setConsent } from './js/analytics.js';

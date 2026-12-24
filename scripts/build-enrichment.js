@@ -2,24 +2,25 @@
 /**
  * Build purpose / narrative enrichment from open databases.
  *
- *   node scripts/build-enrichment.js [--excerpts] [--skip-fetch]
+ *   node scripts/build-enrichment.js [--skip-fetch] [--recheck-nssdc]
  *
  * Sources
  *   UCS Satellite Database  — purpose, users, operator, comments, COSPAR
- *   ESA eoPortal            — mission page links (+ optional meta excerpts)
- *   NASA NSSDCA             — spacecraft page links by COSPAR (+ optional excerpts)
+ *   ESA eoPortal            — mission page links and excerpts
+ *   NASA NSSDCA             — spacecraft pages by COSPAR id, linked and quoted only
+ *                             where NSSDCA really has a record
  *   Gunter’s Space Page     — citation links only when already listed in UCS
  *                             sources (no body scrape; site is scrape-hostile)
  *
  * Join order: NORAD id (preferred), then normalized name.
  *
  * Reads   data/raw-ucs.txt (downloaded if missing), data/catalog.json (optional filter)
- * Writes  data/enrichment.json
+ * Writes  data/enrichment.json, data/nssdc-pages.json (which ids have a record)
  */
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, execFile } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
@@ -28,11 +29,20 @@ const UCS_URL =
 const UCS_AS_OF = '2023-05-01';
 const UCS_PATH = path.join(DATA, 'raw-ucs.txt');
 const OUT_PATH = path.join(DATA, 'enrichment.json');
-const UA = 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; research use)';
+const NSSDC_CACHE = path.join(DATA, 'nssdc-pages.json');
+const UA = process.env.OVERHEAD_UA
+  || 'OverheadSatCatalog/1.0 (+https://github.com/goldsteinmarcmd/overhead; research use)';
 
 const args = new Set(process.argv.slice(2));
-const WANT_EXCERPTS = args.has('--excerpts');
 const SKIP_FETCH = args.has('--skip-fetch');
+const RECHECK_NSSDC = args.has('--recheck-nssdc');
+
+/** Known mistakes in the final UCS release, by NORAD id. */
+const UCS_CORRECTIONS = {
+  // CHEOPS is an exoplanet telescope. Its row repeats the comment of the
+  // "Checkmate" missile-tracking satellites listed just above it.
+  44874: { comments: '' },
+};
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -205,6 +215,10 @@ function slugMatchesSat(url, entry) {
     normName(slug.replace(/-/g, ' ')).split(' ').filter((t) => t.length > 2),
   );
   if (!slugToks.size) return false;
+  // Same family, different satellite: gaofen-1 is not Gaofen 2.
+  const slugNums = slug.match(/\d+/g);
+  const nameNums = String(entry.name).match(/\d+/g);
+  if (slugNums && nameNums && !slugNums.some((x) => nameNums.includes(x))) return false;
   const nameToks = new Set([
     ...normName(entry.name).split(' '),
     ...normName(entry.summary || '').split(' ').slice(0, 8),
@@ -239,15 +253,15 @@ function candidateEoportalSlugs(name) {
   return out;
 }
 
-function resolveHttpUrl(url) {
-  const res = spawnSync(
-    'curl',
-    ['-sI', '-L', '--max-time', '20', '-A', UA, '-o', '/dev/null', '-w', '%{http_code}\t%{url_effective}', url],
-    { encoding: 'utf8' },
-  );
-  if (res.status !== 0) return { ok: false, code: '000', finalUrl: url };
-  const [code, finalUrl] = String(res.stdout || '').trim().split('\t');
-  return { ok: code === '200', code, finalUrl: finalUrl || url };
+/** Body and final URL of a page; an empty body when the request fails. */
+function fetchPage(url) {
+  return new Promise((resolve) => {
+    execFile('curl', ['-fsSL', '--max-time', '25', '-A', UA, '-w', '\n%{url_effective}', url],
+      { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }, (err, stdout) => {
+        const cut = (stdout || '').lastIndexOf('\n');
+        resolve(err ? { html: '', finalUrl: url } : { html: stdout.slice(0, cut), finalUrl: stdout.slice(cut + 1).trim() });
+      });
+  });
 }
 
 function nssdcIsAvailable() {
@@ -279,7 +293,8 @@ function normalizeGunterUrl(url) {
 }
 
 function nssdcUrl(cospar) {
-  if (!cospar || !/^\d{4}-\d{3}[A-Z]{1,3}$/i.test(cospar.trim())) return null;
+  // NSSDCA rejects two-letter piece suffixes ("A valid spacecraft ID must be specified").
+  if (!cospar || !/^\d{4}-\d{3}[A-Z]$/i.test(cospar.trim())) return null;
   return `https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=${cospar.trim().toUpperCase()}`;
 }
 
@@ -307,39 +322,64 @@ function decodeHtml(s) {
     .trim();
 }
 
-async function fetchText(url) {
-  const res = spawnSync(
-    'curl',
-    ['-fsSL', '--max-time', '25', '-A', UA, url],
-    { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 },
-  );
-  if (res.status !== 0) return null;
-  return res.stdout || '';
+function fetchText(url) {
+  return new Promise((resolve) => {
+    execFile('curl', ['-fsSL', '--max-time', '25', '-A', UA, url],
+      { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }, (err, stdout) => resolve(err ? null : stdout || ''));
+  });
 }
 
-async function excerptEoportal(url) {
-  const html = await fetchText(url);
-  if (!html) return null;
-  const meta = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
-  if (meta) {
-    const t = decodeHtml(meta[1]);
-    if (t.length > 40) return t.slice(0, 420);
+/** Run fn over items a few at a time, with a pause per worker to stay polite. */
+async function pool(items, size, pauseMs, fn) {
+  let next = 0;
+  await Promise.all(Array.from({ length: size }, async () => {
+    while (next < items.length) {
+      await fn(items[next++]);
+      await sleep(pauseMs);
+    }
+  }));
+}
+
+/**
+ * eoPortal's status codes can't be trusted either way: slugs that don't exist often
+ * get 200 with an empty page, and real ones sometimes get 404. So ask a few times
+ * and accept only a page that has a mission title on it.
+ * → { url, excerpt } or null
+ */
+async function eoportalPage(url, tries) {
+  for (let attempt = 0; attempt < tries; attempt++) {
+    if (attempt) await sleep(400);
+    const { html, finalUrl } = await fetchPage(url);
+    if (!/<title[^>]*>(?!\s*Page not found)[^<]+ - eoPortal/i.test(html)) continue;
+    const meta = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+    let excerpt = meta ? decodeHtml(decodeHtml(meta[1])) : '';
+    if (excerpt.length <= 40) {
+      const p = html.match(/<p[^>]*>([^<]{80,500})<\/p>/i);
+      excerpt = p ? decodeHtml(p[1]) : '';
+    }
+    return { url: normalizeEoportalUrl(finalUrl) || url, excerpt: excerpt.slice(0, 420) || null };
   }
-  const p = html.match(/<p[^>]*>([^<]{80,500})<\/p>/i);
-  return p ? decodeHtml(p[1]).slice(0, 420) : null;
+  return null;
 }
 
-async function excerptNssdc(url) {
-  const html = await fetchText(url);
+/**
+ * NSSDCA answers 200 for ids it has no record of, so the status says nothing.
+ * Returns 'record', 'none' (it says there is none), 'error' (its generic error page,
+ * which some real missions such as Hubble also get) or null (no usable answer).
+ */
+function nssdcVerdict(html) {
   if (!html) return null;
-  if (/temporarily offline for maintenance/i.test(html)) return null;
-  // Prefer the description block used on classic NMC pages.
-  const desc = html.match(/Description<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/i)
-    || html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  if (/<title>[^<]*Spacecraft - Details/i.test(html)) return 'record';
+  if (/no data found|valid spacecraft ID must be specified/i.test(html)) return 'none';
+  if (/<title>[^<]*Errors and Messages/i.test(html)) return 'error';
+  return null;
+}
+
+function nssdcExcerpt(html) {
+  const desc = html.match(/Description<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/i);
   if (!desc) return null;
-  const t = decodeHtml(desc[1]);
-  if (/temporarily offline/i.test(t) || t.length < 40) return null;
-  return t.slice(0, 420);
+  const t = scrubUncertainMilitary(decodeHtml(desc[1]));
+  return t.length < 40 ? null : t.slice(0, 420);
 }
 
 function loadCatalogNoradsAndNames() {
@@ -349,14 +389,17 @@ function loadCatalogNoradsAndNames() {
   const fi = Object.fromEntries(catalog.fields.map((f, i) => [f, i]));
   const norads = new Set();
   const nameToNorad = new Map();
+  const cospars = new Map(); // norad → "2021-060A", from the element set
   for (const row of catalog.sats) {
     const norad = row[fi.norad];
     const name = row[fi.name];
     norads.add(norad);
+    const [, yy, launch, piece] = row[fi.l1].slice(9, 17).match(/^(\d\d)(\d{3})([A-Z]+)/) || [];
+    if (yy) cospars.set(norad, `${yy < 57 ? 20 : 19}${yy}-${launch}${piece}`);
     const nn = normName(name);
     if (nn && !nameToNorad.has(nn)) nameToNorad.set(nn, norad);
   }
-  return { norads, nameToNorad, total: catalog.sats.length };
+  return { norads, nameToNorad, cospars, total: catalog.sats.length };
 }
 
 async function main() {
@@ -396,10 +439,8 @@ async function main() {
   const nssdcOk = nssdcIsAvailable();
   console.log(nssdcOk
     ? '  NSSDCA deep links look reachable'
-    : '  NSSDCA offline / redirected — keeping COSPAR links, skipping excerpts');
+    : '  NSSDCA offline / redirected — using the records already known');
 
-  // Cache HEAD checks for guessed eoPortal slugs during the parse pass.
-  const eoResolveCache = new Map();
 
   for (const row of rows.slice(1)) {
     if (!row.length || row.every((c) => !c)) continue;
@@ -411,7 +452,8 @@ async function main() {
     const alt = (row[C.alt] || '').trim();
     const purpose = (row[C.purpose] || '').trim();
     const detailed = (row[C.detailed] || '').trim();
-    const comments = scrubUncertainMilitary((row[C.comments] || '').trim());
+    const fix = UCS_CORRECTIONS[norad] || {};
+    const comments = scrubUncertainMilitary((fix.comments ?? row[C.comments] ?? '').trim());
     const cospar = (row[C.cospar] || '').trim().toUpperCase();
     const operator = (row[C.operator] || '').trim();
     const users = splitUsers(row[C.users]);
@@ -442,9 +484,6 @@ async function main() {
         addNarrative('nssdc', url.split('#')[0], { label: 'NASA NSSDCA' });
       }
     }
-    // Always emit NSSDCA deep links from COSPAR — site may be intermittently offline.
-    const nss = nssdcUrl(cospar);
-    if (nss) addNarrative('nssdc', nss, { label: 'NASA NSSDCA' });
 
     const entry = {
       norad,
@@ -483,12 +522,18 @@ async function main() {
   const outByNorad = {};
   let noradHits = 0;
   let nameHits = 0;
+  let rejected = 0;
+  const launchOf = (cospar) => (cospar || '').slice(0, 8); // "2021-060"
 
   if (catalog) {
     for (const norad of catalog.norads) {
       const e = byNorad.get(norad);
       if (!e) continue;
-      outByNorad[String(norad)] = { ...e, match: 'norad' };
+      // UCS mistypes a few catalog numbers, which then land on satellites that
+      // had not been launched when its last edition came out.
+      const cospar = catalog.cospars.get(norad) || e.cospar;
+      if (Number(cospar?.slice(0, 4)) > Number(UCS_AS_OF.slice(0, 4))) { rejected++; continue; }
+      outByNorad[String(norad)] = { ...e, cospar, narratives: [...e.narratives], match: 'norad' };
       noradHits++;
     }
     // Name fallback for catalog sats missing a NORAD hit.
@@ -498,8 +543,13 @@ async function main() {
       if (ucsNorad == null) continue;
       const e = byNorad.get(ucsNorad);
       if (!e) continue;
+      // Operators reuse names (GeeSat-5 01 flew in 2022 and again in 2025).
+      const cospar = catalog.cospars.get(catNorad);
+      if (!cospar || launchOf(cospar) !== launchOf(e.cospar)) { rejected++; continue; }
       outByNorad[String(catNorad)] = {
         ...e,
+        cospar,
+        narratives: [...e.narratives],
         norad: catNorad,
         match: 'name',
         ucsNorad,
@@ -508,144 +558,134 @@ async function main() {
     }
     console.log(
       `Catalog join: ${noradHits} by NORAD, ${nameHits} by name `
-      + `(of ${catalog.total} catalog objects; UCS has ${byNorad.size})`,
+      + `(of ${catalog.total} catalog objects; UCS has ${byNorad.size}); `
+      + `${rejected} rejected as a different satellite`,
     );
   } else {
     for (const [norad, e] of byNorad) outByNorad[String(norad)] = e;
     console.log('No catalog.json yet — writing full UCS index');
   }
 
-  // Name-based eoPortal recovery when UCS only cited a rideshare / wrong page.
+  // Excerpts from the last build: NSSDCA verdicts are cached, so its pages aren't reread.
+  const lastExcerpts = new Map(); // url → excerpt
+  if (fs.existsSync(OUT_PATH)) {
+    for (const e of Object.values(JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')).byNorad || {})) {
+      for (const n of e.narratives || []) if (n.excerpt) lastExcerpts.set(n.url, n.excerpt);
+    }
+  }
+
+  // eoPortal: links cited by UCS, plus slugs guessed from the name when UCS only cited
+  // a rideshare or wrong page. Only pages that really exist survive.
   {
-    let guessed = 0;
-    const needGuess = Object.values(outByNorad)
-      .filter((e) => e._wantEoportalGuess && !(e.narratives || []).some((n) => n.provider === 'eoportal'));
-    console.log(`Trying name-based eoPortal slugs for ${needGuess.length} sats…`);
-    for (const e of needGuess) {
-      for (const slug of candidateEoportalSlugs(e.name)) {
-        const guess = `https://www.eoportal.org/satellite-missions/${slug}`;
-        if (!slugMatchesSat(guess, e)) continue;
-        let resolved = eoResolveCache.get(guess);
-        if (!resolved) {
-          resolved = resolveHttpUrl(guess);
-          eoResolveCache.set(guess, resolved);
-          await sleep(120);
-        }
-        if (!resolved.ok) continue;
-        const finalEo = normalizeEoportalUrl(resolved.finalUrl) || guess;
-        if (!slugMatchesSat(finalEo, e)) continue;
-        e.narratives = e.narratives || [];
-        e.narratives.unshift({ provider: 'eoportal', url: finalEo, label: 'ESA eoPortal' });
-        guessed++;
-        break;
+    const guesses = new Map(); // entry → candidate URLs, best first
+    const urls = new Set();
+    for (const e of Object.values(outByNorad)) {
+      const cited = (e.narratives || []).filter((n) => n.provider === 'eoportal').map((n) => n.url);
+      for (const u of cited) urls.add(u);
+      if (e._wantEoportalGuess && !cited.length) {
+        const list = candidateEoportalSlugs(e.name)
+          .map((slug) => `https://www.eoportal.org/satellite-missions/${slug}`)
+          .filter((u) => slugMatchesSat(u, e));
+        guesses.set(e, list);
+        for (const u of list) urls.add(u);
       }
       delete e._wantEoportalGuess;
     }
-    for (const e of Object.values(outByNorad)) delete e._wantEoportalGuess;
-    console.log(`  recovered ${guessed} eoPortal links from satellite names`);
+    console.log(`Reading ${urls.size} eoPortal pages (${guesses.size} satellites need a guessed link)…`);
+    const pages = new Map();
+    await pool([...urls], 4, 120, async (url) => {
+      // Try harder for a page that was there last time.
+      const page = await eoportalPage(url, lastExcerpts.has(url) ? 10 : 4);
+      if (page) pages.set(url, page);
+      else if (lastExcerpts.has(url)) console.log(`  gone since the last build: ${url}`);
+    });
+
+    let kept = 0;
+    let guessed = 0;
+    let dropped = 0;
+    const link = (url, e) => {
+      const page = pages.get(url);
+      if (!page || !slugMatchesSat(page.url, e)) return null;
+      return { provider: 'eoportal', url: page.url, label: 'ESA eoPortal', ...(page.excerpt ? { excerpt: page.excerpt } : {}) };
+    };
+    for (const e of Object.values(outByNorad)) {
+      e.narratives = (e.narratives || []).flatMap((n) => {
+        if (n.provider !== 'eoportal') return [n];
+        const found = link(n.url, e);
+        if (found) kept++; else dropped++;
+        return found ? [found] : [];
+      });
+      for (const url of guesses.get(e) || []) {
+        const found = link(url, e);
+        if (!found) continue;
+        e.narratives.unshift(found);
+        guessed++;
+        break;
+      }
+    }
+    console.log(`  eoPortal links: ${kept} cited, ${guessed} found by name, ${dropped} dropped (no such page)`);
   }
 
-  // Validate outbound eoPortal links (drop 404s; follow redirects to final slug).
+  // Keep only NSSDCA links that open a real record. Verdicts are cached, so a normal
+  // build only asks about new ids, plus error pages again after 30 days (they may be
+  // a fault at NSSDCA). --recheck-nssdc asks about all of them again.
+  const nssdcExcerpts = new Map(); // url → excerpt
   {
-    const eoUrls = [...new Set(
-      Object.values(outByNorad).flatMap((e) => (e.narratives || [])
-        .filter((n) => n.provider === 'eoportal')
-        .map((n) => n.url)),
-    )];
-    console.log(`Validating ${eoUrls.length} unique eoPortal URLs…`);
-    const rewrite = new Map(); // old → final or null to drop
-    for (const url of eoUrls) {
-      const resolved = resolveHttpUrl(url);
-      await sleep(120);
-      if (!resolved.ok) {
-        rewrite.set(url, null);
-        console.log(`  drop ${resolved.code} ${url}`);
-        continue;
+    const cache = !RECHECK_NSSDC && fs.existsSync(NSSDC_CACHE)
+      ? JSON.parse(fs.readFileSync(NSSDC_CACHE, 'utf8')).pages
+      : {};
+    const idOf = (url) => (url.match(/[?&]id=([^&]+)/) || [])[1];
+    const wanted = new Set();
+    for (const e of Object.values(outByNorad)) {
+      // Individual megaconstellation satellites have no record (0 of 100+ sampled, Dec 2026).
+      const url = /^(starlink|oneweb)/i.test(e.name || '') ? null : nssdcUrl(e.cospar);
+      if (url && !(e.narratives || []).some((n) => n.url === url)) {
+        e.narratives = [...(e.narratives || []), { provider: 'nssdc', url, label: 'NASA NSSDCA' }];
       }
-      const finalEo = normalizeEoportalUrl(resolved.finalUrl) || resolved.finalUrl;
-      if (finalEo !== url) console.log(`  redirect ${url} → ${finalEo}`);
-      rewrite.set(url, finalEo);
+      for (const n of e.narratives || []) if (n.provider === 'nssdc') wanted.add(n.url);
     }
-    let dropped = 0;
-    let redirected = 0;
+    const today = new Date().toISOString().slice(0, 10);
+    const isKnown = (v) => v === 'record' || v === 'none'
+      || (/^error /.test(v || '') && Date.parse(today) - Date.parse(v.slice(6)) < 30 * 86400000);
+    const unknown = [...wanted].filter((u) => !isKnown(cache[idOf(u)]));
+    console.log(`Checking ${nssdcOk ? unknown.length : 0} NSSDCA records (${wanted.size - unknown.length} already known)…`);
+    let unanswered = 0;
+    if (nssdcOk) {
+      await pool(unknown, 4, 120, async (url) => {
+        const html = await fetchText(url);
+        const verdict = nssdcVerdict(html);
+        if (!verdict) { unanswered++; return; }
+        cache[idOf(url)] = verdict === 'error' ? `error ${today}` : verdict;
+        const excerpt = verdict === 'record' ? nssdcExcerpt(html) : null;
+        if (excerpt) nssdcExcerpts.set(url, excerpt);
+      });
+      const pages = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => (a < b ? -1 : 1)));
+      fs.writeFileSync(NSSDC_CACHE, JSON.stringify({ checked: new Date().toISOString(), pages }));
+    }
+    const tally = { record: 0, none: 0, error: 0, unanswered: 0 };
     for (const e of Object.values(outByNorad)) {
       if (!e.narratives?.length) continue;
       e.narratives = e.narratives.filter((n) => {
-        if (n.provider !== 'eoportal') return true;
-        if (!rewrite.has(n.url)) return true;
-        const next = rewrite.get(n.url);
-        if (!next) { dropped++; return false; }
-        if (next !== n.url) { n.url = next; redirected++; }
-        // Re-check name match against final slug.
-        if (!slugMatchesSat(n.url, e)) { dropped++; return false; }
-        return true;
+        if (n.provider !== 'nssdc') return true;
+        const verdict = (cache[idOf(n.url)] || 'unanswered').split(' ')[0];
+        tally[verdict]++;
+        return verdict === 'record';
       });
     }
-    console.log(`  eoPortal validation: dropped ${dropped}, redirected ${redirected}`);
+    console.log(`  NSSDCA links: kept ${tally.record}; dropped ${tally.none} with no record, `
+      + `${tally.error} that open an error page, ${tally.unanswered} never checked`
+      + `${unanswered ? ` (${unanswered} requests got no answer)` : ''}`);
   }
 
-  // Optional narrative excerpts (eoPortal + NSSDCA). Gunter is link-only.
   let excerptCount = 0;
-  if (WANT_EXCERPTS) {
-    const eoUrls = new Map(); // url → [norad keys]
-    const nssUrls = new Map();
-    for (const [key, e] of Object.entries(outByNorad)) {
-      for (const n of e.narratives || []) {
-        if (n.provider === 'eoportal') {
-          if (!eoUrls.has(n.url)) eoUrls.set(n.url, []);
-          eoUrls.get(n.url).push(key);
-        }
-        if (n.provider === 'nssdc' && e.purpose && /science|earth|meteorolog/i.test(e.purpose)) {
-          if (!nssUrls.has(n.url)) nssUrls.set(n.url, []);
-          nssUrls.get(n.url).push(key);
-        }
+  for (const e of Object.values(outByNorad)) {
+    for (const n of e.narratives || []) {
+      if (n.provider === 'nssdc') {
+        const excerpt = nssdcExcerpts.get(n.url) || lastExcerpts.get(n.url);
+        if (excerpt) n.excerpt = excerpt;
       }
+      if (n.excerpt) excerptCount++;
     }
-
-    console.log(`Fetching excerpts: ${eoUrls.size} eoPortal, ${nssdcOk ? nssUrls.size : 0} NSSDCA…`);
-    for (const [url, keys] of eoUrls) {
-      const excerpt = await excerptEoportal(url);
-      await sleep(350);
-      if (!excerpt) continue;
-      let attached = false;
-      for (const key of keys) {
-        const entry = outByNorad[key];
-        if (!slugMatchesSat(url, entry)) continue;
-        for (const n of entry.narratives) {
-          if (n.provider === 'eoportal' && n.url === url) {
-            n.excerpt = excerpt;
-            attached = true;
-          }
-        }
-      }
-      if (attached) excerptCount++;
-    }
-    if (!nssdcOk) {
-      console.log('  Skipping NSSDCA excerpts (site offline / redirected)');
-    } else {
-      let nssdcOffline = false;
-      for (const [url, keys] of nssUrls) {
-        if (nssdcOffline) break;
-        const excerpt = await excerptNssdc(url);
-        await sleep(350);
-        if (!excerpt) {
-          // One maintenance page is enough — don't hammer NSSDCA while it's down.
-          const probe = await fetchText(url);
-          if (probe && /temporarily offline for maintenance/i.test(probe)) {
-            console.log('  NSSDCA appears offline for maintenance — skipping remaining excerpts');
-            nssdcOffline = true;
-          }
-          continue;
-        }
-        excerptCount++;
-        for (const key of keys) {
-          for (const n of outByNorad[key].narratives) {
-            if (n.provider === 'nssdc' && n.url === url) n.excerpt = excerpt;
-          }
-        }
-      }
-    }
-    console.log(`  excerpts attached: ${excerptCount}`);
   }
 
   const payload = {
@@ -666,7 +706,7 @@ async function main() {
       nssdc: {
         name: 'NASA NSSDCA Master Catalog',
         url: 'https://nssdc.gsfc.nasa.gov/nmc/',
-        note: 'Spacecraft pages keyed by COSPAR id. Site may be intermittently offline.',
+        note: 'Spacecraft pages keyed by COSPAR id. Linked only where NSSDCA has a record.',
       },
       gunter: {
         name: "Gunter’s Space Page",

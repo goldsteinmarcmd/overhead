@@ -26,3 +26,6 @@ data/raw-ucs.txt
 data/raw-satcat.csv
 data/raw-satnogs.json
 data/raw-ceos-index.html
+data/raw-gcat-*.tsv
+data/*.part
+data/raw-ceos.json
