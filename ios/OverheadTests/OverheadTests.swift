@@ -1,0 +1,140 @@
+import XCTest
+import simd
+@testable import Overhead
+
+final class OverheadTests: XCTestCase {
+    private static let catalog = Result { try Catalog.load(downloaded: nil) }
+    private var catalog: Catalog { get throws { try Self.catalog.get() } }
+
+    private struct Vectors: Decodable {
+        struct Case: Decodable {
+            let i: Int
+            let pv: [[Double]?]
+        }
+        let offsetsMin: [Double]
+        let cases: [Case]
+    }
+
+    /// The app must put satellites exactly where the website's satellite.js does.
+    func testOrbitsMatchSatelliteJS() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "sgp4-vectors", withExtension: "json"))
+        let vectors = try JSONDecoder().decode(Vectors.self, from: Data(contentsOf: url))
+        let catalog = try catalog
+        XCTAssertGreaterThan(vectors.cases.count, 500)
+        for c in vectors.cases {
+            for (offset, expected) in zip(vectors.offsetsMin, c.pv) {
+                let state = catalog.orbits[c.i].state(minutesSinceEpoch: offset)
+                guard let expected else {
+                    XCTAssertNil(state, "\(catalog.satellites[c.i].name) should have decayed")
+                    continue
+                }
+                let name = "\(catalog.satellites[c.i].name) after \(offset) min"
+                let got = try XCTUnwrap(state, name)
+                XCTAssertLessThan(simd_distance(got.position, SIMD3(expected[0], expected[1], expected[2])), 0.001, name)
+                XCTAssertLessThan(simd_distance(got.velocity, SIMD3(expected[3], expected[4], expected[5])), 1e-6, name)
+            }
+        }
+    }
+
+    /// Catches a data refresh that lost something before it reaches the App Store.
+    func testCatalogIsComplete() throws {
+        let c = try catalog
+        XCTAssertGreaterThan(c.satellites.count, 15_000)
+        XCTAssertEqual(c.categories.map(\.count).reduce(0, +), c.satellites.count)
+        XCTAssertEqual(c.countries.map(\.count).reduce(0, +), c.satellites.count)
+        XCTAssertEqual(c.operators.map(\.count).reduce(0, +), c.satellites.count)
+        XCTAssertGreaterThanOrEqual(c.dossiers.count, 46)
+        XCTAssertGreaterThan(c.places.count, 400)
+        let explained = c.satellites.filter { $0.purpose != nil || $0.dossier != nil }.count
+        XCTAssertGreaterThan(Double(explained) / Double(c.satellites.count), 0.97)
+        XCTAssertTrue(c.dossiers.allSatisfy { d in c.categories.contains { $0.id == d.category } })
+        XCTAssertLessThan(c.orbitsAsOf, .now)
+        let iss = try XCTUnwrap(c.satellites.first { $0.norad == 25544 })
+        XCTAssertEqual(c.dossier(iss)?.shortName, "ISS")
+    }
+
+    /// eoPortal is non-commercial and SatNOGS is share-alike, so neither may ship in a paid app.
+    func testNoRestrictedSourcesAreBundled() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "catalog", withExtension: "json"))
+        let text = try String(contentsOf: url, encoding: .utf8).lowercased()
+        for word in ["eoportal", "satnogs", "ucs satellite database"] {
+            XCTAssertFalse(text.contains(word), word)
+        }
+    }
+
+    func testGroundPointAndLookAngles() {
+        let paris = GeoPoint(latitude: 48.8584, longitude: 2.2945)
+        let above = EarthFrame.position(of: paris, heightKm: 500)
+        let ground = EarthFrame.ground(below: above)
+        XCTAssertEqual(ground.point.latitude, paris.latitude, accuracy: 1e-6)
+        XCTAssertEqual(ground.point.longitude, paris.longitude, accuracy: 1e-6)
+        XCTAssertEqual(ground.heightKm, 500, accuracy: 1e-3)
+
+        let straightUp = EarthFrame.look(from: paris, to: above)
+        XCTAssertEqual(straightUp.elevation, 90, accuracy: 0.01)
+        XCTAssertEqual(straightUp.rangeKm, 500, accuracy: 0.01)
+
+        let north = EarthFrame.look(from: paris, to: EarthFrame.position(of: GeoPoint(latitude: 52, longitude: 2.2945), heightKm: 500))
+        XCTAssertEqual(north.compass, "N")
+        let east = EarthFrame.look(from: paris, to: EarthFrame.position(of: GeoPoint(latitude: 48.8, longitude: 8), heightKm: 500))
+        XCTAssertEqual(east.compass, "E")
+
+        let pole = EarthFrame.ground(below: SIMD3(0, 0, 6856.752))
+        XCTAssertEqual(pole.heightKm, 500, accuracy: 0.01)
+    }
+
+    func testSunIsOverheadAtTheRightPlace() throws {
+        // June solstice 2026: noon UTC at Greenwich, Sun over the Tropic of Cancer.
+        let date = try Date("2026-06-21T12:02:00Z", strategy: .iso8601)
+        let sun = EarthFrame.ground(below: Sidereal.sunDirection(at: date) * 1.5e8).point
+        XCTAssertEqual(sun.latitude, 23.4, accuracy: 0.3)
+        XCTAssertEqual(sun.longitude, 0, accuracy: 0.6)
+    }
+
+    func testOverheadListIsSortedAndAboveHorizon() throws {
+        let c = try catalog
+        let snapshot = OrbitSnapshot.compute(c.orbits, at: c.orbitsAsOf)
+        let here = GeoPoint(latitude: 40.7, longitude: -74)
+        let rows = snapshot.overhead(from: here) { _ in true }
+        XCTAssertGreaterThan(rows.count, 300)
+        XCTAssertEqual(rows.map(\.look.elevation), rows.map(\.look.elevation).sorted(by: >))
+        // The quick reject must not lose anything the exact angle would keep.
+        let exact = c.satellites.indices.filter { i in
+            snapshot.position(i).map { EarthFrame.look(from: here, to: $0).elevation > 0 } ?? false
+        }
+        XCTAssertEqual(rows.count, exact.count)
+    }
+
+    func testDataAgeWarnsOnlyWhenOrbitsAreStale() {
+        let day = 86400.0, start = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertNil(DataAge(recorded: start, now: start + 13 * day).warning)
+        XCTAssertEqual(DataAge(recorded: start, now: start + 14 * day).level, .aging)
+        XCTAssertEqual(DataAge(recorded: start, now: start + 60 * day).level, .old)
+        XCTAssertEqual(DataAge(recorded: start, now: start - day).days, 0)
+    }
+
+    func testPlaces() throws {
+        let places = try catalog.places
+        XCTAssertEqual(places.matching("sao pa").first?.name, "São Paulo")
+        XCTAssertEqual(places.matching("york").first?.name, "New York")
+        XCTAssertTrue(places.describe(GeoPoint(latitude: 48.9, longitude: 2.3)).hasPrefix("Near Paris"))
+        XCTAssertTrue(places.describe(GeoPoint(latitude: 21, longitude: -163)).contains("W of Honolulu"))
+        XCTAssertEqual(Place.parseCoordinates("48.8584, 2.2945")?.latitude, 48.8584)
+        XCTAssertNil(Place.parseCoordinates("120, 10"))
+        XCTAssertNil(Place.parseCoordinates("10 downing street"))
+    }
+
+    @MainActor
+    func testFilterFollowsShowOnly() async throws {
+        let model = AppModel(defaults: UserDefaults(suiteName: "tests")!, downloaded: DownloadedCatalog(file: URL(filePath: "/nowhere")))
+        await model.load()
+        let c = try XCTUnwrap(model.catalog)
+        model.showOnly(.category(0))
+        XCTAssertEqual(model.visibleCount, c.categories[0].count)
+        // Opening something the filter hides has to bring it back.
+        let hidden = try XCTUnwrap(c.satellites.first { $0.category != 0 })
+        model.showOnGlobe(hidden.id)
+        XCTAssertEqual(model.visibleCount, c.satellites.count)
+        XCTAssertEqual(model.selection, hidden.id)
+    }
+}

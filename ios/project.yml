@@ -1,0 +1,63 @@
+# Source of truth for Overhead.xcodeproj. After changing this: xcodegen generate
+name: Overhead
+options:
+  bundleIdPrefix: com.marcgoldstein
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: NQTF29294W
+    # tools/update-data.sh sets both of these.
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Overhead:
+    type: application
+    platform: iOS
+    sources: [Overhead]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marcgoldstein.overhead
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: Overhead/Info.plist
+      properties:
+        CFBundleDisplayName: Overhead
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.education
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSLocationWhenInUseUsageDescription: Overhead uses your location to list the satellites above you. It stays on this phone.
+        NSLocationDefaultAccuracyReduced: true
+  OverheadTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - OverheadTests
+      # A real CelesTrak download, for the Update data tests.
+      - path: ../data/raw-gp-active.csv
+        buildPhase: resources
+    dependencies:
+      - target: Overhead
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marcgoldstein.overhead.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Overhead:
+    build:
+      targets:
+        Overhead: all
+        OverheadTests: [test]
+    test:
+      targets: [OverheadTests]
+    archive:
+      config: Release
