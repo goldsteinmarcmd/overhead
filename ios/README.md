@@ -77,9 +77,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 2. **App Store Connect > Business.** Accept the Paid Apps agreement and add bank and tax
    details. A paid app cannot go on sale without them. Join the Small Business Program for
    a 15% commission instead of 30%.
-3. **Create the app.** Bundle ID `com.marcgoldstein.overhead`, category Education. The name
-   must be unique on the App Store; if "Overhead" is taken, the name under the icon can
-   still be "Overhead".
+3. **Create the app.** Bundle ID `com.marcgoldstein.overhead`, category Education, name
+   "Overhead: Locate Satellites". Apple says whether the name is free only at this point. The
+   name under the icon stays "Overhead".
 4. **Price.** $4.99, or the closest to $5 on the list.
 5. **Privacy.** Choose "Data Not Collected". The policy is at
    https://goldsteinmarcmd.github.io/overhead/app-privacy.html.
@@ -90,7 +90,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 
 ### Listing text
 
-**Subtitle** See what satellites are for
+**Name** Overhead: Locate Satellites
+
+**Subtitle** Understand what is above you
 
 **Keywords** satellite,tracker,starlink,space station,iss,gps,orbit,hubble,nasa,astronomy,offline
 
