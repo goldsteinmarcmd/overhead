@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy, iPhone app — Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    /* app.css locks scrolling for the globe; a text page needs it back. */
+    html, body { overflow: auto; height: auto; }
+
+    .privacy {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .privacy h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 0 0 0.5rem;
+    }
+    .privacy h2 {
+      font-size: 1.05rem;
+      margin: 1.75rem 0 0.5rem;
+    }
+    .privacy p, .privacy li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .privacy a { color: var(--accent); }
+    .privacy .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="privacy">
+    <a class="back" href="./">← Overhead</a>
+    <h1>Privacy in the iPhone app</h1>
+    <p>Last updated: 24 December 2026</p>
+
+    <p>
+      The Overhead app for iPhone collects no data about you. It has no accounts, no ads,
+      no analytics and no tracking. This page is about the app; the website has
+      <a href="privacy.html">its own policy</a>.
+    </p>
+
+    <h2>Your location</h2>
+    <p>
+      The app asks for your location only if you tap “Use my location”. It uses your approximate
+      location, on your phone, to list the satellites above you. It is never sent to us.
+      You can say no and pick a city instead.
+    </p>
+
+    <h2>The place you choose</h2>
+    <p>
+      The app remembers one place, on your phone and in any backups you make of it. To remove it,
+      choose “Forget this place” in the app, or delete the app.
+    </p>
+
+    <h2>What the app connects to</h2>
+    <ul>
+      <li>
+        <strong>Satellite data.</strong> When you open the app or tap “Update data”, it downloads public
+        data from GitHub, or from celestrak.org and planet4589.org if that fails. Like any website,
+        they see your internet address. Nothing else about you is sent.
+      </li>
+      <li>
+        <strong>Address search.</strong> If you search for a place, what you type goes to Apple Maps
+        and is handled under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.
+      </li>
+      <li>
+        <strong>Links.</strong> Links to sources open in your browser, under the policies of those sites.
+      </li>
+    </ul>
+
+    <h2>What Apple tells us</h2>
+    <p>
+      Apple gives every developer sales totals and, from people who chose in their iPhone’s settings
+      to share analytics with developers, crash reports and usage totals. These do not tell us who you are.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy: open an issue on
+      <a href="https://github.com/goldsteinmarcmd/overhead/issues">github.com/goldsteinmarcmd/overhead</a>.
+      Issues are public, so please leave out anything private.
+    </p>
+  </div>
+</body>
+</html>

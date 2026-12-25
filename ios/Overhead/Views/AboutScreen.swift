@@ -52,6 +52,7 @@ struct AboutScreen: View {
 
                     Section("Privacy") {
                         Text("Overhead collects nothing. Your location and chosen place stay on this phone. If you search for an address, Apple Maps handles that search. Opening the app or tapping Update data downloads public data from GitHub, or from CelesTrak and GCAT if that fails. They see your internet address, as any website does.")
+                        Link("Privacy policy", destination: URL(string: "https://goldsteinmarcmd.github.io/overhead/app-privacy.html")!)
                     }
 
                     Section("App") {

@@ -81,7 +81,8 @@ New hand-researched missions go in `data/curated.json`, as for the website.
    must be unique on the App Store; if "Overhead" is taken, the name under the icon can
    still be "Overhead".
 4. **Price.** $4.99, or the closest to $5 on the list.
-5. **Privacy.** Choose "Data Not Collected". Put the policy below on a web page and give its address.
+5. **Privacy.** Choose "Data Not Collected". The policy is at
+   https://goldsteinmarcmd.github.io/overhead/app-privacy.html.
 6. **EU.** Selling there means declaring yourself a trader, which shows your contact details
    on the listing. Otherwise leave the EU countries out.
 7. **Screenshots.** `store/screenshots` has a set from the 6.9-inch iPhone. Retake them after step 1.
@@ -117,15 +118,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 
 ### Privacy policy
 
-> Overhead collects no data. It has no accounts, ads or analytics. If you allow location
-> access, your approximate location is used on your phone to list the satellites above you
-> and is not sent to us. The place you choose is saved only on your phone. If you search for an
-> address, Apple Maps handles the search under Apple's privacy policy. When you open the app
-> or tap Update data, your phone downloads public data from GitHub, or from celestrak.org and
-> planet4589.org if that fails. They see your internet address, as any website does. Nothing
-> else about you is sent. Links to sources open in your browser.
-
-Add a way to contact you.
+https://goldsteinmarcmd.github.io/overhead/app-privacy.html, from `app-privacy.html` in this
+repository. About links to it. Change it, and the date on it, whenever the app starts using
+or sending something new.
 
 ## What may go in the data
 
