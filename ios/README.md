@@ -80,7 +80,8 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 3. **Create the app.** Bundle ID `com.marcgoldstein.overhead`, category Education, name
    "Overhead: Locate Satellites". Apple says whether the name is free only at this point. The
    name under the icon stays "Overhead".
-4. **Price.** $4.99, or the closest to $5 on the list.
+4. **Price.** $5.00. The list first shows only common prices such as $4.99, so scroll to the
+   end and click See Additional Prices.
 5. **Privacy.** Choose "Data Not Collected". The policy is at
    https://goldsteinmarcmd.github.io/overhead/app-privacy.html.
 6. **EU.** Selling there means declaring yourself a trader, which shows your contact details
