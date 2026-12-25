@@ -22,7 +22,10 @@ final class DataUpdateTests: XCTestCase {
     private actor Server {
         var replies: [URL: (Data, Int)] = [:]
         var asked: [URL] = []
-        init(_ replies: [URL: (String, Int)]) { self.replies = replies.mapValues { (Data($0.0.utf8), $0.1) } }
+        init(_ replies: [URL: (String, Int)], pack: Data? = nil) {
+            self.replies = replies.mapValues { (Data($0.0.utf8), $0.1) }
+            if let pack { self.replies[UpdateJob.pack] = (pack, 200) }
+        }
         func answer(_ url: URL) throws -> (data: Data, status: Int) {
             asked.append(url)
             guard let reply = replies[url] else { throw URLError(.notConnectedToInternet) }
@@ -97,6 +100,40 @@ final class DataUpdateTests: XCTestCase {
 
         // The next launch of the app opens the new one.
         XCTAssertEqual(try Catalog.load(downloaded: job.downloaded).orbitsAsOf, c.orbitsAsOf)
+    }
+
+    /// As ios/tools/pack-data.js writes it.
+    private func pack(made: Date) throws -> Data {
+        let json = try JSONSerialization.data(withJSONObject: [
+            "made": made.formatted(.iso8601), "orbits": try orbits(), "single": ["5": NSNull()],
+            "satcat": records, "gcatObjects": gcatObjects, "gcatPayloads": gcatPayloads,
+        ] as [String: Any])
+        return try (json as NSData).compressed(using: .zlib) as Data
+    }
+
+    /// The usual way: one download from GitHub, and CelesTrak is left alone.
+    func testUpdateFromPack() async throws {
+        let server = Server([:], pack: try pack(made: now - 3600))
+        let result = try await job(server).run(now: now) { _ in }
+        XCTAssertTrue(result.isComplete)
+        let new = try XCTUnwrap(result.catalog.index(norad: 150001).map { result.catalog.satellites[$0] })
+        XCTAssertEqual(new.purpose, "Earth science — geodesy. Measures ice.")
+        XCTAssertNotNil(result.catalog.index(norad: 5), "Vanguard 1 keeps its last orbit")
+        let asked = await server.asked
+        XCTAssertEqual(asked, [UpdateJob.pack])
+    }
+
+    /// If the pack stops being made, the app has to get by without it.
+    func testUpdateWithoutUsablePack() async throws {
+        let old = try pack(made: now - 2 * 86400)
+        for bad in [old, Data("<html>Not found</html>".utf8), old.prefix(1000)] {
+            try? FileManager.default.removeItem(at: folder.appending(path: "orbits.csv"))
+            let server = Server(try everything(), pack: bad)
+            let result = try await job(server).run(now: now) { _ in }
+            XCTAssertNotNil(result.catalog.index(norad: 150001))
+            let count = await server.count(UpdateJob.orbits)
+            XCTAssertEqual(count, 1)
+        }
     }
 
     /// GCAT and SATCAT are a bonus: orbits must arrive without them.

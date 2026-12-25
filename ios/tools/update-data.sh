@@ -44,6 +44,7 @@ node tools/build-app-data.js
 
 echo "== Testing"
 node tools/test-update.js
+node tools/test-pack.js
 xcodegen generate --quiet
 phone=$(xcrun simctl list devices available -j | node -e '
   const all = JSON.parse(require("fs").readFileSync(0, "utf8")).devices;

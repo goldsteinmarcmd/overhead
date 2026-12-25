@@ -107,8 +107,7 @@ struct UpdateJob: Sendable {
     typealias Fetch = @Sendable (URLRequest) async throws -> (data: Data, status: Int)
 
     enum Step: String, Sendable {
-        case orbits = "Downloading orbits"
-        case details = "Downloading details"
+        case download = "Downloading new data"
         case rebuild = "Rebuilding the catalog"
     }
 
@@ -118,6 +117,17 @@ struct UpdateJob: Sendable {
         /// False if the orbits came but some of the details about satellites did not.
         let isComplete: Bool
     }
+
+    /// What ios/tools/pack-data.js makes every 2 hours: all the files below in one, compressed.
+    /// One visitor for CelesTrak instead of one per phone.
+    static let pack = URL(string: "https://github.com/goldsteinmarcmd/overhead/releases/download/app-data/satellites-v1.bin")!
+    private struct Pack: Decodable {
+        let made, orbits: String
+        let single: [String: String?]
+        let satcat, gcatObjects, gcatPayloads: String?
+    }
+    /// An older pack means that nobody is making new ones.
+    static let packLifetime: TimeInterval = 24 * 3600
 
     static let orbits = URL(string: "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv")!
     static let records = URL(string: "https://celestrak.org/satcat/records.php?GROUP=active&FORMAT=csv")!
@@ -137,13 +147,50 @@ struct UpdateJob: Sendable {
     /// Nobody asked for this one, so it respects Low Data Mode.
     var isAutomatic = false
 
-    func run(now: Date = .now, onStep: @Sendable (Step) async -> Void) async throws -> Result {
-        await onStep(.orbits)
-        let orbits = try await orbitsText(now: now)
-        let script = try UpdateScript()
-        let wanted = try await script.begin(orbits: orbits)
+    /// Everything an update needs, as the sources sent it. Only the orbits are essential.
+    private struct Files {
+        var orbits: String
+        var single: [Int: String?]
+        var records, objects, payloads: String?
+        var isComplete: Bool { records != nil && objects != nil && payloads != nil }
+    }
 
-        await onStep(.details)
+    func run(now: Date = .now, onStep: @Sendable (Step) async -> Void) async throws -> Result {
+        await onStep(.download)
+        let script = try UpdateScript()
+        let files: Files
+        if let packed = await packedFiles(for: script, now: now) {
+            files = packed
+        } else {
+            try Task.checkCancellation()
+            files = try await sourceFiles(for: script, now: now)
+        }
+        try Task.checkCancellation()
+
+        await onStep(.rebuild)
+        let output = try await script.finish(
+            single: files.single, records: files.records, objects: files.objects, payloads: files.payloads, now: now)
+        let catalog = try await Task.detached(priority: .userInitiated) { try Catalog(json: output.catalog) }.value
+        try Task.checkCancellation()
+        try downloaded.write(output.catalog)
+        return Result(catalog: catalog, added: output.added, removed: output.removed, isComplete: files.isComplete)
+    }
+
+    /// Nil if the pack is missing, damaged or old. Then the sources are asked directly.
+    private func packedFiles(for script: UpdateScript, now: Date) async -> Files? {
+        guard let reply = try? await fetch(request(Self.pack)), reply.status == 200,
+              let json = try? (reply.data as NSData).decompressed(using: .zlib) as Data,
+              let pack = try? JSONDecoder().decode(Pack.self, from: json),
+              let made = try? Date(pack.made, strategy: .iso8601), now.timeIntervalSince(made) < Self.packLifetime,
+              let wanted = try? await script.begin(orbits: pack.orbits) else { return nil }
+        let single = Dictionary(uniqueKeysWithValues: wanted.map { ($0, pack.single[String($0)] ?? nil) })
+        return Files(orbits: pack.orbits, single: single,
+                     records: pack.satcat, objects: pack.gcatObjects, payloads: pack.gcatPayloads)
+    }
+
+    private func sourceFiles(for script: UpdateScript, now: Date) async throws -> Files {
+        let orbits = try await orbitsText(now: now)
+        let wanted = try await script.begin(orbits: orbits)
         async let records = optional(Self.records)
         async let objects = optional(Self.objects)
         async let payloads = optional(Self.payloads)
@@ -151,17 +198,7 @@ struct UpdateJob: Sendable {
         for norad in wanted {
             single[norad] = .some(await optional(Self.orbit(of: norad)))
         }
-        let details = await (records, objects, payloads)
-        try Task.checkCancellation()
-
-        await onStep(.rebuild)
-        let output = try await script.finish(
-            single: single, records: details.0, objects: details.1, payloads: details.2, now: now)
-        let catalog = try await Task.detached(priority: .userInitiated) { try Catalog(json: output.catalog) }.value
-        try Task.checkCancellation()
-        try downloaded.write(output.catalog)
-        return Result(catalog: catalog, added: output.added, removed: output.removed,
-                      isComplete: details.0 != nil && details.1 != nil && details.2 != nil)
+        return await Files(orbits: orbits, single: single, records: records, objects: objects, payloads: payloads)
     }
 
     private func orbitsText(now: Date) async throws -> String {

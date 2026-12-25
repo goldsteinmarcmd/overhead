@@ -1,0 +1,48 @@
+# Downloads satellite data for the iPhone app and publishes it as one file, so that
+# phones do not all have to ask CelesTrak and GCAT themselves. See ios/README.md.
+name: App data
+
+on:
+  schedule:
+    # Every hour, though the script skips a turn when the file is recent: GitHub's timing
+    # is loose, and a run that CelesTrak refuses gets another chance an hour later.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # to replace the file in the release
+  actions: write # to keep the schedule going, below
+
+concurrency:
+  group: app-data
+
+jobs:
+  publish:
+    if: github.repository == 'goldsteinmarcmd/overhead'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            ios/tools
+            ios/Overhead/Resources/Data
+            scripts/lib
+
+      - name: Pack the newest data
+        run: node ios/tools/pack-data.js satellites-v1.bin
+
+      - name: Publish it
+        if: hashFiles('satellites-v1.bin') != ''
+        run: |
+          gh release view app-data > /dev/null 2>&1 || gh release create app-data --latest=false \
+            --title "Data for the iPhone app" \
+            --notes "Replaced every two hours by .github/workflows/app-data.yml. Orbits and launch records from CelesTrak (https://celestrak.org). Purpose, maker and size from GCAT by Jonathan C. McDowell (https://planet4589.org/space/gcat), CC BY 4.0."
+          gh release upload app-data satellites-v1.bin --clobber
+
+      # GitHub turns schedules off after 60 days without activity in the repository.
+      # Switching this one on again is meant to restart that count.
+      - name: Keep the schedule going
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/app-data.yml/enable"

@@ -4,41 +4,45 @@ The website as a native, paid iPhone app. All its data ships inside it and works
 connection. Newer data comes in two ways:
 
 - **On its own**, when the app is opened or returned to. It gets new orbits and new
-  satellites straight from the sources, at most once every 2 hours, and swaps them in
-  without disturbing what is on screen. **Update data** in the app does the same on request
-  and says how it went.
+  satellites, at most once every 2 hours, and swaps them in without disturbing what is on
+  screen. **Update data** in the app does the same on request and says how it went.
 - **App updates**, which also bring new hand-researched missions, instruments and NASA notes.
 
 ## How updating works
 
-The app downloads these files, about 2 MB in all:
+1. Every 2 hours, `.github/workflows/app-data.yml` runs `tools/pack-data.js` on GitHub. It
+   downloads the newest files from CelesTrak and GCAT, checks that the app can use them, and
+   puts them in one 1.2 MB file on the
+   [app-data release](https://github.com/goldsteinmarcmd/overhead/releases/tag/app-data).
+2. The app downloads that file. A script inside the app, `update.js`, then rebuilds the
+   catalog with the website's own rules (`scripts/lib`). It always starts from the catalog
+   that came with the app, so errors cannot pile up.
 
-| File | For | Without it |
-| --- | --- | --- |
-| CelesTrak `gp.php?GROUP=active` | Orbits and names | The update stops and nothing changes |
-| CelesTrak `satcat/records.php?GROUP=active` | Owner, launch, status | The update goes on, and says so |
-| GCAT `satcat100k.tsv`, `psatcat100k.tsv` | Purpose, maker, size of satellites catalogued since July 2026 | The same |
-| CelesTrak `gp.php?CATNR=…` | The few satellites not on the active list, such as Vanguard 1 | Their last orbit stays |
+`tools/build-app-data.js` packs `update.js`, and `tools/test-update.js` checks that it gives
+the same catalog as a full build. The script ships with the app and only data is downloaded,
+which is what Apple's guideline 2.5.2 asks for.
 
-A script inside the app, `update.js`, then rebuilds the catalog with the website's own rules
-(`scripts/lib`). `tools/build-app-data.js` packs it, and `tools/test-update.js` checks that it
-gives the same catalog as a full build. It always starts from the catalog in the app, so
-errors cannot pile up. The script ships with the app and only data is downloaded, which is
-what Apple's guideline 2.5.2 asks for.
+**Why not straight from CelesTrak?** It gives each internet address one copy per release and
+blocks addresses that cause 50 errors in 2 hours. On some cellular networks many phones share
+one address. This way CelesTrak has one visitor, however many people use the app.
 
-Automatic updates fail quietly, leaving the data as it was, and are skipped in Low Data
-Mode. The tests run inside the app, so the scheme in `project.yml` turns them off there.
+**If the file is missing or over a day old**, the app asks CelesTrak and GCAT itself, at most
+once every 2 hours. If that fails too, it keeps the data it has: quietly when the update was
+automatic, with a message when someone tapped the button.
 
-**CelesTrak's limits.** New orbits come out every 2 hours, and each internet address gets
-one copy per release. An address that causes 50 errors in 2 hours, refusals included, is
-blocked. On some cellular networks many phones share one address, so with enough customers
-some would get no updates, and could get their network blocked. To keep that rare, a phone
-asks once per release whatever the answer, and waits 15 minutes after a server error.
+**Keep it running:**
 
-**Before there are many customers, serve the files from your own website**: download them
-there every 2 hours, and change the addresses in `Overhead/Model/DataUpdate.swift`. That is
-one visitor for CelesTrak instead of one per phone. It also means that if CelesTrak or GCAT
-moves a file, you can fix it without an app update.
+- The workflow runs only from the `main` branch, and **the repository has to stay public**
+  (or the file has to move, with a new address in `Overhead/Model/DataUpdate.swift`).
+- GitHub emails you when a run fails. One failure is harmless: the next run is an hour later.
+- GitHub switches schedules off after 60 days without activity in the repository. The
+  workflow switches itself on again each time, which should prevent that but is not something
+  GitHub promises. If it does stop, press Enable on the repository's Actions page.
+- If the layout of the file changes, publish it under a new name, because people keep using
+  old versions of the app.
+
+Automatic updates are skipped in Low Data Mode. The tests run inside the app, so the scheme
+in `project.yml` turns them off there.
 
 ## Putting new data in an app update
 
@@ -107,9 +111,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 
 > No account needed. All data is bundled, so the app works in airplane mode. Two things need a
 > connection: address search, which uses Apple Maps, and newer data. When opened, at most once
-> every 2 hours, or on tapping Update data, the app downloads about 2 MB of public data files (CSV and TSV) from celestrak.org and planet4589.org. No code is
-> downloaded. CelesTrak gives each internet address one copy every 2 hours, so a second try
-> from the same network may say so. Data sources and licences are in the About tab.
+> every 2 hours, or on tapping Update data, the app downloads about 1 MB of satellite data from
+> github.com, or from celestrak.org and planet4589.org if that fails. It contains no code. Data
+> sources and licences are in the About tab.
 
 ### Privacy policy
 
@@ -117,9 +121,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 > access, your approximate location is used on your phone to list the satellites above you
 > and is not sent to us. The place you choose is saved only on your phone. If you search for an
 > address, Apple Maps handles the search under Apple's privacy policy. When you open the app
-> or tap Update data, your phone downloads public files from celestrak.org and planet4589.org, which see your
-> internet address as any website does. Nothing about you is sent. Links to sources open in
-> your browser.
+> or tap Update data, your phone downloads public data from GitHub, or from celestrak.org and
+> planet4589.org if that fails. They see your internet address, as any website does. Nothing
+> else about you is sent. Links to sources open in your browser.
 
 Add a way to contact you.
 

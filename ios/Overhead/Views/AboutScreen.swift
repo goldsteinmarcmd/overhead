@@ -51,7 +51,7 @@ struct AboutScreen: View {
                     }
 
                     Section("Privacy") {
-                        Text("Overhead collects nothing. Your location and chosen place stay on this phone. If you search for an address, Apple Maps handles that search. Opening the app or tapping Update data downloads public files from CelesTrak and GCAT, which see your internet address as any website does.")
+                        Text("Overhead collects nothing. Your location and chosen place stay on this phone. If you search for an address, Apple Maps handles that search. Opening the app or tapping Update data downloads public data from GitHub, or from CelesTrak and GCAT if that fails. They see your internet address, as any website does.")
                     }
 
                     Section("App") {
