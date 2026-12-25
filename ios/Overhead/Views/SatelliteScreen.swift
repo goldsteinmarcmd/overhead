@@ -31,6 +31,11 @@ extension View {
     }
 }
 
+extension EnvironmentValues {
+    /// Set in Sky, where people open a satellite to find out where it is.
+    @Entry var positionComesFirst = false
+}
+
 /// In place of a screen whose satellite was dropped by an update while it was open.
 private struct NoLongerListed: View {
     var body: some View {
@@ -42,7 +47,7 @@ private struct NoLongerListed: View {
 
 struct SatelliteScreen: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.positionComesFirst) private var positionComesFirst
     let catalog: Catalog
     let satellite: Satellite
     /// Shown in the sheet over the globe, so there is no need to offer going there.
@@ -63,11 +68,12 @@ struct SatelliteScreen: View {
             }
             .listRowBackground(Palette.surface)
 
+            if positionComesFirst { position }
             if let dossier {
                 DossierSections(dossier: dossier, fleetCount: satellite.dossier.map { catalog.dossierCount[$0] } ?? 0)
             }
             if let instruments = catalog.instruments[satellite.norad] { InstrumentsSection(instruments: instruments) }
-            RightNowSection(catalog: catalog, satellite: satellite)
+            if !positionComesFirst { position }
             FactsSection(catalog: catalog, satellite: satellite, dossier: dossier)
             if let note = catalog.notes[satellite.norad] {
                 Section("From NASA's archive") {
@@ -87,6 +93,13 @@ struct SatelliteScreen: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { model.select(nil) } }
             }
         }
+    }
+}
+
+private extension SatelliteScreen {
+    @ViewBuilder var position: some View {
+        FromPlaceSection(satellite: satellite)
+        RightNowSection(catalog: catalog, satellite: satellite)
     }
 }
 
@@ -217,6 +230,32 @@ private struct InstrumentsSection: View {
     }
 }
 
+/// Where to look from the chosen place, and how far away that is.
+private struct FromPlaceSection: View {
+    @Environment(AppModel.self) private var model
+    let satellite: Satellite
+
+    var body: some View {
+        if let place = model.place, let r = model.snapshot?.position(satellite.id) {
+            let look = EarthFrame.look(from: place.point, to: r)
+            let isUp = look.elevation > 0
+            let along = EarthFrame.course(from: place.point, to: EarthFrame.ground(below: r).point).km
+            Section {
+                LabeledContent("Look", value: isUp ? "\(Int(look.elevation))° up, facing \(look.compass)" : "Below the horizon")
+                if isUp { LabeledContent("Straight line", value: "\(Int(look.rangeKm).formatted()) km") }
+                LabeledContent("Along the ground", value: "\(Int(along).formatted()) km")
+            } header: {
+                Text("From \(place.name)")
+            } footer: {
+                Text((isUp ? "The straight line runs from you to the satellite. " : "")
+                    + "Along the ground is how far you would travel to be right under it.")
+            }
+            .monospacedDigit()
+            .listRowBackground(Palette.surface)
+        }
+    }
+}
+
 private struct RightNowSection: View {
     @Environment(AppModel.self) private var model
     let catalog: Catalog
@@ -232,14 +271,8 @@ private struct RightNowSection: View {
                 let inertial = SIMD3(v.x - w * r.y, v.y + w * r.x, v.z)
                 let speed = (inertial * inertial).sum().squareRoot()
                 LabeledContent("Over", value: catalog.places.describe(ground.point))
-                LabeledContent("Height", value: "\(Int(ground.heightKm).formatted()) km")
+                LabeledContent("Height", value: "\(Int(ground.heightKm).formatted()) km above the ground")
                 LabeledContent("Speed", value: String(format: "%.1f km/s", speed))
-                if let place = model.place {
-                    let look = EarthFrame.look(from: place.point, to: r)
-                    LabeledContent("From \(place.name)", value: look.elevation > 0
-                        ? "\(Int(look.elevation))° up, \(look.compass), \(Int(look.rangeKm).formatted()) km away"
-                        : "Below the horizon")
-                }
             } else {
                 Text("This orbit has decayed since it was recorded, so there is no position to show.")
             }

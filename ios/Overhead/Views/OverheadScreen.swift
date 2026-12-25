@@ -45,6 +45,7 @@ struct OverheadScreen: View {
                 Text(finder.problem ?? "")
             }
         }
+        .environment(\.positionComesFirst, true)
     }
 
     private var welcome: some View {
@@ -116,9 +117,14 @@ struct OverheadScreen: View {
                 ForEach(rows.prefix(100)) { row in SkyRow(catalog: model.catalog ?? catalog, row: row) }
                 if rows.isEmpty { Text("Nothing here right now").foregroundStyle(.secondary) }
             } header: {
-                Text("\(satelliteCount(rows.count)) up now")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(satelliteCount(rows.count)) up now")
+                    Text("90° is right above you and 0° is the horizon. The distance is a straight line from you to the satellite, so it counts both up and sideways.")
+                        .textCase(nil)
+                }
+                .padding(.bottom, 4)
             } footer: {
-                Text("\(rows.count > 100 ? "Showing the highest 100. " : "")90° is straight up. Above the horizon does not mean you can see it: most satellites are too faint, or only catch the light near dawn and dusk.")
+                Text("\(rows.count > 100 ? "Showing the highest 100. " : "")Above the horizon does not mean you can see it: most satellites are too faint, or only catch the light near dawn and dusk.")
             }
             .listRowBackground(Palette.surface)
         }
@@ -143,7 +149,7 @@ private struct SkyRow: View {
     var body: some View {
         let satellite = catalog.satellites[row.id]
         let height = "\(Int(row.look.elevation))° \(row.look.compass)"
-        let range = "\(Int(row.look.rangeKm).formatted()) km"
+        let range = "\(Int(row.look.rangeKm).formatted()) km away"
         NavigationLink(value: Route.satellite(norad: satellite.norad)) {
             HStack(spacing: 12) {
                 Swatch(hex: catalog.category(satellite).color)
