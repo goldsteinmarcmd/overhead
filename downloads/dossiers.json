@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:23:53.170Z",
+ "generated": "2026-12-26T01:10:15.506Z",
  "schema": {
   "note": "Hand-researched dossiers. Orbital elements come from CelesTrak/Space-Track. Costs, purpose, and results are compiled from agency budgets, audits, contracts, mission pages, and peer-reviewed or official science summaries — confidence labeled per figure.",
   "confidence": {
@@ -2503,7 +2503,7 @@
   },
   {
    "dossierKey": "starlink",
-   "objectsMatched": 11135,
+   "objectsMatched": 11158,
    "constellation": "starlink",
    "matchPrefix": "STARLINK",
    "name": "Starlink",
@@ -3866,7 +3866,7 @@
   },
   {
    "dossierKey": "planet",
-   "objectsMatched": 105,
+   "objectsMatched": 104,
    "constellation": "planet",
    "matchPrefix": "FLOCK",
    "name": "Planet Labs Dove / SuperDove",

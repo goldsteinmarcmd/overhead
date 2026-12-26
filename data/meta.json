@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-24T18:23:52.891Z",
-  "newestElements": "2026-12-24T04:31:47Z",
+  "generated": "2026-12-26T01:05:39.858Z",
+  "newestElements": "2026-12-25T22:16:35Z",
   "source": "CelesTrak GP element sets (celestrak.org), general perturbations catalog",
-  "total": 16981,
+  "total": 17007,
   "categories": [
     {
       "id": "station",
@@ -153,7 +153,7 @@
     {
       "id": "SpaceX (Space Exploration Technologies Corp.)",
       "label": "SpaceX (Space Exploration Technologies Corp.)",
-      "count": 11136
+      "count": 11159
     },
     {
       "id": "Eutelsat Group",
@@ -168,7 +168,7 @@
     {
       "id": "PLA / CASC",
       "label": "PLA / CASC",
-      "count": 294
+      "count": 297
     },
     {
       "id": "China SatNet",
@@ -183,7 +183,7 @@
     {
       "id": "Planet Labs PBC",
       "label": "Planet Labs PBC",
-      "count": 132
+      "count": 131
     },
     {
       "id": "Russian Aerospace Forces",
@@ -223,7 +223,7 @@
     {
       "id": "US Department of Defense",
       "label": "US Department of Defense",
-      "count": 64
+      "count": 65
     },
     {
       "id": "Bureau 1440",
@@ -4590,19 +4590,19 @@
     "cat": {
       "navigation": 274,
       "comms-geo": 461,
-      "military": 735,
+      "military": 739,
       "weather": 161,
       "science": 139,
-      "earth": 1214,
+      "earth": 1213,
       "tech": 553,
-      "comms-leo": 13420,
+      "comms-leo": 13443,
       "station": 23,
       "derelict": 1
     },
     "owner": {
-      "cn": 1649,
+      "cn": 1652,
       "eu": 648,
-      "us": 12756,
+      "us": 12779,
       "uk": 745,
       "other": 499,
       "ru": 440,
@@ -4611,9 +4611,9 @@
       "in": 79
     },
     "orbit": {
-      "GEO": 571,
+      "GEO": 572,
       "MEO": 180,
-      "LEO": 16185,
+      "LEO": 16210,
       "HEO": 45
     },
     "operator": {
@@ -4623,7 +4623,7 @@
       "NASA SCaN": 7,
       "Space and Naval Warfare Systems Command, Space Field Activity": 4,
       "Hughes Communications Inc.": 2,
-      "US Department of Defense": 64,
+      "US Department of Defense": 65,
       "Inmarsat / Viasat": 13,
       "Lockheed Martin Space Communications Ventures · Lockheed Martin Intersputnik": 1,
       "SPAWAR PMW 146 Com Sat Program Office": 2,
@@ -4687,7 +4687,7 @@
       "ABS Global Satellite Ltd.": 1,
       "Space Systems International - Monaco S.A.M. · Ministry of Communications of Turkmenistan": 1,
       "SKY Mexico · DirecTV Latin America": 1,
-      "PLA / CASC": 294,
+      "PLA / CASC": 297,
       "NBN Co. Ltd. (nbn, National Broadband Network Co.)": 2,
       "National Authority for Science and Technology, Laos · China Asia Pacific Mobile Telecom. Satellite Co. (APMT)": 1,
       "Roshydromet": 8,
@@ -4746,7 +4746,7 @@
       "Defense Research and Development Canada · Directorate of Space Development (DSpaceD), Department of National Defense": 1,
       "Space Development Agency": 90,
       "Eutelsat Group": 683,
-      "Planet Labs PBC": 132,
+      "Planet Labs PBC": 131,
       "Google LLC": 1,
       "National Institute of Space Research": 3,
       "Technion": 2,
@@ -4814,7 +4814,7 @@
       "Chinese Academy of Sciences · ESA": 1,
       "Spire Global": 96,
       "Deployables Cubed (DCubed) GmbH": 1,
-      "SpaceX (Space Exploration Technologies Corp.)": 11136,
+      "SpaceX (Space Exploration Technologies Corp.)": 11159,
       "NASA · Roscosmos · ESA · JAXA · CSA": 1,
       "RKK Energiya": 1,
       "China Manned Space Agency (CMSA)": 1,
@@ -5509,7 +5509,7 @@
   "topOperators": [
     [
       "SpaceX (Space Exploration Technologies Corp.)",
-      11136
+      11159
     ],
     [
       "Eutelsat Group",
@@ -5521,7 +5521,7 @@
     ],
     [
       "PLA / CASC",
-      294
+      297
     ],
     [
       "China SatNet",
@@ -5533,7 +5533,7 @@
     ],
     [
       "Planet Labs PBC",
-      132
+      131
     ],
     [
       "Russian Aerospace Forces",
@@ -5565,7 +5565,7 @@
     ],
     [
       "US Department of Defense",
-      64
+      65
     ],
     [
       "Bureau 1440",
@@ -5624,7 +5624,7 @@
     "name": "GCAT (J. McDowell, planet4589.org/space/gcat)",
     "url": "https://planet4589.org/space/gcat/",
     "license": "CC-BY 4.0",
-    "asOf": "2026-12-23",
-    "matched": 16981
+    "asOf": "2026-12-24",
+    "matched": 17007
   }
 }

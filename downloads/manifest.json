@@ -1,42 +1,42 @@
 {
- "generated": "2026-12-24T18:23:53.174Z",
- "catalogGenerated": "2026-12-24T18:23:52.891Z",
- "objects": 16981,
+ "generated": "2026-12-26T01:10:15.510Z",
+ "catalogGenerated": "2026-12-26T01:05:39.858Z",
+ "objects": 17007,
  "dossiers": 46,
  "ucsAsOf": "2023-05-01",
- "gcatAsOf": "2026-12-23",
+ "gcatAsOf": "2026-12-24",
  "files": [
   {
    "file": "satellites.csv",
    "title": "Every tracked object, one row each",
    "note": "Catalog, orbit, launch record and purpose text joined into one flat table.",
-   "rows": 16981,
+   "rows": 17007,
    "columns": 44,
-   "bytes": 7362862
+   "bytes": 7374293
   },
   {
    "file": "satellites.json",
    "title": "satellites.csv as JSON objects",
    "note": "Same columns and values; null instead of an empty cell.",
-   "rows": 16981,
+   "rows": 17007,
    "columns": null,
-   "bytes": 19263327
+   "bytes": 19293004
   },
   {
    "file": "tle.txt",
    "title": "Two-line element sets (3LE)",
    "note": "Name + both element lines per object. Catalog numbers above 99999 use Alpha-5 ids (A0000 = 100000).",
-   "rows": 16981,
+   "rows": 17007,
    "columns": null,
-   "bytes": 2621673
+   "bytes": 2625710
   },
   {
    "file": "tle.csv",
    "title": "The same elements as a table",
    "note": "For joining elements to the other tables on norad_id.",
-   "rows": 16981,
+   "rows": 17007,
    "columns": 5,
-   "bytes": 3081421
+   "bytes": 3086186
   },
   {
    "file": "dossiers.csv",
@@ -105,6 +105,6 @@
  ],
  "bundle": {
   "file": "overhead-data.zip",
-  "bytes": 3879404
+  "bytes": 3908378
  }
 }

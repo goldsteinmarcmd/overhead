@@ -1,11 +1,11 @@
 category,category_label,objects
 station,Crewed stations,23
 navigation,Navigation,274
-comms-leo,Comms — LEO broadband,13420
+comms-leo,Comms — LEO broadband,13443
 comms-geo,Comms — GEO,461
-earth,Earth observation,1214
+earth,Earth observation,1213
 weather,Weather,161
 science,Science,139
-military,Military / intel,735
+military,Military / intel,739
 tech,Tech demo / smallsat,553
 derelict,Derelict,1
