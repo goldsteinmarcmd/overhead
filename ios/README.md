@@ -108,17 +108,36 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 
 **Description**
 
-> About 17,000 satellites circle Earth. Overhead shows where they are and what they are for.
+> About 17,000 satellites circle Earth. Overhead shows which ones are above you right now, who
+> owns them, what they are for, and what many of them cost to make.
 >
-> Turn the globe and tap any dot to see its purpose, owner, orbit, age and size. For 46
-> missions, from Hubble to Starlink, read what they have achieved and what they cost, with sources.
+> WHAT'S ABOVE YOU
+> Use your location or search for any place. Overhead lists the satellites above it, highest
+> first, with which way to look and how far away each one is.
 >
-> Choose a place to list every satellite above it right now, and which way to look.
+> WHO OWNS IT
+> See the company, agency or country behind each satellite, from the Space Station's five space
+> agencies to the thousands that belong to one company. Browse nearly 900 owners.
+>
+> WHAT IT'S FOR
+> Internet, navigation, weather, science, defense. Tap any dot on the globe to read a satellite's
+> purpose, along with its orbit, age and size.
+>
+> WHAT IT COST
+> For 46 missions, from Hubble to Starlink, see what they cost to build and launch, and what they
+> have achieved. They cover about 12,000 of the satellites. Each cost is marked as published,
+> reported, estimated or undisclosed, and the sources are listed.
 >
 > Everything is stored on your phone and works without a connection. No ads, no account, no tracking.
 >
 > Opening the app brings the latest orbits and newly launched satellites. Positions
 > are predicted from the orbits on your phone, and drift within weeks for low satellites.
+
+**Promotional text** (up to 170 characters, shown above the description, and can be changed at any
+time without a review)
+
+> Which satellites are above you right now? See who owns them, what they are for, and what many of
+> them cost to make.
 
 **Notes for the reviewer**
 
