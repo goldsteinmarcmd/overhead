@@ -71,7 +71,8 @@ struct AboutScreen: View {
         Link(destination: URL(string: url)!) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
-                Text(detail).font(.footnote).foregroundStyle(.secondary)
+                // Not .secondary, which inside a link is a dim version of the link color.
+                Text(detail).font(.footnote).foregroundStyle(Color.secondary)
             }
         }
     }

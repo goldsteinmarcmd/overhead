@@ -11,6 +11,11 @@ struct OverheadScreen: View {
     @State private var isSearching = false
     @State private var minimum = 10.0
 
+    /// iOS 26 draws its own circle around toolbar buttons.
+    private static var menuIcon: String {
+        if #available(iOS 26, *) { "ellipsis" } else { "ellipsis.circle" }
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -32,7 +37,7 @@ struct OverheadScreen: View {
             .onSubmit(of: .search) { if let first = finder.results.first { choose(first) } }
             .toolbar {
                 if model.place != nil {
-                    Menu("Place", systemImage: "ellipsis.circle") {
+                    Menu("Place", systemImage: Self.menuIcon) {
                         Button("Use my location", systemImage: "location") { locate() }
                         Button("Show on globe", systemImage: "globe.americas") { model.showPlaceOnGlobe() }
                         Button("Forget this place", systemImage: "trash", role: .destructive) { model.setPlace(nil) }
@@ -120,6 +125,7 @@ struct OverheadScreen: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(satelliteCount(rows.count)) up now")
                     Text("90° is right above you and 0° is the horizon. The distance is a straight line from you to the satellite, so it counts both up and sideways.")
+                        .font(.footnote)
                         .textCase(nil)
                 }
                 .padding(.bottom, 4)

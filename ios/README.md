@@ -72,8 +72,9 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 ## First release
 
 1. **Update Xcode.** Since April 28, 2026, Apple accepts only apps built with Xcode 26 or
-   later. That may need a macOS update first. Then look through every screen: apps built
-   with it get Apple's newer look for bars and buttons, which this app has not been seen in.
+   later. It may need a macOS update first. Xcode 26 leaves two parts out, so add them in
+   Xcode > Settings > Components: iOS, and the Metal Toolchain, which compiles the globe.
+   Every screen was checked in Apple's newer look with Xcode 26.3 on December 25, 2026.
 2. **App Store Connect > Business.** Accept the Paid Apps agreement and add bank and tax
    details. A paid app cannot go on sale without them. Join the Small Business Program for
    a 15% commission instead of 30%.
@@ -81,13 +82,21 @@ New hand-researched missions go in `data/curated.json`, as for the website.
    "Overhead: Locate Satellites". Apple says whether the name is free only at this point. The
    name under the icon stays "Overhead".
 4. **Price.** $5.00. The list first shows only common prices such as $4.99, so scroll to the
-   end and click See Additional Prices.
+   end and click See Additional Prices. On the same page, Mac and Vision Pro are off, because
+   the app has only been tested on iPhone.
 5. **Privacy.** Choose "Data Not Collected". The policy is at
    https://goldsteinmarcmd.github.io/overhead/app-privacy.html.
-6. **EU.** Selling there means declaring yourself a trader, which shows your contact details
-   on the listing. Otherwise leave the EU countries out.
-7. **Screenshots.** `store/screenshots` has a set from the 6.9-inch iPhone. Retake them after step 1.
-8. Run `tools/update-data.sh --keep-version`, try the app on your own phone, then archive and send it in.
+6. **EU.** Apple asks whether you are a trader even if you do not sell there. Selling there as
+   one shows your contact details on the listing, so leave the EU countries out to avoid that.
+   Mainland China is left out too: Apple wants a security assessment and an AI declaration for it.
+7. **Screenshots.** `store/screenshots/6.3-inch` has the size Apple requires (1206 × 2622), and
+   `store/screenshots` the same four from the 6.9-inch iPhone, which are optional. Both are from
+   iOS 26. Apple refuses PNGs with an alpha channel, which the simulator adds, so remove it if
+   you retake them.
+8. **Age rating.** 4+, with every answer No or None. "Guns or Other Weapons" counts references,
+   and a few military missions mention missile warning. If a reviewer objects, change it to
+   Infrequent, which makes the rating 9+.
+9. Run `tools/update-data.sh --keep-version`, try the app on your own phone, then archive and send it in.
 
 ### Listing text
 
@@ -99,7 +108,7 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 
 **Description**
 
-> Almost 17,000 satellites circle Earth. Overhead shows where they are and what they are for.
+> About 17,000 satellites circle Earth. Overhead shows where they are and what they are for.
 >
 > Turn the globe and tap any dot to see its purpose, owner, orbit, age and size. For 46
 > missions, from Hubble to Starlink, read what they have achieved and what they cost, with sources.
