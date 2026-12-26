@@ -43,6 +43,10 @@ struct AboutScreen: View {
                         source("CEOS Database", "Instruments on Earth observation missions. CC BY 4.0, shortened",
                                "https://database.eohandbook.com/")
                         source("NASA NSSDCA", "Mission notes", "https://nssdc.gsfc.nasa.gov/nmc/")
+                        source("NASA Blue Marble", "The daytime picture of Earth on the globe",
+                               "https://science.nasa.gov/earth/earth-observatory/collections/blue-marble/")
+                        source("NASA Night Lights 2012", "The night picture of Earth on the globe. By Robert Simmon, NASA Earth Observatory, with data from Chris Elvidge, NOAA",
+                               "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/")
                         source("Creative Commons BY 4.0", "Licence for the GCAT and CEOS data", "https://creativecommons.org/licenses/by/4.0/")
                     } header: {
                         Text("Sources")

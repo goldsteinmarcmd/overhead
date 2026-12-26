@@ -149,6 +149,16 @@ GCAT and CEOS are CC BY 4.0, credited in the About tab. CelesTrak and NASA NSSDC
 licence. CelesTrak describes its data as freely available to all users, but it is worth
 asking them about a paid app.
 
+The globe's pictures are both NASA's, credited in the About tab. NASA allows commercial use of its
+pictures if it is credited and the app does not suggest that NASA endorses it.
+
+- `earth-day.jpg` is from the Blue Marble collection. It came by way of three-globe's examples,
+  whose author names the source in three-globe issue 125.
+- `earth-night.jpg` is NASA's Night Lights 2012 map, the 3600 x 1800 file unchanged
+  (`dnb_land_ocean_ice.2012.3600x1800.jpg`, from
+  https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/).
+  It replaced one of unknown origin on December 25, 2026. The icon is drawn from both pictures.
+
 ## Code
 
 `project.yml` generates `Overhead.xcodeproj`; run `xcodegen generate` after changing it or adding files.

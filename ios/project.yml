@@ -11,7 +11,7 @@ settings:
     DEVELOPMENT_TEAM: NQTF29294W
     # tools/update-data.sh sets both of these.
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "4"
 targets:
   Overhead:
     type: application
