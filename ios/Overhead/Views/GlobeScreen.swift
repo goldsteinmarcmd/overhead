@@ -62,8 +62,8 @@ struct GlobeScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
-                Text(model.isEnlarged
-                     ? "Enlarged ×\(AppModel.enlargement.formatted())" : "At actual size: too small to see")
+                Text(model.isEnlarged ? "Enlarged ×\(AppModel.enlargement.formatted())"
+                     : model.isCloseUp ? "At actual size" : "At actual size: too small to see from here")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

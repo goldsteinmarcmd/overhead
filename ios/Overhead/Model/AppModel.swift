@@ -37,6 +37,8 @@ struct Flight: Equatable {
     let target: GeoPoint?
     /// From Earth's centre, in Earth radii.
     let distance: Double
+    /// True goes right up to the selected satellite and false comes back; the rest is then ignored.
+    var closeUp: Bool?
 }
 
 @MainActor
@@ -68,10 +70,12 @@ final class AppModel {
     private(set) var overhead: [OverheadRow] = []
     private(set) var flight: Flight?
 
-    /// Off, satellites are drawn at their actual size, which is almost always too small to see.
+    /// Off, satellites are drawn at their actual size, which is too small to see except close by.
     var isEnlarged = false
     nonisolated static let enlargement = 2500.0
     var magnification: Double { isEnlarged ? Self.enlargement : 1 }
+    /// The globe sets this while its camera is close to a satellite.
+    var isCloseUp = false
 
     @ObservationIgnored private var clock: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
@@ -158,6 +162,9 @@ final class AppModel {
         let radii = (r.x * r.x + r.y * r.y + r.z * r.z).squareRoot() / 6371
         flight = Flight(target: EarthFrame.ground(below: r).point, distance: max(4, radii * 1.9))
     }
+
+    /// Goes right up to the selected satellite, where it can be seen at its actual size, or comes back.
+    func zoom(in closer: Bool) { flight = Flight(target: nil, distance: 4, closeUp: closer) }
 
     /// Hides everything on the globe except one group.
     func showOnly(_ group: SatelliteGroup) {

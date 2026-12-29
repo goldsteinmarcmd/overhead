@@ -142,12 +142,12 @@ final class OverheadTests: XCTestCase {
     func testSatellitesAreInProportionToEarth() throws {
         let height = 2622.0, fromCentre = 7.5
         func pixels(_ meters: Double, _ magnification: Double = 1) -> Double {
-            GlobeCamera.pixelsAcross(meters: meters, magnification: magnification, depth: fromCentre, viewportHeight: height)
+            GlobeCamera.pixelsAcross(size: GlobeCamera.earthRadii(meters: meters) * magnification, depth: fromCentre, viewportHeight: height)
         }
         // Something as wide as Earth looks as wide as the globe drawn by the same camera.
         let camera = GlobeCamera(latitude: 0, longitude: 0, distance: fromCentre)
-        let pole = camera.viewProjection(aspect: 0.46, lift: 0) * SIMD4<Float>(0, 0, 1, 1)
-        XCTAssertEqual(pixels(2 * 6_371_000), Double(pole.y / pole.w) * height, accuracy: 0.01)
+        let pole = camera.viewProjection(aspect: 0.46, lift: 0) * SIMD4<Double>(0, 0, 1, 1)
+        XCTAssertEqual(pixels(2 * 6_371_000), pole.y / pole.w * height, accuracy: 1e-6)
         XCTAssertEqual(pixels(109, 2500) / pixels(0.3, 2500), 109 / 0.3, accuracy: 1e-6)
 
         let c = try catalog
@@ -160,5 +160,37 @@ final class OverheadTests: XCTestCase {
         XCTAssertTrue(starlinks.isSuperset(of: [9, 29, 60]), "\(starlinks)")
         // GCAT says 1 km, which is in doubt, so STARS-X counts as unknown and is not drawn.
         XCTAssertNotEqual(c.satellites.first { $0.norad == 69502 }?.sizeKnown, true)
+    }
+
+    /// Zooming in must end right at the satellite, wherever the camera was, without going through Earth.
+    func testCameraComesUpToASatellite() {
+        for (radius, meters) in [(1.03, 0.1), (1.066, 109), (1.2, 9), (6.62, 25), (20, 1.3)] {
+            for start in [GlobeCamera(), GlobeCamera(latitude: -80, longitude: 170, distance: 1.25),
+                          GlobeCamera(latitude: 10, longitude: 100, distance: 45)] {
+                var camera = start, approach = Approach(satellite: 0), angle = 0.0
+                let closest = GlobeCamera.closeUpDistance(size: GlobeCamera.earthRadii(meters: meters), aspect: 0.46)
+                func fly(to distance: Double) {
+                    let from = camera.distance
+                    for step in 1...600 {
+                        angle += 1e-5
+                        let p = SIMD3(cos(angle) * 0.8, sin(angle) * 0.8, 0.6) * radius
+                        camera.distance = step <= 240 ? from * pow(distance / from, Double(step) / 240) : camera.distance
+                        approach.update(&camera, position: p, dt: 1 / 60, closest: closest)
+                        XCTAssertGreaterThan(simd_length(camera.eye), 1.0199, "radius \(radius)")
+                        if approach.isClose { XCTAssertEqual(camera.center, p) }
+                    }
+                }
+                fly(to: closest)
+                XCTAssertTrue(approach.isClose)
+                XCTAssertEqual(camera.distance / closest, 1, accuracy: 0.01)
+                // Half of a screen that is 0.46 times as wide as it is tall.
+                let across = GlobeCamera.pixelsAcross(size: GlobeCamera.earthRadii(meters: meters), depth: camera.distance, viewportHeight: 1000)
+                XCTAssertEqual(across, 230, accuracy: 3)
+                approach.isLeaving = true
+                fly(to: 4)
+                XCTAssertTrue(approach.hasLeft(camera))
+                XCTAssertEqual(camera.center, .zero)
+            }
+        }
     }
 }

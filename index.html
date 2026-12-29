@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/app.css?v=20261229-zoom" />
   <script type="importmap">
   {
     "imports": {
@@ -92,6 +92,11 @@
       </details>
     </div>
 
+    <div class="close-up" id="close-up" hidden>
+      <span id="close-up-name"></span>
+      <button type="button" id="zoom-out">Zoom out</button>
+    </div>
+
     <aside class="panel" id="panel" hidden>
       <button type="button" class="panel-close" id="panel-close" aria-label="Close">×</button>
       <div id="panel-body"></div>
@@ -107,6 +112,6 @@
   </div>
 
   <script src="vendor/satellite.min.js"></script>
-  <script type="module" src="js/app.js?v=20261229-actualsize"></script>
+  <script type="module" src="js/app.js?v=20261229-zoom"></script>
 </body>
 </html>

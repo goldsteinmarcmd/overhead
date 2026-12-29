@@ -840,6 +840,47 @@ html, body {
   font-size: 0.92rem;
 }
 
+.zoom-in,
+.close-up button {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(76, 201, 240, 0.4);
+  border-radius: 2px;
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--accent);
+  font: 600 0.82rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.zoom-in { margin: 0.35rem 0 0.75rem; }
+#app.is-close-up .zoom-in { display: none; }
+
+.zoom-in:hover,
+.close-up button:hover { background: rgba(76, 201, 240, 0.2); }
+
+/* Shown while the camera is close to a satellite */
+.close-up {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
+  top: calc(50% + min(27vw, 27vh)); /* just below the satellite, which fills half the screen */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  background: rgba(8, 14, 26, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.85rem;
+}
+
+.close-up[hidden] { display: none; }
+.close-up span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.close-up button { flex: none; }
+
 .sat-image-slot {
   margin: 0 0 1.25rem;
 }

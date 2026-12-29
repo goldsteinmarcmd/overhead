@@ -183,8 +183,9 @@ pictures if it is credited and the app does not suggest that NASA endorses it.
 `project.yml` generates `Overhead.xcodeproj`; run `xcodegen generate` after changing it or adding files.
 
 - `Overhead/Orbit` works out positions (SGP4, checked against the website's satellite.js)
-- `Overhead/Globe` draws the globe with Metal. Satellites are at their actual size next to Earth, and
-  one narrower than a pixel is not drawn. Enlarge makes them all 2,500 times bigger
+- `Overhead/Globe` draws the globe with Metal. Satellites are at their actual size next to Earth, so
+  one narrower than a pixel lights only part of it. `Approach` brings the camera right up to one, and
+  Enlarge makes them all 2,500 times bigger
 - `Overhead/Model` loads the data and holds the app's state
 - `Overhead/Views` has the screens
 - `tools/make-icon.py` draws the icon

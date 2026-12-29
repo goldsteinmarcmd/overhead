@@ -6,12 +6,17 @@ using namespace metal;
 struct Uniforms {
     float4x4 viewProjection;
     float4x4 inverseViewProjection;
+    float4x4 viewRotation; // world axes to the camera's, without moving anything
     float3 eye;
     float3 sun;
+    float3 eyeFromAnchor; // satellite positions are relative to the same anchor
+    float3 earth;         // Earth's centre as the camera sees it
     float2 viewport;      // pixels
+    float2 focal;         // the lens, across and up
     float pixelScale;     // pixels per point
     float secondsAhead;   // since the snapshot in the position buffer
-    float satelliteScale; // pixels across, per Earth radius of size, at distance 1
+    float lift;           // how far up the screen the middle of the picture is
+    float magnification;
 };
 
 constant float kmToWorld = 1.0 / 6371.0;
@@ -90,44 +95,54 @@ struct SatelliteStyle {
 struct DiscOut {
     float4 position [[position]];
     float4 color;
+    float3 view;    // from the camera, in its own axes
     float2 offset;  // pixels from the middle
     float radius;   // pixels
 };
 
 /// Each instance is one satellite: a disc as wide as the satellite really is. Not a Metal
-/// point, because those cannot be narrower than a pixel or wider than 511.
+/// point, because those cannot be narrower than a pixel or wider than 511. Positions are
+/// relative to an anchor that the camera is close to: measured from Earth's centre, a float
+/// is only good to about half a metre.
 vertex DiscOut satelliteVertex(uint corner [[vertex_id]], uint id [[instance_id]],
                                constant Uniforms &u [[buffer(0)]],
                                const device float3 *positions [[buffer(1)]],
                                const device float3 *velocities [[buffer(2)]],
                                const device SatelliteStyle *styles [[buffer(3)]]) {
-    const DiscOut hidden = { float4(0, 0, -2, 1), float4(0), float2(0), 0 };
+    const DiscOut hidden = { float4(0, 0, -2, 1), float4(0), float3(0), float2(0), 0 };
     SatelliteStyle style = styles[id];
-    float3 km = positions[id];
-    // Decayed orbits arrive as the origin: fast math makes isnan() unreliable.
-    if (style.color.a == 0 || dot(km, km) < 1.0) return hidden;
-    float3 world = (km + velocities[id] * u.secondsAhead) * kmToWorld;
-    float4 center = u.viewProjection * float4(world, 1.0);
-    if (center.w <= 0.0) return hidden;
-    float across = style.size * u.satelliteScale / center.w;
-    // Narrower than a pixel is too small to see, so it is not drawn. Same rule in GlobeCamera.pixelsAcross.
-    if (across < 1.0) return hidden;
-    float radius = across * 0.5;
+    float3 fromEye = (positions[id] + velocities[id] * u.secondsAhead) * kmToWorld - u.eyeFromAnchor;
+    float3 view = (u.viewRotation * float4(fromEye, 0.0)).xyz;
+    float depth = -view.z;
+    if (style.color.a == 0 || style.size <= 0.0 || depth <= 0.0) return hidden;
+    float pixelsPerUnit = u.focal.y * u.viewport.y * 0.5 / depth;
+    float across = style.size * u.magnification * pixelsPerUnit;
+    // Narrower than a pixel, it fills only part of one, so that pixel gets only part of its light.
+    float4 color = float4(style.color) / 255.0;
+    color.a *= min(across * across, 1.0);
+    float radius = max(across, 1.0) * 0.5;
     float2 offset = (float2(corner & 1, corner >> 1) * 2.0 - 1.0) * (radius + 1.0);   // room for the soft edge
-    center.xy += offset * 2.0 / u.viewport * center.w;
-    return { center, float4(style.color) / 255.0, offset, radius };
+    view.xy += offset / pixelsPerUnit;
+    float4 position = float4(view.x * u.focal.x, view.y * u.focal.y + u.lift * depth, 0.5 * depth, depth);
+    return { position, color, view, offset, radius };
 }
 
-fragment float4 satelliteFragment(DiscOut in [[stage_in]]) {
+fragment float4 satelliteFragment(DiscOut in [[stage_in]], constant Uniforms &u [[buffer(0)]]) {
     float cover = saturate(in.radius - length(in.offset) + 0.5);
     if (cover <= 0.0) discard_fragment();
+    // Behind Earth? Worked out here, because the depth buffer cannot span metres and planets.
+    float3 dir = normalize(in.view);
+    float along = dot(u.earth, dir);
+    float3 miss = u.earth - dir * along;
+    float inside = 1.0 - dot(miss, miss);
+    if (along > 0.0 && inside > 0.0 && along - sqrt(inside) < length(in.view)) discard_fragment();
     return float4(in.color.rgb, in.color.a * cover);
 }
 
 // ------------------------------------------------------------------- markers
 
 struct Marker {
-    float3 position;   // world
+    float4 position;   // on screen: worked out in Swift, where numbers are precise enough
     float4 color;
     float size;        // points across
     float ring;        // line width in points; 0 draws a filled dot
@@ -146,7 +161,7 @@ vertex MarkerOut markerVertex(uint id [[vertex_id]],
                               constant Marker *markers [[buffer(1)]]) {
     Marker m = markers[id];
     float pixels = m.size * u.pixelScale;
-    return { u.viewProjection * float4(m.position, 1.0), pixels, m.color, pixels, m.ring * u.pixelScale };
+    return { m.position, pixels, m.color, pixels, m.ring * u.pixelScale };
 }
 
 fragment float4 markerFragment(MarkerOut in [[stage_in]], float2 p [[point_coord]]) {

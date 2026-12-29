@@ -9,12 +9,17 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private struct Uniforms {
         var viewProjection: simd_float4x4
         var inverseViewProjection: simd_float4x4
+        var viewRotation: simd_float4x4
         var eye: SIMD3<Float>
         var sun: SIMD3<Float>
+        var eyeFromAnchor: SIMD3<Float>
+        var earth: SIMD3<Float>
         var viewport: SIMD2<Float>
+        var focal: SIMD2<Float>
         var pixelScale: Float
         var secondsAhead: Float
-        var satelliteScale: Float
+        var lift: Float
+        var magnification: Float
     }
 
     private struct SatelliteStyle {
@@ -23,7 +28,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     }
 
     private struct Marker {
-        var position: SIMD3<Float>
+        var position: SIMD4<Float>
         var color: SIMD4<Float>
         var size: Float
         var ring: Float
@@ -44,6 +49,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private let gridIndexCount: Int
 
     private var catalogID: UUID?
+    private var norads: [Int] = []
     private var count = 0
     private var baseStyles: [SatelliteStyle] = []
     private var styleBuffer: MTLBuffer?
@@ -53,6 +59,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var snapshot: OrbitSnapshot?
     private var filterVersion = -1
     private var magnification = 1.0
+    /// Since the snapshot, for the frame being drawn. Satellites move in a straight line until the next one.
+    private var secondsAhead = 0.0
 
     private var orbits: [SGP4] = []
     private var selection: Int?
@@ -72,7 +80,12 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var liftTarget = 0.0
 
     private var flightID: UUID?
-    private var flight: (from: GlobeCamera, to: GlobeCamera, start: CFTimeInterval)?
+    private var flight: (from: GlobeCamera, to: GlobeCamera, start: CFTimeInterval, duration: Double)?
+    /// The satellite the camera is near, or on its way to or from.
+    private var approach: Approach?
+    private var isCloseUp = false
+    /// Called when the camera starts or stops turning around a satellite.
+    var onCloseUp: ((Bool) -> Void)?
     private var spin = SIMD2<Double>.zero   // degrees per second, longitude and latitude
     private var idleRotation = !UIAccessibility.isReduceMotionEnabled
     private var lastFrame: CFTimeInterval = 0
@@ -166,8 +179,14 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     func setCatalog(_ catalog: Catalog) {
         guard catalog.id != catalogID else { return }
         catalogID = catalog.id
+        let approached = approach.map { norads[$0.satellite] }
+        norads = catalog.satellites.map(\.norad)
+        if let approached {
+            if let i = catalog.index(norad: approached) { approach?.satellite = i } else { endApproach() }
+        }
         // Everything below belongs to the previous catalog. The camera stays where it is.
         snapshot = nil
+        positionBuffer = nil
         selection = nil
         orbitBuffer = nil
         filterVersion = -1
@@ -194,11 +213,34 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     func setSnapshot(_ new: OrbitSnapshot) {
         guard snapshot?.date != new.date, new.positions.count == count else { return }
         snapshot = new
-        let length = new.positions.count * MemoryLayout<SIMD3<Float>>.stride
-        let drawable = new.positions.map { $0.x.isNaN ? .zero : $0 }
-        positionBuffer = device.makeBuffer(bytes: drawable, length: length)
-        velocityBuffer = device.makeBuffer(bytes: new.velocities, length: length)
+        secondsAhead = 0
+        uploadPositions()
     }
+
+    /// Relative to the satellite the camera is near, if any, so that they stay precise there.
+    private func uploadPositions() {
+        guard let snapshot else { return }
+        var origin = SIMD3<Float>.zero, drift = SIMD3<Float>.zero
+        if let i = approach?.satellite, !snapshot.positions[i].x.isNaN {
+            origin = snapshot.positions[i]
+            drift = snapshot.velocities[i]
+        }
+        let length = count * MemoryLayout<SIMD3<Float>>.stride
+        // Decayed satellites go to the middle of Earth, which hides them.
+        let positions = snapshot.positions.map { ($0.x.isNaN ? .zero : $0) - origin }
+        let velocities = snapshot.velocities.map { $0 - drift }
+        positionBuffer = device.makeBuffer(bytes: positions, length: length)
+        velocityBuffer = device.makeBuffer(bytes: velocities, length: length)
+    }
+
+    /// From Earth's centre, in Earth radii. Nil once it has decayed.
+    private func position(_ i: Int) -> SIMD3<Double>? {
+        guard let snapshot, let p = snapshot.position(i) else { return nil }
+        return (p + SIMD3<Double>(snapshot.velocities[i]) * secondsAhead) / 6371
+    }
+
+    /// Across, in Earth radii, as drawn. 0 when unknown.
+    private func drawnSize(_ i: Int) -> Double { Double(baseStyles[i].size) * magnification }
 
     func setSelection(_ new: Int?) {
         guard new != selection else { return }
@@ -236,6 +278,18 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         flightID = request.id
         idleRotation = false
         spin = .zero
+        if let closeUp = request.closeUp {
+            if closeUp { comeCloser() } else { leave() }
+            return
+        }
+        if approach != nil {
+            // Same place, looking at Earth again.
+            let eye = camera.eye
+            endApproach()
+            camera.direction = simd_normalize(eye)
+            camera.distance = simd_length(eye)
+            camera.normalize()
+        }
         var to = camera
         if let target = request.target {
             to.latitude = target.latitude
@@ -243,7 +297,43 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         }
         to.distance = request.distance
         to.normalize()
-        flight = (camera, to, CACurrentMediaTime())
+        flight = (camera, to, CACurrentMediaTime(), 1.1)
+    }
+
+    /// Lets the camera come up to the selected satellite. False if there is nothing to come up to.
+    private func startApproach() -> Bool {
+        guard let selection, baseStyles[selection].size > 0, position(selection) != nil else { return false }
+        // Still on the way back from another one.
+        if let approach, approach.satellite != selection { return false }
+        if approach == nil {
+            approach = Approach(satellite: selection)
+            uploadPositions()
+        }
+        approach?.isLeaving = false
+        return true
+    }
+
+    private func comeCloser() {
+        guard startApproach(), let selection, let p = position(selection) else { return }
+        isFramed = true
+        var to = camera
+        to.direction = simd_normalize(p)
+        to.distance = GlobeCamera.closeUpDistance(size: drawnSize(selection), aspect: aspect)
+        flight = (camera, to, CACurrentMediaTime(), 3.5)
+    }
+
+    private func leave() {
+        guard let approach, !approach.isLeaving else { return }
+        self.approach?.isLeaving = true
+        var to = camera
+        to.distance = max(4, camera.distance)
+        flight = (camera, to, CACurrentMediaTime(), 1.5)
+    }
+
+    private func endApproach() {
+        approach = nil
+        camera.center = .zero
+        uploadPositions()
     }
 
     func setLift(_ value: Double) { liftTarget = value }
@@ -253,7 +343,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     // MARK: - Touch
 
     private func touched() {
-        flight = nil
+        // The way back to Earth cannot be stopped halfway.
+        if approach?.isLeaving != true { flight = nil }
         idleRotation = false
         isFramed = true
         lastTouch = CACurrentMediaTime()
@@ -261,6 +352,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
 
     /// Degrees the globe turns per point of finger travel, so the ground follows the finger.
     private var degreesPerPoint: Double {
+        if approach?.isClose == true { return 0.35 }
         let visible = min(camera.altitude, 7) * 2 * tan(GlobeCamera.fieldOfView / 2)
         return min(visible / Double(size.height) * 180 / .pi, 0.6)
     }
@@ -271,7 +363,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         let k = degreesPerPoint
         camera.longitude -= Double(delta.x) * k / max(cos(camera.latitude * .pi / 180), 0.35)
         camera.latitude += Double(delta.y) * k
-        camera.normalize()
+        normalizeCamera()
     }
 
     func release(velocity: CGPoint) {
@@ -286,34 +378,44 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
 
     func zoom(by scale: CGFloat) {
         touched()
-        camera.distance = 1 + camera.altitude / Double(max(scale, 0.01))
-        camera.normalize()
+        let scale = Double(max(scale, 0.01))
+        if startApproach() || approach != nil {
+            // It is a long way from planet to satellite, so close by each pinch goes further.
+            camera.distance /= approach?.isClose == true ? scale * scale : scale
+        } else {
+            camera.distance = 1 + camera.altitude / scale
+        }
+        normalizeCamera()
     }
 
-    /// The drawn satellite closest to a tap, if one is within a fingertip. One too small to see cannot be tapped.
+    /// During an approach, `Approach` decides how near the camera may come.
+    private func normalizeCamera() {
+        if approach == nil { camera.normalize() } else { camera.normalize(closest: 1e-9) }
+    }
+
+    /// The satellite closest to a tap, if one is within a fingertip. One too small to see cannot be tapped.
     func satellite(near tap: CGPoint) -> Int? {
-        guard let snapshot, !visible.isEmpty else { return nil }
-        let m = viewProjection
-        let eye = SIMD3<Float>(camera.eye)
-        let scale = Float(GlobeCamera.satelliteScale(magnification: magnification,
-                                                     viewportHeight: Double(size.height * pixelScale)))
-        var best: (id: Int, score: CGFloat)?
-        for i in 0..<count where visible[i] && !snapshot.positions[i].x.isNaN {
-            let p = snapshot.positions[i] / 6371
-            let clip = m * SIMD4(p, 1)
+        guard snapshot != nil, !visible.isEmpty else { return nil }
+        let eye = camera.eye, lens = Lens(camera, aspect: aspect, lift: lift)
+        let tapX = Double(tap.x), tapY = Double(tap.y)
+        let width = Double(size.width), height = Double(size.height)
+        var best: (id: Int, score: Double)?
+        for i in 0..<count where visible[i] {
+            guard let p = position(i) else { continue }
+            let clip = lens.clip(fromEye: p - eye)
             guard clip.w > 0 else { continue }
-            let across = baseStyles[i].size * scale / clip.w
-            guard across >= 1 else { continue }
-            let x = (CGFloat(clip.x / clip.w) + 1) / 2 * size.width
-            let y = (1 - CGFloat(clip.y / clip.w)) / 2 * size.height
-            let d = hypot(x - tap.x, y - tap.y)
-            guard d < max(26, CGFloat(across) / pixelScale / 2), d < (best?.score ?? .infinity), !Self.isBehindEarth(p, from: eye) else { continue }
+            let across = GlobeCamera.pixelsAcross(size: drawnSize(i), depth: clip.w, viewportHeight: height)
+            guard across * Double(pixelScale) >= 0.5 else { continue }
+            let x = (clip.x / clip.w + 1) / 2 * width
+            let y = (1 - clip.y / clip.w) / 2 * height
+            let d = hypot(x - tapX, y - tapY)
+            guard d < max(26, across / 2), d < (best?.score ?? .infinity), !Self.isBehindEarth(p, from: eye) else { continue }
             best = (i, d)
         }
         return best?.id
     }
 
-    private static func isBehindEarth(_ p: SIMD3<Float>, from eye: SIMD3<Float>) -> Bool {
+    private static func isBehindEarth(_ p: SIMD3<Double>, from eye: SIMD3<Double>) -> Bool {
         let d = p - eye
         let t = -simd_dot(eye, d) / simd_length_squared(d)
         guard t > 0, t < 1 else { return false }
@@ -328,7 +430,6 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     // MARK: - Drawing
 
     private var aspect: Double { Double(size.width / max(size.height, 1)) }
-    private var viewProjection: simd_float4x4 { camera.viewProjection(aspect: aspect, lift: lift) }
 
     func mtkView(_ view: MTKView, drawableSizeWillChange drawable: CGSize) {
         size = view.bounds.size
@@ -342,50 +443,77 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         let now = CACurrentMediaTime()
         let dt = min(now - lastFrame, 0.1)
         lastFrame = now
+        if let approach, approach.satellite != selection { leave() }
         if let f = flight {
-            let k = min((now - f.start) / 1.1, 1)
+            let k = min((now - f.start) / f.duration, 1)
             let e = k * k * (3 - 2 * k)
             var turn = f.to.longitude - f.from.longitude
             if turn > 180 { turn -= 360 } else if turn < -180 { turn += 360 }
             camera.latitude = f.from.latitude + (f.to.latitude - f.from.latitude) * e
             camera.longitude = f.from.longitude + turn * e
             camera.distance = f.from.distance * pow(f.to.distance / f.from.distance, e)
-            camera.normalize()
+            normalizeCamera()
             isFramed = true
             if k >= 1 { flight = nil }
         } else if simd_length(spin) > 0.05 {
             camera.longitude += spin.x * dt
             camera.latitude += spin.y * dt
-            camera.normalize()
+            normalizeCamera()
             spin *= exp(-3.2 * dt)
         } else if idleRotation {
             camera.longitude -= 1.1 * dt
             camera.normalize()
         }
+        // Without a snapshot, which is briefly so after an update, the camera waits where it is.
+        if snapshot != nil, let i = approach?.satellite {
+            if let p = position(i) {
+                approach?.update(&camera, position: p, dt: dt,
+                                 closest: GlobeCamera.closeUpDistance(size: drawnSize(i), aspect: aspect))
+                if approach?.hasLeft(camera) == true { endApproach() }
+            } else {
+                endApproach()
+                camera.normalize()
+            }
+        }
+        let closeUp = approach.map { $0.isClose && !$0.isLeaving } ?? false
+        if closeUp != isCloseUp {
+            isCloseUp = closeUp
+            onCloseUp?(closeUp)
+        }
         lift += (liftTarget - lift) * (1 - exp(-9 * dt))
 
-        // Satellites crawl at this scale, so only motion under the finger needs 60 fps.
-        let busy = flight != nil || simd_length(spin) > 0.05 || now - lastTouch < 1 || abs(liftTarget - lift) > 0.002
+        // Satellites crawl at this scale, so only motion under the finger needs 60 fps. Close by, the ground rushes past.
+        let busy = flight != nil || approach?.isClose == true || simd_length(spin) > 0.05 || now - lastTouch < 1 || abs(liftTarget - lift) > 0.002
         view.preferredFramesPerSecond = busy ? 60 : 30
     }
 
     func draw(in view: MTKView) {
+        let now = Date.now
+        secondsAhead = min(max(now.timeIntervalSince(snapshot?.date ?? now), 0), 5)
         animate(view)
         guard let pass = view.currentRenderPassDescriptor, let drawable = view.currentDrawable,
               let commands = queue.makeCommandBuffer(),
               let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
-        let now = Date.now
-        let m = viewProjection
+        let m = camera.viewProjection(aspect: aspect, lift: lift)
+        let eye = camera.eye
+        let anchor = approach.flatMap { position($0.satellite) } ?? .zero
+        let (right, up, back) = camera.axes
         var uniforms = Uniforms(
-            viewProjection: m,
-            inverseViewProjection: m.inverse,
-            eye: SIMD3<Float>(camera.eye),
+            viewProjection: simd_float4x4(rounding: m),
+            inverseViewProjection: simd_float4x4(rounding: m.inverse),
+            viewRotation: simd_float4x4(rounding: simd_double4x4(rows: [
+                SIMD4(right, 0), SIMD4(up, 0), SIMD4(back, 0), SIMD4(0, 0, 0, 1),
+            ])),
+            eye: SIMD3<Float>(eye),
             sun: SIMD3<Float>(Sidereal.sunDirection(at: now)),
+            eyeFromAnchor: SIMD3<Float>(eye - anchor),
+            earth: SIMD3<Float>(SIMD3(-simd_dot(right, eye), -simd_dot(up, eye), -simd_dot(back, eye))),
             viewport: SIMD2(Float(view.drawableSize.width), Float(view.drawableSize.height)),
+            focal: SIMD2(Float(GlobeCamera.focal / aspect), Float(GlobeCamera.focal)),
             pixelScale: Float(pixelScale),
-            secondsAhead: Float(min(max(now.timeIntervalSince(snapshot?.date ?? now), 0), 5)),
-            satelliteScale: Float(GlobeCamera.satelliteScale(magnification: magnification,
-                                                             viewportHeight: Double(view.drawableSize.height))))
+            secondsAhead: Float(secondsAhead),
+            lift: Float(lift),
+            magnification: Float(magnification))
         let uniformSize = MemoryLayout<Uniforms>.stride
         encoder.setVertexBytes(&uniforms, length: uniformSize, index: 0)
         encoder.setFragmentBytes(&uniforms, length: uniformSize, index: 0)
@@ -405,13 +533,14 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         encoder.setDepthStencilState(testDepth)
         drawLines(encoder, at: now)
         if let positionBuffer, let velocityBuffer, let styleBuffer {
+            encoder.setDepthStencilState(ignoreDepth)
             encoder.setRenderPipelineState(satellites)
             encoder.setVertexBuffer(positionBuffer, offset: 0, index: 1)
             encoder.setVertexBuffer(velocityBuffer, offset: 0, index: 2)
             encoder.setVertexBuffer(styleBuffer, offset: 0, index: 3)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: count)
         }
-        drawMarkers(encoder, secondsAhead: uniforms.secondsAhead)
+        drawMarkers(encoder)
         encoder.endEncoding()
         commands.present(drawable)
         commands.commit()
@@ -432,25 +561,31 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         }
         if let orbitBuffer {
             let gmst = Sidereal.gmst(julianDate: now.julianDate)
+            // The line joins points along the orbit, so up close it would miss the satellite.
+            let opacity = approach?.isClose == true ? min(max((camera.distance - 0.1) / 0.2, 0), 1) * 0.7 : 0.7
             draw(orbitBuffer, segments: orbitPointCount - 1, stride: 1,
-                 style: LineStyle(color: SIMD4(1, 1, 1, 0.7), width: 1.2, rotation: Float(gmst)))
+                 style: LineStyle(color: SIMD4(1, 1, 1, Float(opacity)), width: 1.2, rotation: Float(gmst)))
         }
     }
 
     /// Markers are flat discs that would sink into the ground, so they are hidden behind Earth here, not by depth.
-    private func drawMarkers(_ encoder: MTLRenderCommandEncoder, secondsAhead: Float) {
+    private func drawMarkers(_ encoder: MTLRenderCommandEncoder) {
         var list: [Marker] = []
-        let eye = SIMD3<Float>(camera.eye)
-        if let place, simd_dot(Self.surface(place), eye) > 1 {
-            let p = Self.surface(place)
-            list.append(Marker(position: p, color: SIMD4(Palette.placeLinear, 1), size: 9, ring: 0))
-            list.append(Marker(position: p, color: SIMD4(Palette.placeLinear, 0.75), size: 24, ring: 1.5))
+        let eye = camera.eye, lens = Lens(camera, aspect: aspect, lift: lift)
+        if let place {
+            let p = SIMD3<Double>(Self.surface(place))
+            if simd_dot(p, eye) > 1 {
+                let clip = SIMD4<Float>(lens.clip(fromEye: p - eye))
+                list.append(Marker(position: clip, color: SIMD4(Palette.placeLinear, 1), size: 9, ring: 0))
+                list.append(Marker(position: clip, color: SIMD4(Palette.placeLinear, 0.75), size: 24, ring: 1.5))
+            }
         }
-        if let selection, let snapshot, !snapshot.positions[selection].x.isNaN {
-            let p = (snapshot.positions[selection] + snapshot.velocities[selection] * secondsAhead) / 6371
-            if !Self.isBehindEarth(p, from: eye) {
-                // Only a ring to say where it is. The satellite itself is drawn at its own size, if that can be seen.
-                list.append(Marker(position: p, color: SIMD4(1, 1, 1, 1), size: 24, ring: 1.8))
+        if let selection, let p = position(selection), !Self.isBehindEarth(p, from: eye) {
+            // Only a ring to say where it is, until the satellite can be seen at its own size.
+            let clip = lens.clip(fromEye: p - eye)
+            let across = GlobeCamera.pixelsAcross(size: drawnSize(selection), depth: clip.w, viewportHeight: Double(size.height))
+            if clip.w > 0, across < 16 {
+                list.append(Marker(position: SIMD4<Float>(clip), color: SIMD4(1, 1, 1, 1), size: 24, ring: 1.8))
             }
         }
         guard !list.isEmpty else { return }

@@ -14,10 +14,11 @@ const SCENE_EARTH_R = 1.0;
 const KM_TO_SCENE = SCENE_EARTH_R / EARTH_RADIUS_KM;
 /** Extra → Enlarge. Off by default: satellites are drawn at their actual size next to Earth. */
 const SIZE_MAGNIFICATION_ENLARGED = 2500;
-/** A satellite narrower than this on screen is too small to see, so it is not drawn. */
-const MIN_VISIBLE_PX = 1;
+/** A satellite narrower than this on screen is too faint to click. */
+const MIN_CLICK_PX = 0.5;
 /** How far from a drawn satellite a click still picks it, in CSS pixels. */
 const PICK_RADIUS_PX = 14;
+const EARTH_SPIN = 7.292115e-5; // radians per second
 const PROP_INTERVAL_MS = 750;
 
 const PLACE_COLOR = 0xffb703;
@@ -43,6 +44,8 @@ const $ = (id) => document.getElementById(id);
 const canvas = $('globe');
 const statusEl = $('status');
 const sizeNoteEl = $('size-note');
+const closeUpEl = $('close-up');
+const closeUpNameEl = $('close-up-name');
 const clockEl = $('clock');
 const filtersCatEl = $('filters-cat');
 const filtersOwnerEl = $('filters-owner');
@@ -142,7 +145,8 @@ const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 2
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
-controls.minDistance = 1.35;
+const EARTH_MIN_DISTANCE = 1.35;
+controls.minDistance = EARTH_MIN_DISTANCE;
 controls.maxDistance = 12;
 controls.enablePan = false;
 controls.autoRotate = true;
@@ -230,56 +234,84 @@ earthGroup.add(atmos);
 
 // One camera-facing disc per satellite, as wide as the satellite really is. GL points would
 // be simpler, but nothing draws them narrower than one pixel (about 28 km on a phone).
+// Centres are relative to an anchor (see uploadCenters), and the camera to the same anchor:
+// measured from Earth's centre, a float is only good to about half a metre.
 const satsGeom = new THREE.InstancedBufferGeometry();
 satsGeom.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
 satsGeom.setIndex([0, 1, 2, 0, 2, 3]);
 const satsMat = new THREE.ShaderMaterial({
   uniforms: {
+    uEyeFromAnchor: { value: new THREE.Vector3() },
+    uViewRotation: { value: new THREE.Matrix3() },
+    uEarth: { value: new THREE.Vector3() }, // Earth's centre as the camera sees it
+    uSecondsAhead: { value: 0 },
     uMagnification: { value: 1 },
     uHalfHeightPx: { value: 1 }, // half the drawing buffer's height
-    uMinPx: { value: MIN_VISIBLE_PX },
   },
   vertexShader: `
     attribute vec3 aCenter;
+    attribute vec3 aVelocity;
     attribute vec3 aColor;
     attribute float aSize;
-    uniform float uMagnification, uHalfHeightPx, uMinPx;
-    varying vec3 vColor;
+    uniform vec3 uEyeFromAnchor;
+    uniform mat3 uViewRotation;
+    uniform float uSecondsAhead, uMagnification, uHalfHeightPx;
+    varying vec4 vColor;
+    varying vec3 vView;
     varying vec2 vOffsetPx;
     varying float vRadiusPx;
     void main() {
-      vec4 center = modelViewMatrix * vec4(aCenter, 1.0);
-      float pxPerUnit = projectionMatrix[1][1] * uHalfHeightPx / -center.z;
-      float widthPx = aSize * uMagnification * pxPerUnit;
-      // Filtered-out and decayed satellites sit at the origin.
-      if (center.z >= 0.0 || widthPx < uMinPx || dot(aCenter, aCenter) < 0.5) {
+      vec3 view = uViewRotation * (aCenter + aVelocity * uSecondsAhead - uEyeFromAnchor);
+      float depth = -view.z;
+      if (aSize <= 0.0 || depth <= 0.0) {
         gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
         return;
       }
-      vColor = aColor;
-      vRadiusPx = widthPx * 0.5;
+      float pxPerUnit = projectionMatrix[1][1] * uHalfHeightPx / depth;
+      float widthPx = aSize * uMagnification * pxPerUnit;
+      // Narrower than a pixel, it fills only part of one, so that pixel gets only part of its light.
+      vColor = vec4(aColor, 0.92 * min(widthPx * widthPx, 1.0));
+      vRadiusPx = max(widthPx, 1.0) * 0.5;
       vOffsetPx = position.xy * (vRadiusPx + 1.0); // room for the soft edge
-      center.xy += vOffsetPx / pxPerUnit;
-      gl_Position = projectionMatrix * center;
+      view.xy += vOffsetPx / pxPerUnit;
+      vView = view;
+      gl_Position = vec4(view.x * projectionMatrix[0][0], view.y * projectionMatrix[1][1], 0.0, depth);
     }`,
   fragmentShader: `
-    varying vec3 vColor;
+    uniform vec3 uEarth;
+    varying vec4 vColor;
+    varying vec3 vView;
     varying vec2 vOffsetPx;
     varying float vRadiusPx;
     void main() {
       float cover = clamp(vRadiusPx - length(vOffsetPx) + 0.5, 0.0, 1.0);
       if (cover <= 0.0) discard;
-      gl_FragColor = vec4(vColor, 0.92 * cover);
+      // Behind Earth? Worked out here, because the depth buffer cannot span metres and planets.
+      vec3 dir = normalize(vView);
+      float along = dot(uEarth, dir);
+      vec3 miss = uEarth - dir * along;
+      float inside = 1.0 - dot(miss, miss);
+      if (along > 0.0 && inside > 0.0 && along - sqrt(inside) < length(vView)) discard;
+      gl_FragColor = vec4(vColor.rgb, vColor.a * cover);
       #include <colorspace_fragment>
     }`,
   transparent: true,
+  depthTest: false,
   depthWrite: false,
 });
 const satsMesh = new THREE.Mesh(satsGeom, satsMat);
 satsMesh.frustumCulled = false;
+satsMesh.renderOrder = 1;
 satsMesh.onBeforeRender = () => {
-  satsMat.uniforms.uHalfHeightPx.value = canvas.height / 2;
-  satsMat.uniforms.uMagnification.value = state.sizeMagnification;
+  const u = satsMat.uniforms;
+  u.uSecondsAhead.value = secondsAhead();
+  u.uEyeFromAnchor.value.copy(camera.position);
+  if (anchor >= 0) u.uEyeFromAnchor.value.sub(satellitePosition(anchor));
+  u.uViewRotation.value.setFromMatrix4(camera.matrixWorldInverse);
+  u.uEarth.value.copy(camera.position).negate().applyMatrix3(u.uViewRotation.value);
+  u.uHalfHeightPx.value = canvas.height / 2;
+  u.uMagnification.value = state.sizeMagnification;
+  satsMat.uniformsNeedUpdate = true;
 };
 scene.add(satsMesh);
 
@@ -503,8 +535,8 @@ const enlargedLabel = `×${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()}`;
 function sizeScaleNote(lengthM) {
   if (!lengthM) return 'The size of this satellite is not known, so it is not drawn.';
   return isEnlarged()
-    ? `Satellites are drawn ${enlargedLabel} their actual size. Any still smaller than a pixel are not drawn.`
-    : `Satellites are drawn at their actual size next to Earth. Any smaller than a pixel are not drawn, which is nearly all of them. Extra → Enlarge ${enlargedLabel} shows them.`;
+    ? `Satellites are drawn ${enlargedLabel} their actual size, as circles as wide as their longest dimension.`
+    : `Satellites are drawn at their actual size next to Earth, as circles as wide as their longest dimension. From far away they are much narrower than a pixel and too faint to see, so zoom in on one, or turn on Extra → Enlarge ${enlargedLabel}.`;
 }
 
 function sizeFactLabel(lengthM) {
@@ -513,16 +545,46 @@ function sizeFactLabel(lengthM) {
 }
 
 function updateSizeNote() {
-  sizeNoteEl.textContent = isEnlarged()
-    ? `Satellites enlarged ${enlargedLabel}`
-    : 'Actual size: too small to see. Enlarge in Extra.';
+  const close = !closeUpEl.hidden;
+  sizeNoteEl.textContent = isEnlarged() ? `Satellites enlarged ${enlargedLabel}`
+    : `Satellites at actual size${close ? '' : ': too small to see from here'}`;
 }
 
-state.positions = new Float32Array(n * 3);
+state.positions = new Float64Array(n * 3);
 state.colors = new Float32Array(n * 3);
 state.baseColors = new Float32Array(n * 3);
 state.lengthM = new Float32Array(n);
 const sceneSizes = new Float32Array(n);
+const velocities = new Float64Array(n * 3); // per second, in the frame that turns with Earth
+let propagatedAt = state.simTime;
+// What the graphics card gets: the same, minus the anchor's own position and velocity.
+const centers = new Float32Array(n * 3);
+const drift = new Float32Array(n * 3);
+/** The satellite the camera is close to, or -1 for Earth's centre. */
+let anchor = -1;
+
+function uploadCenters() {
+  const { positions } = state;
+  for (let i = 0; i < n * 3; i++) {
+    const a = anchor < 0 ? -1 : anchor * 3 + (i % 3);
+    centers[i] = positions[i] - (a < 0 ? 0 : positions[a]);
+    drift[i] = velocities[i] - (a < 0 ? 0 : velocities[a]);
+  }
+  satsGeom.attributes.aCenter.needsUpdate = true;
+  satsGeom.attributes.aVelocity.needsUpdate = true;
+}
+
+/** Orbits are worked out every 750 ms; in between, satellites move on in a straight line. */
+const secondsAhead = () => Math.min(Math.max((state.simTime - propagatedAt) / 1000, 0), 5);
+
+function satellitePosition(i, out = new THREE.Vector3()) {
+  const t = secondsAhead();
+  return out.set(
+    state.positions[i * 3] + velocities[i * 3] * t,
+    state.positions[i * 3 + 1] + velocities[i * 3 + 1] * t,
+    state.positions[i * 3 + 2] + velocities[i * 3 + 2] * t,
+  );
+}
 state.visible = new Uint8Array(n);
 
 const tmpColor = new THREE.Color();
@@ -552,7 +614,8 @@ for (let i = 0; i < n; i++) {
   }
 }
 
-satsGeom.setAttribute('aCenter', new THREE.InstancedBufferAttribute(state.positions, 3));
+satsGeom.setAttribute('aCenter', new THREE.InstancedBufferAttribute(centers, 3));
+satsGeom.setAttribute('aVelocity', new THREE.InstancedBufferAttribute(drift, 3));
 satsGeom.setAttribute('aColor', new THREE.InstancedBufferAttribute(state.colors, 3));
 satsGeom.setAttribute('aSize', new THREE.InstancedBufferAttribute(sceneSizes, 1));
 satsGeom.instanceCount = n;
@@ -588,6 +651,10 @@ $('enlarge-size').addEventListener('change', (e) => {
     const dossier = dossierKey ? dossierByKey.get(String(dossierKey)) : null;
     renderPanel(row, dossier);
   }
+});
+
+panelBody.addEventListener('click', (e) => {
+  if (e.target.closest('[data-zoom-in]')) zoomIn();
 });
 
 // Closing a satellite while a place is pinned steps back to its overhead list.
@@ -635,10 +702,17 @@ canvas.addEventListener('pointerdown', () => {
   viewFramingLocked = true;
   controls.autoRotate = false;
   state.flight = null;
+  if (follow && !follow.leaving) follow.flight = null;
 });
-canvas.addEventListener('wheel', () => {
+canvas.addEventListener('wheel', (e) => {
   viewFramingLocked = true;
   state.flight = null;
+  if (follow && !follow.leaving) follow.flight = null;
+  // With a place pinned, zooming in is about the place.
+  if (e.deltaY < 0 && !state.place) startFollow();
+}, { passive: true, capture: true });
+canvas.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 2 && !state.place) startFollow();
 }, { passive: true });
 controls.addEventListener('start', () => { viewFramingLocked = true; });
 
@@ -655,16 +729,16 @@ canvas.addEventListener('click', (e) => {
   if (idx >= 0) selectSat(idx);
 });
 
-/** The drawn satellite nearest a click, or -1. One too small to be drawn cannot be clicked. */
+/** The satellite nearest a click, or -1. One too small to see cannot be clicked. */
 function satelliteAt(x, y, rect) {
   const p = new THREE.Vector3();
   const pxPerUnitAt1 = camera.projectionMatrix.elements[5] * (rect.height / 2);
-  const minWidth = MIN_VISIBLE_PX * (rect.height / canvas.height); // CSS pixels
+  const minWidth = MIN_CLICK_PX * (rect.height / canvas.height); // CSS pixels
   let best = -1;
   let bestDist = Infinity;
   for (let i = 0; i < n; i++) {
     if (!state.visible[i]) continue;
-    p.fromArray(state.positions, i * 3);
+    satellitePosition(i, p);
     if (p.lengthSq() < 0.5 || isBehindEarth(p)) continue;
     const depth = -p.clone().applyMatrix4(camera.matrixWorldInverse).z;
     const width = sceneSizes[i] * state.sizeMagnification * pxPerUnitAt1 / depth;
@@ -775,6 +849,148 @@ window.addEventListener('resize', () => {
   applyInitialFraming();
 });
 
+// ------------------------------------------------------------- close-up view
+
+// Zooming in on a satellite moves what the camera turns around from Earth's centre to the
+// satellite. `share` says how far that has got: 0 is Earth's centre, 1 the satellite.
+const CLOSE = 1.05; // Earth radii from the satellite; nearer than this, the camera turns around it
+const LOWEST_EYE = 1.02;
+const ZOOM_IN_MS = 3500;
+const ZOOM_OUT_MS = 1500;
+let follow = null; // { i, share, leaving, up, flight }
+
+/** Distance at which the satellite fills half the narrower side of the screen. */
+function closestDistance(i) {
+  const narrow = Math.min(canvas.width, canvas.height);
+  return sceneSizes[i] * state.sizeMagnification * camera.projectionMatrix.elements[5] * canvas.height / narrow;
+}
+
+/** Lets the camera approach the selected satellite. False when there is nothing to approach. */
+function startFollow() {
+  const i = state.selectedIdx;
+  if (i < 0 || !sceneSizes[i] || satellitePosition(i).lengthSq() < 0.5) return false;
+  if (follow && follow.i !== i) return false; // still on the way back from another one
+  if (!follow) {
+    follow = { i, share: 0, leaving: false, up: null, flight: null };
+    anchor = i;
+    uploadCenters();
+  }
+  follow.leaving = false;
+  controls.minDistance = 0;
+  return true;
+}
+
+function endFollow() {
+  if (!follow) return;
+  follow = null;
+  anchor = -1;
+  uploadCenters();
+  controls.target.set(0, 0, 0);
+  controls.minDistance = EARTH_MIN_DISTANCE;
+  controls.zoomSpeed = 1;
+  updateCloseUp();
+}
+
+function zoomIn() {
+  if (!startFollow()) return;
+  viewFramingLocked = true;
+  state.flight = null;
+  controls.autoRotate = false;
+  follow.flight = {
+    fromDist: camera.position.distanceTo(controls.target),
+    fromDir: camera.position.clone().sub(controls.target).normalize(),
+    toDist: null, toDir: null, t0: performance.now(), dur: ZOOM_IN_MS,
+  };
+  if (innerWidth <= 720) setPanelOpen(false); // it would cover the satellite
+}
+
+function zoomOut() {
+  if (!follow || follow.leaving) return;
+  follow.leaving = true;
+  const dist = camera.position.distanceTo(controls.target);
+  follow.flight = { fromDist: dist, toDist: Math.max(4, dist), t0: performance.now(), dur: ZOOM_OUT_MS };
+}
+
+let lastStep = 0;
+function stepFollow(t) {
+  const dt = Math.min((t - lastStep) / 1000, 0.1);
+  lastStep = t;
+  if (!follow) return;
+  if (follow.i !== state.selectedIdx) zoomOut();
+  const sat = satellitePosition(follow.i);
+  if (sat.lengthSq() < 0.5) { endFollow(); return; } // decayed or filtered out
+  const height = sat.length();
+  const up = sat.clone().divideScalar(height);
+  const dir = camera.position.clone().sub(controls.target);
+  let dist = dir.length();
+  dir.divideScalar(dist);
+
+  // Close by, the view turns with the satellite as it goes around Earth.
+  if (follow.up && follow.share === 1) {
+    dir.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(follow.up, up));
+  }
+  follow.up = up;
+
+  const closest = closestDistance(follow.i);
+  const f = follow.flight;
+  if (f) {
+    const k = Math.min(1, (t - f.t0) / f.dur);
+    const e = k * k * (3 - 2 * k);
+    dist = f.fromDist * ((f.toDist ?? closest) / f.fromDist) ** e;
+    if (f.fromDir) {
+      const turn = new THREE.Quaternion().setFromUnitVectors(f.fromDir, up);
+      dir.copy(f.fromDir).applyQuaternion(new THREE.Quaternion().slerp(turn, e));
+    }
+    if (k >= 1) follow.flight = null;
+  }
+
+  const far = 2.35 * height;
+  const x = Math.min(Math.max((dist - CLOSE) / (far - CLOSE), 0), 1);
+  const wanted = follow.leaving && dist >= CLOSE ? 0 : 1 - x * x * (3 - 2 * x);
+  follow.share += Math.min(Math.max(wanted - follow.share, -3 * dt), 3 * dt);
+  // Until it has got there, coming closer could put the camera inside Earth.
+  if (follow.share < 1) dist = Math.max(dist, CLOSE);
+  else if (dist < closest && !f) dist *= (closest / dist) ** (1 - Math.exp(-8 * dt));
+
+  // Keep the camera above ground by tilting it towards the satellite's side.
+  const reach = height * follow.share;
+  if (reach > 0) {
+    const least = (LOWEST_EYE ** 2 - reach ** 2 - dist ** 2) / (2 * reach * dist);
+    const now = dir.dot(up);
+    if (now < least) {
+      const side = dir.clone().addScaledVector(up, -now);
+      if (side.lengthSq() < 1e-8) side.set(-up.y, up.x, 0);
+      dir.copy(up).multiplyScalar(least)
+        .addScaledVector(side.normalize(), Math.sqrt(Math.max(1 - least * least, 0)));
+    }
+  }
+
+  controls.target.copy(sat).multiplyScalar(follow.share);
+  camera.position.copy(controls.target).addScaledVector(dir, dist);
+  controls.zoomSpeed = follow.share === 1 ? 3 : 1; // it is a long way from planet to satellite
+  if (follow.leaving && follow.share === 0 && dist >= EARTH_MIN_DISTANCE) { endFollow(); return; }
+  updateCloseUp();
+}
+
+/** The bar with the way back, and the size note, for the current distance. */
+function updateCloseUp() {
+  // The line joins points along the orbit, so up close it would miss the satellite.
+  const dist = follow?.share === 1 ? camera.position.distanceTo(controls.target) : 1;
+  orbitLine.material.opacity = 0.55 * Math.min(Math.max((dist - 0.1) / 0.2, 0), 1);
+  // With the panel out of the way, the bar is the only way back to it.
+  const close = Boolean(follow) && !follow.leaving && (follow.share === 1 || panel.hidden);
+  if (closeUpEl.hidden === !close) return;
+  closeUpEl.hidden = !close;
+  appEl.classList.toggle('is-close-up', close);
+  updateSizeNote();
+  if (close) closeUpNameEl.textContent = `${state.sats[follow.i][fi.name]} · ${formatLengthM(state.lengthM[follow.i])}`;
+}
+
+$('zoom-out').addEventListener('click', () => {
+  zoomOut();
+  if (state.selectedIdx >= 0) setPanelOpen(true);
+});
+
 // ----------------------------------------------------------------- loop
 
 function animate(t) {
@@ -792,6 +1008,7 @@ function animate(t) {
   sun.position.set(Math.cos(sunAngle) * 5, 0.4, Math.sin(sunAngle) * 5);
 
   stepFlight(t);
+  stepFollow(t);
   if (markerGroup.visible) {
     const pulse = 1 + Math.sin(t / 420) * 0.12;
     markerRing.scale.setScalar(pulse);
@@ -830,6 +1047,7 @@ function propagate(force) {
 
     if (!on || !state.satrecs[i]) {
       pos[i * 3] = pos[i * 3 + 1] = pos[i * 3 + 2] = 0;
+      velocities[i * 3] = velocities[i * 3 + 1] = velocities[i * 3 + 2] = 0;
       col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0;
       continue;
     }
@@ -837,6 +1055,7 @@ function propagate(force) {
     const pv = satellite.propagate(state.satrecs[i], date);
     if (!pv?.position) {
       pos[i * 3] = 0; pos[i * 3 + 1] = 0; pos[i * 3 + 2] = 0;
+      velocities[i * 3] = velocities[i * 3 + 1] = velocities[i * 3 + 2] = 0;
       continue;
     }
 
@@ -845,6 +1064,10 @@ function propagate(force) {
     pos[i * 3] = ecf.x * KM_TO_SCENE;
     pos[i * 3 + 1] = ecf.z * KM_TO_SCENE; // three.js Y-up
     pos[i * 3 + 2] = -ecf.y * KM_TO_SCENE;
+    const vel = satellite.eciToEcf(pv.velocity, gmst);
+    velocities[i * 3] = (vel.x + EARTH_SPIN * ecf.y) * KM_TO_SCENE;
+    velocities[i * 3 + 1] = vel.z * KM_TO_SCENE;
+    velocities[i * 3 + 2] = -(vel.y - EARTH_SPIN * ecf.x) * KM_TO_SCENE;
 
     const selected = i === state.selectedIdx;
     const boost = selected ? 1.35 : 1;
@@ -854,7 +1077,8 @@ function propagate(force) {
     alive++;
   }
 
-  satsGeom.attributes.aCenter.needsUpdate = true;
+  propagatedAt = date;
+  uploadCenters();
   satsGeom.attributes.aColor.needsUpdate = true;
 
   if (state.showOrbit) updateOrbitLine();
@@ -863,6 +1087,7 @@ function propagate(force) {
 }
 
 function selectSat(i, opts = {}) {
+  if (follow && follow.i !== i && !follow.leaving) zoomOut();
   // With a place pinned the camera stays put — you're looking at your own sky.
   const keepCamera = opts.keepCamera ?? Boolean(state.place);
   state.selectedIdx = i;
@@ -890,6 +1115,7 @@ function selectSat(i, opts = {}) {
       const dir = target.clone().normalize();
       const dist = Math.max(2.2, target.length() * 1.8);
       state.flight = null;
+      endFollow();
       camera.position.copy(dir.multiplyScalar(dist));
       controls.target.set(0, 0, 0);
     }
@@ -962,6 +1188,7 @@ function flyTo(target, distance, ms = FLIGHT_MS) {
   const to = target.clone().normalize();
   if (!Number.isFinite(to.lengthSq()) || to.lengthSq() === 0) return;
   viewFramingLocked = true;
+  endFollow();
   state.flight = {
     fromDir: camera.position.clone().normalize(),
     fromDist: camera.position.length(),
@@ -1587,6 +1814,8 @@ function renderPanel(row, dossier) {
   const imgCfg = imageryFor(row[fi.norad], dossier?.constellation);
   const imageSlot = imgCfg ? `<div id="sat-image-slot" class="sat-image-slot"></div>` : '';
 
+  const zoomBtn = state.lengthM[state.selectedIdx]
+    ? `<button type="button" class="zoom-in" data-zoom-in>Zoom in to see it (${formatLengthM(state.lengthM[state.selectedIdx])})</button>` : '';
   const backBtn = state.place
     ? `<button type="button" class="panel-back" id="panel-back">← Overhead at ${escapeHtml(state.place.name)}</button>`
     : '';
@@ -1628,6 +1857,7 @@ function renderPanel(row, dossier) {
       ${backBtn}
       <p class="eyebrow">${escapeHtml(cat?.label || 'Satellite')}</p>
       <h2>${escapeHtml(row[fi.name])}</h2>
+      ${zoomBtn}
       <p class="sub">${opBtn} · ${countryBtn}</p>
       ${lookLine}
       ${coverLine}
@@ -1672,6 +1902,7 @@ function renderPanel(row, dossier) {
     ${backBtn}
     <p class="eyebrow">${escapeHtml(dossier.flag || '')} ${escapeHtml(cat?.label || dossier.category)}</p>
     <h2>${escapeHtml(dossier.shortName || dossier.name)}</h2>
+    ${zoomBtn}
     <p class="sub">${opBtn} · ${countryBtn}</p>
     ${lookLine}
     ${coverLine}
