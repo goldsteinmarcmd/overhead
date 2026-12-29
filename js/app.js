@@ -477,10 +477,12 @@ const n = catalog.sats.length;
 state.sats = catalog.sats;
 state.satrecs = new Array(n);
 
-/** Longest dimension in metres, or 0 when nobody has published one. */
+/** Longest dimension in metres, or 0 when it is not known. */
 function lengthMForRow(row) {
   const key = row[fi.dossier];
-  const researched = lengthByKey.get(String(key)) ?? lengthByKey.get(String(row[fi.norad]));
+  const own = lengthByKey.get(String(row[fi.norad]));
+  if (own === null) return 0; // GCAT's figure is in doubt
+  const researched = lengthByKey.get(String(key)) ?? own;
   const measured = gcatRowByNorad.get(row[fi.norad])?.[gcatSizeIdx];
   // A fleet's researched size describes one model. GCAT has each satellite's own:
   // Starlinks are 9, 29 or 60 m.
@@ -499,14 +501,14 @@ const isEnlarged = () => state.sizeMagnification > 1;
 const enlargedLabel = `×${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()}`;
 
 function sizeScaleNote(lengthM) {
-  if (!lengthM) return 'No size is published for this satellite, so it is not drawn.';
+  if (!lengthM) return 'The size of this satellite is not known, so it is not drawn.';
   return isEnlarged()
     ? `Satellites are drawn ${enlargedLabel} their actual size. Any still smaller than a pixel are not drawn.`
     : `Satellites are drawn at their actual size next to Earth. Any smaller than a pixel are not drawn, which is nearly all of them. Extra → Enlarge ${enlargedLabel} shows them.`;
 }
 
 function sizeFactLabel(lengthM) {
-  if (!lengthM) return 'Not published';
+  if (!lengthM) return 'Not known';
   return `${formatLengthM(lengthM)} · drawn ${isEnlarged() ? enlargedLabel : 'at actual size'}`;
 }
 

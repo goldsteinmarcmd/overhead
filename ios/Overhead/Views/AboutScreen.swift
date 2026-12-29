@@ -9,7 +9,7 @@ struct AboutScreen: View {
 
     private var unsized: String {
         let n = catalog.satellites.count(where: { !$0.sizeKnown })
-        return n == 0 ? "" : " No size is published for \(satelliteCount(n)), so they are never drawn."
+        return n == 0 ? "" : " \(satelliteCount(n)) of unknown size are never drawn."
     }
 
     var body: some View {

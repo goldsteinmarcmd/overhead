@@ -158,5 +158,7 @@ final class OverheadTests: XCTestCase {
         // A fleet's satellites have their own sizes, not one for all.
         let starlinks = Set(c.satellites.filter { c.dossier($0)?.shortName == "Starlink" }.map(\.sizeM))
         XCTAssertTrue(starlinks.isSuperset(of: [9, 29, 60]), "\(starlinks)")
+        // GCAT says 1 km, which is in doubt, so STARS-X counts as unknown and is not drawn.
+        XCTAssertNotEqual(c.satellites.first { $0.norad == 69502 }?.sizeKnown, true)
     }
 }

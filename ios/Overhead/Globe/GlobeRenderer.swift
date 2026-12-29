@@ -176,7 +176,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         let colors = catalog.categories.map { SIMD3<Float>(linearHex: $0.color) }
         baseStyles = catalog.satellites.map { s in
             let c = colors[s.category] * 255
-            // Actual size, next to an Earth of radius 1. Without a published size there is nothing true to draw.
+            // Actual size, next to an Earth of radius 1. Of unknown size, there is nothing true to draw.
             let size = s.sizeKnown ? GlobeCamera.earthRadii(meters: s.sizeM) : 0
             return SatelliteStyle(color: SIMD4(UInt8(c.x), UInt8(c.y), UInt8(c.z), 235), size: Float(size))
         }

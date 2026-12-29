@@ -599,12 +599,14 @@ function purposeText(purpose, discipline, comment) {
 }
 
 /**
- * A satellite's longest dimension in metres, or null when nobody has published one.
+ * A satellite's longest dimension in metres, or null when it is not known.
  * `researched` is dimensions.json by mission key, `measured` is GCAT's figure. A fleet's
  * researched size describes one model, so there GCAT's figure for the satellite itself
- * comes first: Starlinks are 9, 29 or 60 m. js/app.js follows the same rule.
+ * comes first: Starlinks are 9, 29 or 60 m. A researched null means GCAT's figure is in
+ * doubt, so the size stays unknown. js/app.js follows the same rules.
  */
 function sizeOf(key, norad, researched, measured) {
+  if (researched[norad] === null) return null;
   const byHand = researched[key] ?? researched[norad];
   const isFleet = key != null && !/^\d+$/.test(key);
   return (isFleet ? measured || byHand : byHand || measured) || null;
