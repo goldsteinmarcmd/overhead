@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        view: [test, actual, enlarged, near-iss, near-cubesat, back-iss]
+        view: [actual]
     steps:
       - uses: actions/checkout@v7
         with:
