@@ -23,7 +23,7 @@ jobs:
         run: |
           set -uo pipefail
           cd ios
-          xcodebuild -version | head -1
+          xcodebuild -version
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
@@ -31,8 +31,10 @@ jobs:
           print(p[-1]["udid"]); print(p[-1]["name"],file=sys.stderr)')
           xcrun simctl boot "$UDID"
           if [ "$VIEW" = test ]; then
-            xcodebuild test -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO > log.txt 2>&1; code=$?
-            grep -E "error:|warning: .*(Globe|Overhead/)|failed|Executed [0-9]+ tests" log.txt | sort -u | head -40
+            code=0
+            xcodebuild test -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || code=$?
+            grep -E "error:|warning:|failed|Executed [0-9]+ tests" log.txt | sort -u > found.txt || true
+            sed -n 1,60p found.txt
             exit $code
           fi
           case "$VIEW" in *enlarged) sed -i '' 's/var isEnlarged = false/var isEnlarged = true/' Overhead/Model/AppModel.swift ;; esac
@@ -46,7 +48,7 @@ jobs:
           P
           ;; esac
           git diff --stat
-          xcodebuild build -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || { grep -E "error:" log.txt | sort -u | head -40; exit 1; }
+          xcodebuild build -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || { grep -E "error:" log.txt | sort -u > found.txt || tail -30 log.txt; sed -n 1,40p found.txt; exit 1; }
           xcrun simctl bootstatus "$UDID" > /dev/null
           xcrun simctl install "$UDID" out/Build/Products/Debug-iphonesimulator/Overhead.app
           xcrun simctl launch "$UDID" com.marcgoldstein.overhead -automaticUpdates NO
