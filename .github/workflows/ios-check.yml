@@ -1,0 +1,57 @@
+# Temporary: builds, tests and photographs the iPhone app. Removed once checked.
+name: iOS check
+on:
+  push:
+    branches: [claude/admiring-keller-1ff9ht]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        view: [test, actual, enlarged, near-iss, near-cubesat, back-iss]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run
+        env:
+          VIEW: ${{ matrix.view }}
+        run: |
+          set -uo pipefail
+          cd ios
+          xcodebuild -version | head -1
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          p=[x for r in sorted(d) if "iOS" in r for x in d[r] if x["name"].startswith("iPhone") and "Pro" in x["name"] and "Max" not in x["name"]]
+          print(p[-1]["udid"]); print(p[-1]["name"],file=sys.stderr)')
+          xcrun simctl boot "$UDID"
+          if [ "$VIEW" = test ]; then
+            xcodebuild test -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO > log.txt 2>&1; code=$?
+            grep -E "error:|warning: .*(Globe|Overhead/)|failed|Executed [0-9]+ tests" log.txt | sort -u | head -40
+            exit $code
+          fi
+          case "$VIEW" in *enlarged) sed -i '' 's/var isEnlarged = false/var isEnlarged = true/' Overhead/Model/AppModel.swift ;; esac
+          case "$VIEW" in *-*) python3 - <<'P'
+          import os
+          v=os.environ['VIEW']; n='27844' if 'cubesat' in v else '25544'
+          p='Overhead/Model/AppModel.swift'; s=open(p).read()
+          a="            }.value)\n"; assert s.count(a)==1
+          back="; try? await Task.sleep(for: .seconds(6)); self.zoom(in: false)" if 'back' in v else ""
+          s=s.replace(a,a+"            if let i = self.catalog?.index(norad: "+n+") { showOnGlobe(i); Task { try? await Task.sleep(for: .seconds(5)); self.zoom(in: true)"+back+" } }\n"); open(p,'w').write(s)
+          P
+          ;; esac
+          git diff --stat
+          xcodebuild build -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || { grep -E "error:" log.txt | sort -u | head -40; exit 1; }
+          xcrun simctl bootstatus "$UDID" > /dev/null
+          xcrun simctl install "$UDID" out/Build/Products/Debug-iphonesimulator/Overhead.app
+          xcrun simctl launch "$UDID" com.marcgoldstein.overhead -automaticUpdates NO
+          sleep 25
+          xcrun simctl io "$UDID" screenshot full.png
+          sips -g pixelWidth -g pixelHeight full.png | tail -2
+          sips -s format jpeg -s formatOptions 70 -Z 1400 full.png --out small.jpg > /dev/null
+          echo "BEGIN $VIEW.jpg"; base64 -b 4000 -i small.jpg; echo "END $VIEW.jpg"
