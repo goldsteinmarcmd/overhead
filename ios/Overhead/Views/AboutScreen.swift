@@ -7,6 +7,11 @@ struct AboutScreen: View {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
+    private var unsized: String {
+        let n = catalog.satellites.count(where: { !$0.sizeKnown })
+        return n == 0 ? "" : " No size is published for \(satelliteCount(n)), so they are never drawn."
+    }
+
     var body: some View {
         let age = DataAge(recorded: catalog.orbitsAsOf)
         NavigationStack {
@@ -27,6 +32,12 @@ struct AboutScreen: View {
                     Section("How positions work") {
                         Text("Each satellite's orbit was recorded around the date above. The app predicts where it is now from that record, using the standard SGP4 model.")
                         Text("Predictions for low satellites drift within weeks, because the air drags on them and many change course. High orbits, such as GPS, hold up for longer. Purpose, results and costs do not depend on this.")
+                    }
+
+                    Section("How sizes work") {
+                        Text("Satellites are drawn at their actual size next to Earth, and at their actual distance. One narrower than a pixel on your screen is not drawn, which is nearly all of them. In the opening view, even the Space Station would have to be about 100 times bigger to show.")
+                        Text("Enlarge draws every satellite \(AppModel.enlargement.formatted()) times bigger, so they stay in proportion to each other. Any still under a pixel are not drawn.")
+                        Text("Size is the longest dimension, such as solar panels from tip to tip, drawn as the width of a circle.\(unsized)")
                     }
 
                     Section("How sure the figures are") {

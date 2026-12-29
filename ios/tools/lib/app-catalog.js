@@ -31,6 +31,18 @@ function purposeText(purpose, discipline, comment) {
   return `${purpose}${discipline ? ` — ${discipline}` : ''}.${comment ? ` ${comment.replace(/\.$/, '')}.` : ''}`;
 }
 
+/**
+ * A satellite's longest dimension in metres, or null when nobody has published one.
+ * `researched` is dimensions.json by mission key, `measured` is GCAT's figure. A fleet's
+ * researched size describes one model, so there GCAT's figure for the satellite itself
+ * comes first: Starlinks are 9, 29 or 60 m. js/app.js follows the same rule.
+ */
+function sizeOf(key, norad, researched, measured) {
+  const byHand = researched[key] ?? researched[norad];
+  const isFleet = key != null && !/^\d+$/.test(key);
+  return (isFleet ? measured || byHand : byHand || measured) || null;
+}
+
 /** Repeated text is stored once; columns hold its index, or -1 for none. */
 function stringTable() {
   const strings = [];
@@ -53,4 +65,4 @@ function tally(column, n) {
   return counts;
 }
 
-module.exports = { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, stringTable, tally };
+module.exports = { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, sizeOf, stringTable, tally };

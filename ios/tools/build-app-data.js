@@ -31,7 +31,7 @@ const FIXTURES = path.join(__dirname, '..', 'OverheadTests', 'Fixtures');
 const satellite = require(path.join(ROOT, 'vendor', 'satellite.min.js'));
 const { parseGpCsv } = require(path.join(ROOT, 'scripts', 'lib', 'omm'));
 const { parseTsv, orgLabel } = require(path.join(ROOT, 'scripts', 'lib', 'gcat'));
-const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, stringTable, tally } = require('./lib/app-catalog');
+const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, sizeOf, stringTable, tally } = require('./lib/app-catalog');
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 const catalog = read('catalog.json');
@@ -116,7 +116,7 @@ const dossiers = curated.satellites.map((d) => ({
 const F = Object.fromEntries(catalog.fields.map((f, i) => [f, i]));
 const G = Object.fromEntries(gcat.fields.map((f, i) => [f, i]));
 const gcatRows = new Map(gcat.sats.map((row) => [row[G.norad], row]));
-const sizeByKey = new Map(dimensions.satellites.map((d) => [String(d.key), d.characteristicLengthM]));
+const sizeByKey = Object.fromEntries(dimensions.satellites.map((d) => [d.key, d.characteristicLengthM]));
 const operatorIndex = new Map(meta.operators.map((o, i) => [o.id, i]));
 
 const sats = Object.fromEntries(COLUMNS.map((c) => [c, []]));
@@ -139,7 +139,7 @@ for (const row of catalog.sats) {
   const key = row[F.dossier];
   const category = meta.categories[row[F.cat]].id;
 
-  const known = sizeByKey.get(String(key)) ?? sizeByKey.get(String(norad)) ?? (g?.[G.sizeM] || null);
+  const known = sizeOf(key, norad, sizeByKey, g?.[G.sizeM]);
 
   const add = {
     norad,
@@ -264,7 +264,7 @@ writeJson(OUT, 'update-tables.json', {
     key: dossierKey(d), norad: d.norad ?? null, matchPrefix: d.matchPrefix, matchGroup: d.matchGroup,
     category: d.category, operator: d.operator,
   })),
-  sizes: Object.fromEntries(sizeByKey),
+  sizes: sizeByKey,
   categorySizes: dimensions.categoryDefaultsM,
   orgs: Object.fromEntries(orgRows.map((o) => [o.Code, orgLabel(o)]).filter(([, label]) => label)),
 });

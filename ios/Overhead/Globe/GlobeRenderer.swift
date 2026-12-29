@@ -14,7 +14,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         var viewport: SIMD2<Float>
         var pixelScale: Float
         var secondsAhead: Float
-        var pointScale: Float
+        var satelliteScale: Float
     }
 
     private struct SatelliteStyle {
@@ -52,7 +52,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var visible: [Bool] = []
     private var snapshot: OrbitSnapshot?
     private var filterVersion = -1
-    private var crowdScale = 1.0
+    private var magnification = 1.0
 
     private var orbits: [SGP4] = []
     private var selection: Int?
@@ -176,8 +176,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         let colors = catalog.categories.map { SIMD3<Float>(linearHex: $0.color) }
         baseStyles = catalog.satellites.map { s in
             let c = colors[s.category] * 255
-            // Bigger spacecraft get bigger dots, on a log scale: true scale would be invisible.
-            let size = min(max(1.9 + 0.75 * log10(s.sizeM), 1.4), 3.8)
+            // Actual size, next to an Earth of radius 1. Without a published size there is nothing true to draw.
+            let size = s.sizeKnown ? GlobeCamera.earthRadii(meters: s.sizeM) : 0
             return SatelliteStyle(color: SIMD4(UInt8(c.x), UInt8(c.y), UInt8(c.z), 235), size: Float(size))
         }
     }
@@ -188,8 +188,6 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         self.visible = visible
         var styles = baseStyles
         for i in styles.indices where !visible[i] { styles[i].color.w = 0 }
-        // A handful of satellites would be lost at the size that suits thousands.
-        crowdScale = min(max(pow(4000 / Double(max(visible.count(where: { $0 }), 1)), 0.25), 1), 1.8)
         styleBuffer = device.makeBuffer(bytes: styles, length: styles.count * MemoryLayout<SatelliteStyle>.stride)
     }
 
@@ -250,6 +248,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
 
     func setLift(_ value: Double) { liftTarget = value }
 
+    func setMagnification(_ value: Double) { magnification = value }
+
     // MARK: - Touch
 
     private func touched() {
@@ -290,20 +290,24 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         camera.normalize()
     }
 
-    /// The visible satellite closest to a tap, if one is within a fingertip.
+    /// The drawn satellite closest to a tap, if one is within a fingertip. One too small to see cannot be tapped.
     func satellite(near tap: CGPoint) -> Int? {
         guard let snapshot, !visible.isEmpty else { return nil }
         let m = viewProjection
         let eye = SIMD3<Float>(camera.eye)
+        let scale = Float(GlobeCamera.satelliteScale(magnification: magnification,
+                                                     viewportHeight: Double(size.height * pixelScale)))
         var best: (id: Int, score: CGFloat)?
         for i in 0..<count where visible[i] && !snapshot.positions[i].x.isNaN {
             let p = snapshot.positions[i] / 6371
             let clip = m * SIMD4(p, 1)
             guard clip.w > 0 else { continue }
+            let across = baseStyles[i].size * scale / clip.w
+            guard across >= 1 else { continue }
             let x = (CGFloat(clip.x / clip.w) + 1) / 2 * size.width
             let y = (1 - CGFloat(clip.y / clip.w)) / 2 * size.height
             let d = hypot(x - tap.x, y - tap.y)
-            guard d < 26, d < (best?.score ?? .infinity), !Self.isBehindEarth(p, from: eye) else { continue }
+            guard d < max(26, CGFloat(across) / pixelScale / 2), d < (best?.score ?? .infinity), !Self.isBehindEarth(p, from: eye) else { continue }
             best = (i, d)
         }
         return best?.id
@@ -380,7 +384,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
             viewport: SIMD2(Float(view.drawableSize.width), Float(view.drawableSize.height)),
             pixelScale: Float(pixelScale),
             secondsAhead: Float(min(max(now.timeIntervalSince(snapshot?.date ?? now), 0), 5)),
-            pointScale: Float(min(max(1.5 - 0.11 * camera.distance, 0.68), 1.35) * crowdScale))
+            satelliteScale: Float(GlobeCamera.satelliteScale(magnification: magnification,
+                                                             viewportHeight: Double(view.drawableSize.height))))
         let uniformSize = MemoryLayout<Uniforms>.stride
         encoder.setVertexBytes(&uniforms, length: uniformSize, index: 0)
         encoder.setFragmentBytes(&uniforms, length: uniformSize, index: 0)
@@ -404,7 +409,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
             encoder.setVertexBuffer(positionBuffer, offset: 0, index: 1)
             encoder.setVertexBuffer(velocityBuffer, offset: 0, index: 2)
             encoder.setVertexBuffer(styleBuffer, offset: 0, index: 3)
-            encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: count)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: count)
         }
         drawMarkers(encoder, secondsAhead: uniforms.secondsAhead)
         encoder.endEncoding()
@@ -444,9 +449,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         if let selection, let snapshot, !snapshot.positions[selection].x.isNaN {
             let p = (snapshot.positions[selection] + snapshot.velocities[selection] * secondsAhead) / 6371
             if !Self.isBehindEarth(p, from: eye) {
-                var dot = baseStyles[selection].color
-                dot.w = 255
-                list.append(Marker(position: p, color: SIMD4<Float>(dot) / 255, size: 8, ring: 0))
+                // Only a ring to say where it is. The satellite itself is drawn at its own size, if that can be seen.
                 list.append(Marker(position: p, color: SIMD4(1, 1, 1, 1), size: 24, ring: 1.8))
             }
         }

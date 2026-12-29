@@ -11,7 +11,7 @@ struct Uniforms {
     float2 viewport;      // pixels
     float pixelScale;     // pixels per point
     float secondsAhead;   // since the snapshot in the position buffer
-    float pointScale;
+    float satelliteScale; // pixels across, per Earth radius of size, at distance 1
 };
 
 constant float kmToWorld = 1.0 / 6371.0;
@@ -84,35 +84,44 @@ fragment float4 earthFragment(EarthOut in [[stage_in]],
 
 struct SatelliteStyle {
     uchar4 color;   // linear RGB; alpha 0 hides it
-    float size;     // points across
+    float size;     // across, in Earth radii; 0 when unknown
 };
 
-struct DotOut {
+struct DiscOut {
     float4 position [[position]];
-    float size [[point_size]];
     float4 color;
-    float pixels;   // the fragment stage cannot read point_size
+    float2 offset;  // pixels from the middle
+    float radius;   // pixels
 };
 
-vertex DotOut satelliteVertex(uint id [[vertex_id]],
-                              constant Uniforms &u [[buffer(0)]],
-                              const device float3 *positions [[buffer(1)]],
-                              const device float3 *velocities [[buffer(2)]],
-                              const device SatelliteStyle *styles [[buffer(3)]]) {
+/// Each instance is one satellite: a disc as wide as the satellite really is. Not a Metal
+/// point, because those cannot be narrower than a pixel or wider than 511.
+vertex DiscOut satelliteVertex(uint corner [[vertex_id]], uint id [[instance_id]],
+                               constant Uniforms &u [[buffer(0)]],
+                               const device float3 *positions [[buffer(1)]],
+                               const device float3 *velocities [[buffer(2)]],
+                               const device SatelliteStyle *styles [[buffer(3)]]) {
+    const DiscOut hidden = { float4(0, 0, -2, 1), float4(0), float2(0), 0 };
     SatelliteStyle style = styles[id];
     float3 km = positions[id];
     // Decayed orbits arrive as the origin: fast math makes isnan() unreliable.
-    if (style.color.a == 0 || dot(km, km) < 1.0) return { float4(0, 0, -2, 1), 0, float4(0), 0 };
+    if (style.color.a == 0 || dot(km, km) < 1.0) return hidden;
     float3 world = (km + velocities[id] * u.secondsAhead) * kmToWorld;
-    float size = max(style.size * u.pointScale * u.pixelScale, 2.0);
-    return { u.viewProjection * float4(world, 1.0), size, float4(style.color) / 255.0, size };
+    float4 center = u.viewProjection * float4(world, 1.0);
+    if (center.w <= 0.0) return hidden;
+    float across = style.size * u.satelliteScale / center.w;
+    // Narrower than a pixel is too small to see, so it is not drawn. Same rule in GlobeCamera.pixelsAcross.
+    if (across < 1.0) return hidden;
+    float radius = across * 0.5;
+    float2 offset = (float2(corner & 1, corner >> 1) * 2.0 - 1.0) * (radius + 1.0);   // room for the soft edge
+    center.xy += offset * 2.0 / u.viewport * center.w;
+    return { center, float4(style.color) / 255.0, offset, radius };
 }
 
-fragment float4 satelliteFragment(DotOut in [[stage_in]], float2 p [[point_coord]]) {
-    float r = length(p - 0.5) * 2.0;
-    float edge = saturate((1.0 - r) * in.pixels * 0.5);
-    if (edge <= 0.0) discard_fragment();
-    return float4(in.color.rgb, in.color.a * edge);
+fragment float4 satelliteFragment(DiscOut in [[stage_in]]) {
+    float cover = saturate(in.radius - length(in.offset) + 0.5);
+    if (cover <= 0.0) discard_fragment();
+    return float4(in.color.rgb, in.color.a * cover);
 }
 
 // ------------------------------------------------------------------- markers

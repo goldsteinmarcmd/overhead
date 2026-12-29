@@ -62,6 +62,10 @@ struct GlobeScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
+                Text(model.isEnlarged
+                     ? "Enlarged ×\(AppModel.enlargement.formatted())" : "At actual size: too small to see")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
             .allowsHitTesting(false)
             Spacer()
@@ -98,6 +102,12 @@ struct GlobeScreen: View {
                         .buttonBorderShape(.capsule)
                         .background(.ultraThinMaterial, in: Capsule())
                 }
+                Button(model.isEnlarged ? "Show actual size" : "Enlarge ×\(AppModel.enlargement.formatted())") {
+                    model.isEnlarged.toggle()
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .background(.ultraThinMaterial, in: Capsule())
                 UpdatePill(age: DataAge(recorded: catalog.orbitsAsOf))
             }
             .padding(.horizontal, 12)

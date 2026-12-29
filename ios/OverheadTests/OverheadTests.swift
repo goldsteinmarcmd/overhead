@@ -137,4 +137,26 @@ final class OverheadTests: XCTestCase {
         XCTAssertEqual(model.visibleCount, c.satellites.count)
         XCTAssertEqual(model.selection, hidden.id)
     }
+
+    /// Satellites are drawn at actual size, so a wrong size or scale is a wrong picture.
+    func testSatellitesAreInProportionToEarth() throws {
+        let height = 2622.0, fromCentre = 7.5
+        func pixels(_ meters: Double, _ magnification: Double = 1) -> Double {
+            GlobeCamera.pixelsAcross(meters: meters, magnification: magnification, depth: fromCentre, viewportHeight: height)
+        }
+        // Something as wide as Earth looks as wide as the globe drawn by the same camera.
+        let camera = GlobeCamera(latitude: 0, longitude: 0, distance: fromCentre)
+        let pole = camera.viewProjection(aspect: 0.46, lift: 0) * SIMD4<Float>(0, 0, 1, 1)
+        XCTAssertEqual(pixels(2 * 6_371_000), Double(pole.y / pole.w) * height, accuracy: 0.01)
+        XCTAssertEqual(pixels(109, 2500) / pixels(0.3, 2500), 109 / 0.3, accuracy: 1e-6)
+
+        let c = try catalog
+        let iss = try XCTUnwrap(c.satellites.first { $0.norad == 25544 })
+        XCTAssertEqual(iss.sizeM, 109)
+        XCTAssertLessThan(pixels(iss.sizeM), 0.01)
+        XCTAssertGreaterThan(pixels(iss.sizeM, AppModel.enlargement), 10)
+        // A fleet's satellites have their own sizes, not one for all.
+        let starlinks = Set(c.satellites.filter { c.dossier($0)?.shortName == "Starlink" }.map(\.sizeM))
+        XCTAssertTrue(starlinks.isSuperset(of: [9, 29, 60]), "\(starlinks)")
+    }
 }

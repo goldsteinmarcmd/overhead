@@ -27,6 +27,18 @@ struct GlobeCamera {
         distance = min(max(distance, Self.distanceRange.lowerBound), Self.distanceRange.upperBound)
     }
 
+    /// How wide something looks, in pixels. `depth` is its distance along the line of sight in
+    /// Earth radii. A satellite under one pixel is too small to see and is not drawn.
+    static func pixelsAcross(meters: Double, magnification: Double = 1, depth: Double, viewportHeight: Double) -> Double {
+        satelliteScale(magnification: magnification, viewportHeight: viewportHeight) * earthRadii(meters: meters) / depth
+    }
+
+    static func satelliteScale(magnification: Double, viewportHeight: Double) -> Double {
+        magnification * viewportHeight / 2 / tan(fieldOfView / 2)
+    }
+
+    static func earthRadii(meters: Double) -> Double { meters / 1000 / 6371 }
+
     /// Distance at which Earth fills `fraction` of the narrower side of the screen.
     static func framingDistance(aspect: Double, fraction: Double) -> Double {
         let half = tan(fieldOfView / 2) * min(1, aspect) * fraction

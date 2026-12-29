@@ -68,6 +68,11 @@ final class AppModel {
     private(set) var overhead: [OverheadRow] = []
     private(set) var flight: Flight?
 
+    /// Off, satellites are drawn at their actual size, which is almost always too small to see.
+    var isEnlarged = false
+    nonisolated static let enlargement = 2500.0
+    var magnification: Double { isEnlarged ? Self.enlargement : 1 }
+
     @ObservationIgnored private var clock: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let downloaded: DownloadedCatalog

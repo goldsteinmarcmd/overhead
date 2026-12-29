@@ -12,8 +12,12 @@ const ANALYTICS_COLLECT_URL = window.__OVERHEAD_ANALYTICS_URL
 const EARTH_RADIUS_KM = 6371.0;
 const SCENE_EARTH_R = 1.0;
 const KM_TO_SCENE = SCENE_EARTH_R / EARTH_RADIUS_KM;
-/** Optional visual multiplier — off by default so craft are true scale vs Earth. */
+/** Extra → Enlarge. Off by default: satellites are drawn at their actual size next to Earth. */
 const SIZE_MAGNIFICATION_ENLARGED = 2500;
+/** A satellite narrower than this on screen is too small to see, so it is not drawn. */
+const MIN_VISIBLE_PX = 1;
+/** How far from a drawn satellite a click still picks it, in CSS pixels. */
+const PICK_RADIUS_PX = 14;
 const PROP_INTERVAL_MS = 750;
 
 const PLACE_COLOR = 0xffb703;
@@ -38,6 +42,7 @@ const $ = (id) => document.getElementById(id);
 
 const canvas = $('globe');
 const statusEl = $('status');
+const sizeNoteEl = $('size-note');
 const clockEl = $('clock');
 const filtersCatEl = $('filters-cat');
 const filtersOwnerEl = $('filters-owner');
@@ -71,14 +76,13 @@ const state = {
   selectedIdx: -1,
   paused: false,
   showOrbit: false,
-  /** 1 = true scale vs Earth; SIZE_MAGNIFICATION_ENLARGED when enlarged. */
+  /** 1 = actual size; SIZE_MAGNIFICATION_ENLARGED when enlarged. */
   sizeMagnification: 1,
   simTime: new Date(),
   lastProp: 0,
   positions: null,
   colors: null,
   baseColors: null,
-  sizes: null,
   lengthM: null,
   dimensions: null,
   visible: null,
@@ -224,27 +228,60 @@ const atmos = new THREE.Mesh(
 );
 earthGroup.add(atmos);
 
-const pointsGeom = new THREE.BufferGeometry();
-const pointsMat = new THREE.PointsMaterial({
-  size: 0.012, // fallback / raycast reference; per-sat size comes from aSize
-  sizeAttenuation: true,
-  vertexColors: true,
+// One camera-facing disc per satellite, as wide as the satellite really is. GL points would
+// be simpler, but nothing draws them narrower than one pixel (about 28 km on a phone).
+const satsGeom = new THREE.InstancedBufferGeometry();
+satsGeom.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
+satsGeom.setIndex([0, 1, 2, 0, 2, 3]);
+const satsMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uMagnification: { value: 1 },
+    uHalfHeightPx: { value: 1 }, // half the drawing buffer's height
+    uMinPx: { value: MIN_VISIBLE_PX },
+  },
+  vertexShader: `
+    attribute vec3 aCenter;
+    attribute vec3 aColor;
+    attribute float aSize;
+    uniform float uMagnification, uHalfHeightPx, uMinPx;
+    varying vec3 vColor;
+    varying vec2 vOffsetPx;
+    varying float vRadiusPx;
+    void main() {
+      vec4 center = modelViewMatrix * vec4(aCenter, 1.0);
+      float pxPerUnit = projectionMatrix[1][1] * uHalfHeightPx / -center.z;
+      float widthPx = aSize * uMagnification * pxPerUnit;
+      // Filtered-out and decayed satellites sit at the origin.
+      if (center.z >= 0.0 || widthPx < uMinPx || dot(aCenter, aCenter) < 0.5) {
+        gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+        return;
+      }
+      vColor = aColor;
+      vRadiusPx = widthPx * 0.5;
+      vOffsetPx = position.xy * (vRadiusPx + 1.0); // room for the soft edge
+      center.xy += vOffsetPx / pxPerUnit;
+      gl_Position = projectionMatrix * center;
+    }`,
+  fragmentShader: `
+    varying vec3 vColor;
+    varying vec2 vOffsetPx;
+    varying float vRadiusPx;
+    void main() {
+      float cover = clamp(vRadiusPx - length(vOffsetPx) + 0.5, 0.0, 1.0);
+      if (cover <= 0.0) discard;
+      gl_FragColor = vec4(vColor, 0.92 * cover);
+      #include <colorspace_fragment>
+    }`,
   transparent: true,
-  opacity: 0.92,
   depthWrite: false,
 });
-// PointsMaterial is one uniform size — inject a per-vertex attribute instead.
-pointsMat.onBeforeCompile = (shader) => {
-  shader.vertexShader = shader.vertexShader
-    .replace(
-      'uniform float size;',
-      'attribute float aSize;\nuniform float size;',
-    )
-    .replace('gl_PointSize = size;', 'gl_PointSize = aSize;');
+const satsMesh = new THREE.Mesh(satsGeom, satsMat);
+satsMesh.frustumCulled = false;
+satsMesh.onBeforeRender = () => {
+  satsMat.uniforms.uHalfHeightPx.value = canvas.height / 2;
+  satsMat.uniforms.uMagnification.value = state.sizeMagnification;
 };
-pointsMat.customProgramCacheKey = () => 'sat-relative-size';
-const points = new THREE.Points(pointsGeom, pointsMat);
-scene.add(points);
+scene.add(satsMesh);
 
 const orbitLine = new THREE.Line(
   new THREE.BufferGeometry(),
@@ -311,7 +348,6 @@ rays.visible = false;
 scene.add(rays);
 
 const raycaster = new THREE.Raycaster();
-raycaster.params.Points.threshold = 0.025;
 const pointer = new THREE.Vector2();
 
 // ----------------------------------------------------------------- data
@@ -345,7 +381,6 @@ const lengthByKey = new Map();
 for (const d of dimensions.satellites) {
   lengthByKey.set(String(d.key), d.characteristicLengthM);
 }
-const categoryLengthM = dimensions.categoryDefaultsM || {};
 
 const fields = catalog.fields;
 const fi = Object.fromEntries(fields.map((f, i) => [f, i]));
@@ -442,21 +477,15 @@ const n = catalog.sats.length;
 state.sats = catalog.sats;
 state.satrecs = new Array(n);
 
+/** Longest dimension in metres, or 0 when nobody has published one. */
 function lengthMForRow(row) {
-  const dossierKey = row[fi.dossier];
-  if (dossierKey != null && lengthByKey.has(String(dossierKey))) {
-    return lengthByKey.get(String(dossierKey));
-  }
-  const norad = String(row[fi.norad]);
-  if (lengthByKey.has(norad)) return lengthByKey.get(norad);
+  const key = row[fi.dossier];
+  const researched = lengthByKey.get(String(key)) ?? lengthByKey.get(String(row[fi.norad]));
   const measured = gcatRowByNorad.get(row[fi.norad])?.[gcatSizeIdx];
-  if (measured) return measured;
-  const catId = cats[row[fi.cat]]?.id;
-  return categoryLengthM[catId] ?? 2;
-}
-
-function sceneSizeFromLengthM(lengthM, magnification = state.sizeMagnification) {
-  return (lengthM / 1000) * KM_TO_SCENE * magnification;
+  // A fleet's researched size describes one model. GCAT has each satellite's own:
+  // Starlinks are 9, 29 or 60 m.
+  const isFleet = key != null && !/^\d+$/.test(String(key));
+  return (isFleet ? measured || researched : researched || measured) || 0;
 }
 
 function formatLengthM(m) {
@@ -466,34 +495,32 @@ function formatLengthM(m) {
   return `${Math.round(m * 1000)} mm`;
 }
 
-function sizeScaleNote() {
-  if (state.sizeMagnification <= 1) {
-    return 'Point size is true scale vs Earth — most craft are smaller than a pixel until you enlarge.';
-  }
-  return `Point size is physical length × ${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()} so craft stay relative to each other and readable on the globe.`;
+const isEnlarged = () => state.sizeMagnification > 1;
+const enlargedLabel = `×${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()}`;
+
+function sizeScaleNote(lengthM) {
+  if (!lengthM) return 'No size is published for this satellite, so it is not drawn.';
+  return isEnlarged()
+    ? `Satellites are drawn ${enlargedLabel} their actual size. Any still smaller than a pixel are not drawn.`
+    : `Satellites are drawn at their actual size next to Earth. Any smaller than a pixel are not drawn, which is nearly all of them. Extra → Enlarge ${enlargedLabel} shows them.`;
 }
 
 function sizeFactLabel(lengthM) {
-  const base = formatLengthM(lengthM);
-  if (state.sizeMagnification <= 1) return `${base} · true scale vs Earth`;
-  return `${base} · shown ×${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()} vs Earth`;
+  if (!lengthM) return 'Not published';
+  return `${formatLengthM(lengthM)} · drawn ${isEnlarged() ? enlargedLabel : 'at actual size'}`;
 }
 
-function applyPointSizes() {
-  if (!state.sizes || !state.lengthM) return;
-  const mag = state.sizeMagnification;
-  for (let i = 0; i < state.lengthM.length; i++) {
-    state.sizes[i] = sceneSizeFromLengthM(state.lengthM[i], mag);
-  }
-  const attr = pointsGeom.getAttribute('aSize');
-  if (attr) attr.needsUpdate = true;
+function updateSizeNote() {
+  sizeNoteEl.textContent = isEnlarged()
+    ? `Satellites enlarged ${enlargedLabel}`
+    : 'Actual size: too small to see. Enlarge in Extra.';
 }
 
 state.positions = new Float32Array(n * 3);
 state.colors = new Float32Array(n * 3);
 state.baseColors = new Float32Array(n * 3);
-state.sizes = new Float32Array(n);
 state.lengthM = new Float32Array(n);
+const sceneSizes = new Float32Array(n);
 state.visible = new Uint8Array(n);
 
 const tmpColor = new THREE.Color();
@@ -510,7 +537,7 @@ for (let i = 0; i < n; i++) {
   state.visible[i] = 1;
   const lengthM = lengthMForRow(row);
   state.lengthM[i] = lengthM;
-  state.sizes[i] = sceneSizeFromLengthM(lengthM);
+  sceneSizes[i] = (lengthM / 1000) * KM_TO_SCENE;
   try {
     state.satrecs[i] = satellite.twoline2satrec(row[fi.l1], row[fi.l2]);
   } catch {
@@ -523,10 +550,11 @@ for (let i = 0; i < n; i++) {
   }
 }
 
-pointsGeom.setAttribute('position', new THREE.BufferAttribute(state.positions, 3));
-pointsGeom.setAttribute('color', new THREE.BufferAttribute(state.colors, 3));
-pointsGeom.setAttribute('aSize', new THREE.BufferAttribute(state.sizes, 1));
-pointsGeom.computeBoundingSphere();
+satsGeom.setAttribute('aCenter', new THREE.InstancedBufferAttribute(state.positions, 3));
+satsGeom.setAttribute('aColor', new THREE.InstancedBufferAttribute(state.colors, 3));
+satsGeom.setAttribute('aSize', new THREE.InstancedBufferAttribute(sceneSizes, 1));
+satsGeom.instanceCount = n;
+updateSizeNote();
 
 const hasPicture = new Uint8Array(n);
 for (let i = 0; i < n; i++) {
@@ -551,7 +579,7 @@ $('show-orbits').addEventListener('change', (e) => {
 
 $('enlarge-size').addEventListener('change', (e) => {
   state.sizeMagnification = e.target.checked ? SIZE_MAGNIFICATION_ENLARGED : 1;
-  applyPointSizes();
+  updateSizeNote();
   if (state.selectedIdx >= 0 && !state.skyMode && !state.browseKind) {
     const row = state.sats[state.selectedIdx];
     const dossierKey = row[fi.dossier];
@@ -621,11 +649,39 @@ canvas.addEventListener('click', (e) => {
     const pin = raycaster.intersectObject(markerHit, false);
     if (pin.length) { showSky(); return; }
   }
-  const hits = raycaster.intersectObject(points);
-  if (!hits.length) return;
-  const idx = hits[0].index;
-  if (state.visible[idx]) selectSat(idx);
+  const idx = satelliteAt(e.clientX - rect.left, e.clientY - rect.top, rect);
+  if (idx >= 0) selectSat(idx);
 });
+
+/** The drawn satellite nearest a click, or -1. One too small to be drawn cannot be clicked. */
+function satelliteAt(x, y, rect) {
+  const p = new THREE.Vector3();
+  const pxPerUnitAt1 = camera.projectionMatrix.elements[5] * (rect.height / 2);
+  const minWidth = MIN_VISIBLE_PX * (rect.height / canvas.height); // CSS pixels
+  let best = -1;
+  let bestDist = Infinity;
+  for (let i = 0; i < n; i++) {
+    if (!state.visible[i]) continue;
+    p.fromArray(state.positions, i * 3);
+    if (p.lengthSq() < 0.5 || isBehindEarth(p)) continue;
+    const depth = -p.clone().applyMatrix4(camera.matrixWorldInverse).z;
+    const width = sceneSizes[i] * state.sizeMagnification * pxPerUnitAt1 / depth;
+    if (depth <= 0 || width < minWidth) continue;
+    p.project(camera);
+    const dist = Math.hypot((p.x + 1) / 2 * rect.width - x, (1 - p.y) / 2 * rect.height - y);
+    if (dist < bestDist && dist <= Math.max(PICK_RADIUS_PX, width / 2)) {
+      best = i;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
+function isBehindEarth(p) {
+  const toSat = p.clone().sub(camera.position);
+  const t = -camera.position.dot(toSat) / toSat.lengthSq();
+  return t > 0 && t < 1 && camera.position.clone().addScaledVector(toSat, t).lengthSq() < SCENE_EARTH_R ** 2;
+}
 
 // ------------------------------------------------------------ address lookup
 
@@ -796,13 +852,12 @@ function propagate(force) {
     alive++;
   }
 
-  pointsGeom.attributes.position.needsUpdate = true;
-  pointsGeom.attributes.color.needsUpdate = true;
-  if (force) pointsGeom.computeBoundingSphere();
+  satsGeom.attributes.aCenter.needsUpdate = true;
+  satsGeom.attributes.aColor.needsUpdate = true;
 
   if (state.showOrbit) updateOrbitLine();
   if (state.place) updateSky(force);
-  statusEl.textContent = `${alive.toLocaleString()} visible · ${meta.total.toLocaleString()} tracked`;
+  statusEl.textContent = `${alive.toLocaleString()} of ${meta.total.toLocaleString()} satellites`;
 }
 
 function selectSat(i, opts = {}) {
@@ -1591,7 +1646,7 @@ function renderPanel(row, dossier) {
         ${gcatFactRows(g)}
         ${satmetaFactRows(smeta, row)}
       </ul>
-      <p class="note">${escapeHtml(sizeScaleNote())} Classification comes from catalog-name rules, then GCAT.${purposeFrom ? ` Purpose line is from ${purposeFrom} (auto-joined), not a hand dossier.` : ''} LEO craft move — “currently over” is the live ground track, not a fixed service area.</p>
+      <p class="note">${escapeHtml(sizeScaleNote(state.lengthM[state.selectedIdx]))} Classification comes from catalog-name rules, then GCAT.${purposeFrom ? ` Purpose line is from ${purposeFrom} (auto-joined), not a hand dossier.` : ''} LEO craft move — “currently over” is the live ground track, not a fixed service area.</p>
     `;
     $('open-op')?.addEventListener('click', () => openBrowse('operator', operatorName));
     $('open-country')?.addEventListener('click', () => openBrowse('country', country.id));

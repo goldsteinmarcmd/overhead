@@ -37,6 +37,7 @@ struct GlobeView: UIViewRepresentable {
         renderer.setPlace(model.place?.point, overhead: model.overhead)
         renderer.fly(model.flight)
         renderer.setLift(coveredFraction)
+        renderer.setMagnification(model.magnification)
         view.isPaused = model.tab != .globe
         view.accessibilityLabel = "Globe with \(model.visibleCount.formatted()) satellites. Use Browse to find one by name."
     }

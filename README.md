@@ -13,7 +13,7 @@ Interactive globe of Earth-orbiting satellites — what they’re for, what they
 - Mass, maker and real size per satellite from GCAT
 - Live **Currently over …** ground track on each profile (LEO fleets like Starlink; GEO shows longitude slot)
 - Launch date / ops status from CelesTrak SATCAT; SatNOGS notes for ~1k smallsats; CEOS instruments for EO missions
-- Point sizes at true scale vs Earth by default; Extra → Enlarge ×2,500 for readable relative sizes
+- Satellites drawn at their actual size next to Earth. One narrower than a pixel is not drawn, which is nearly all of them; Extra → Enlarge ×2,500 shows them, still in proportion to each other
 - Optional last-known imagery via NASA GIBS for mapped sensors
 - Address lookup (OpenStreetMap Nominatim) to see what’s overhead
 

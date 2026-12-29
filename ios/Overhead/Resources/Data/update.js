@@ -598,6 +598,18 @@ function purposeText(purpose, discipline, comment) {
   return `${purpose}${discipline ? ` — ${discipline}` : ''}.${comment ? ` ${comment.replace(/\.$/, '')}.` : ''}`;
 }
 
+/**
+ * A satellite's longest dimension in metres, or null when nobody has published one.
+ * `researched` is dimensions.json by mission key, `measured` is GCAT's figure. A fleet's
+ * researched size describes one model, so there GCAT's figure for the satellite itself
+ * comes first: Starlinks are 9, 29 or 60 m. js/app.js follows the same rule.
+ */
+function sizeOf(key, norad, researched, measured) {
+  const byHand = researched[key] ?? researched[norad];
+  const isFleet = key != null && !/^\d+$/.test(key);
+  return (isFleet ? measured || byHand : byHand || measured) || null;
+}
+
 /** Repeated text is stored once; columns hold its index, or -1 for none. */
 function stringTable() {
   const strings = [];
@@ -620,7 +632,7 @@ function tally(column, n) {
   return counts;
 }
 
-module.exports = { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, stringTable, tally };
+module.exports = { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, sizeOf, stringTable, tally };
 
 };
 
@@ -644,7 +656,7 @@ const { parseGpCsv } = require('./omm');
 const { classify, orbitOf, dossierMatcher } = require('./classify');
 const { PAYLOAD_COLUMNS, OBJECT_COLUMNS, parseTsv, noradOf, orgNamer, describe } = require('./gcat');
 const { readSatcat } = require('./satcat');
-const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, stringTable, tally } = require('./app-catalog');
+const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, sizeOf, stringTable, tally } = require('./app-catalog');
 
 const TEXT_COLUMNS = ['purpose', 'sector', 'program', 'maker', 'bus', 'launchDate', 'launchSite', 'status', 'cospar'];
 const ORBIT_COLUMNS = ['epochJD', 'bstar', 'inclination', 'raan', 'eccentricity', 'argPerigee', 'meanAnomaly',
@@ -791,9 +803,9 @@ function finish(downloads) {
         bus: g.bus,
       };
     }
-    if (!known || (g && !row.sizeKnown)) {
+    if (!known || g?.sizeM) {
       const key = row.dossier < 0 ? null : base.dossierKeys[row.dossier];
-      const size = tables.sizes[key] ?? g?.sizeM ?? null;
+      const size = sizeOf(key, norad, tables.sizes, g?.sizeM);
       row.sizeM = size ?? tables.categorySizes[base.categories[row.category].id] ?? 2;
       row.sizeKnown = size == null ? 0 : 1;
     }

@@ -120,8 +120,8 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 > agencies to the thousands that belong to one company. Browse nearly 900 owners.
 >
 > WHAT IT'S FOR
-> Internet, navigation, weather, science, defense. Tap any dot on the globe to read a satellite's
-> purpose, along with its orbit, age and size.
+> Internet, navigation, weather, science, defense. Open any satellite to read its purpose, along
+> with its orbit, age and size.
 >
 > WHAT IT COST
 > For 46 missions, from Hubble to Starlink, see what they cost to build and launch, and what they
@@ -183,7 +183,8 @@ pictures if it is credited and the app does not suggest that NASA endorses it.
 `project.yml` generates `Overhead.xcodeproj`; run `xcodegen generate` after changing it or adding files.
 
 - `Overhead/Orbit` works out positions (SGP4, checked against the website's satellite.js)
-- `Overhead/Globe` draws the globe with Metal
+- `Overhead/Globe` draws the globe with Metal. Satellites are at their actual size next to Earth, and
+  one narrower than a pixel is not drawn. Enlarge makes them all 2,500 times bigger
 - `Overhead/Model` loads the data and holds the app's state
 - `Overhead/Views` has the screens
 - `tools/make-icon.py` draws the icon
