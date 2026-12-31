@@ -1,0 +1,40 @@
+# Temporary: runs the iPhone app's tests and builds it the way Archive does. Removed once done.
+name: iOS check
+on:
+  push:
+    branches: [claude/admiring-keller-1ff9ht]
+permissions:
+  contents: read
+jobs:
+  ios:
+    name: ${{ matrix.what }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [test, release]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run
+        env:
+          WHAT: ${{ matrix.what }}
+        run: |
+          set -uo pipefail
+          cd ios
+          code=0
+          if [ "$WHAT" = test ]; then
+            UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          p=[x["udid"] for r in sorted(d) if "iOS" in r for x in d[r] if x["name"]=="iPhone 17 Pro"]
+          print(p[-1])')
+            xcodebuild test -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || code=$?
+          else
+            xcodebuild build -project Overhead.xcodeproj -scheme Overhead -configuration Release -destination generic/platform=iOS -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || code=$?
+          fi
+          grep -E "error:|warning:|failed|Executed [0-9]+ tests|BUILD SUCCEEDED|TEST SUCCEEDED" log.txt | sort -u > found.txt || true
+          sed -n 1,60p found.txt
+          exit $code
