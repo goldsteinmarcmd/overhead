@@ -44,7 +44,7 @@ struct GlobeCamera {
         size * focal * viewportHeight / 2 / depth
     }
 
-    /// Distance at which something fills half the width of the screen.
+    /// Distance at which something of this size, in Earth radii, fills half the width of the screen.
     static func closeUpDistance(size: Double, aspect: Double) -> Double { size * focal / min(1, aspect) }
 
     static func earthRadii(meters: Double) -> Double { meters / 1000 / 6371 }
@@ -129,6 +129,13 @@ struct Approach {
     init(satellite: Int) { self.satellite = satellite }
 
     var isClose: Bool { share == 1 }
+
+    /// How much to enlarge satellites from here. Going up to one, it grows to half the screen and
+    /// stays there while all of them shrink, so that at the end it is seen at its actual size.
+    static func magnification(_ chosen: Double, distance: Double, closest: Double) -> Double {
+        let m = distance / closest
+        return m < 1.01 ? 1 : min(m, chosen)
+    }
     /// Back at Earth's centre, with nothing left to do.
     func hasLeft(_ camera: GlobeCamera) -> Bool {
         isLeaving && share == 0 && camera.distance >= GlobeCamera.distanceRange.lowerBound

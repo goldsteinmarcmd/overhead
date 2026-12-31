@@ -67,7 +67,7 @@ struct SatelliteScreen: View {
                 } else if model.isCloseUp {
                     Button("Zoom out", systemImage: "minus.magnifyingglass") { model.zoom(in: false) }
                 } else if satellite.sizeKnown {
-                    Button("Zoom in to see it", systemImage: "plus.magnifyingglass") { model.zoom(in: true) }
+                    Button("Zoom in to actual size", systemImage: "plus.magnifyingglass") { model.zoom(in: true) }
                 }
             }
             .listRowBackground(Palette.surface)

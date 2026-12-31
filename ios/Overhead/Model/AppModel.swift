@@ -70,11 +70,13 @@ final class AppModel {
     private(set) var overhead: [OverheadRow] = []
     private(set) var flight: Flight?
 
-    /// Off, satellites are drawn at their actual size, which is too small to see except close by.
-    var isEnlarged = false
+    /// Off, satellites are always drawn at their actual size, which is too small to see except close by.
+    var isEnlarged = true
     nonisolated static let enlargement = 2500.0
     var magnification: Double { isEnlarged ? Self.enlargement : 1 }
-    /// The globe sets this while its camera is close to a satellite.
+    /// The globe sets these two: what is drawn now, which shrinks to 1 as the camera goes up to
+    /// a satellite, and whether it is close to one.
+    var drawnMagnification = AppModel.enlargement
     var isCloseUp = false
 
     @ObservationIgnored private var clock: Task<Void, Never>?

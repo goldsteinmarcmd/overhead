@@ -58,6 +58,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var visible: [Bool] = []
     private var snapshot: OrbitSnapshot?
     private var filterVersion = -1
+    private var chosenMagnification = 1.0
     private var magnification = 1.0
     /// Since the snapshot, for the frame being drawn. Satellites move in a straight line until the next one.
     private var secondsAhead = 0.0
@@ -86,6 +87,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     private var isCloseUp = false
     /// Called when the camera starts or stops turning around a satellite.
     var onCloseUp: ((Bool) -> Void)?
+    /// Called when satellites are drawn at a different enlargement.
+    var onMagnification: ((Double) -> Void)?
     private var spin = SIMD2<Double>.zero   // degrees per second, longitude and latitude
     private var idleRotation = !UIAccessibility.isReduceMotionEnabled
     private var lastFrame: CFTimeInterval = 0
@@ -242,6 +245,11 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
     /// Across, in Earth radii, as drawn. 0 when unknown.
     private func drawnSize(_ i: Int) -> Double { Double(baseStyles[i].size) * magnification }
 
+    /// Where the satellite fills half the width of the screen at its actual size.
+    private func closestDistance(_ i: Int) -> Double {
+        GlobeCamera.closeUpDistance(size: Double(baseStyles[i].size), aspect: aspect)
+    }
+
     func setSelection(_ new: Int?) {
         guard new != selection else { return }
         selection = new
@@ -318,7 +326,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         isFramed = true
         var to = camera
         to.direction = simd_normalize(p)
-        to.distance = GlobeCamera.closeUpDistance(size: drawnSize(selection), aspect: aspect)
+        to.distance = closestDistance(selection)
         flight = (camera, to, CACurrentMediaTime(), 3.5)
     }
 
@@ -338,7 +346,7 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
 
     func setLift(_ value: Double) { liftTarget = value }
 
-    func setMagnification(_ value: Double) { magnification = value }
+    func setMagnification(_ value: Double) { chosenMagnification = value }
 
     // MARK: - Touch
 
@@ -467,13 +475,19 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         // Without a snapshot, which is briefly so after an update, the camera waits where it is.
         if snapshot != nil, let i = approach?.satellite {
             if let p = position(i) {
-                approach?.update(&camera, position: p, dt: dt,
-                                 closest: GlobeCamera.closeUpDistance(size: drawnSize(i), aspect: aspect))
+                approach?.update(&camera, position: p, dt: dt, closest: closestDistance(i))
                 if approach?.hasLeft(camera) == true { endApproach() }
             } else {
                 endApproach()
                 camera.normalize()
             }
+        }
+        let drawn = approach.map {
+            Approach.magnification(chosenMagnification, distance: camera.distance, closest: closestDistance($0.satellite))
+        } ?? chosenMagnification
+        if drawn != magnification {
+            magnification = drawn
+            onMagnification?(drawn)
         }
         let closeUp = approach.map { $0.isClose && !$0.isLeaving } ?? false
         if closeUp != isCloseUp {

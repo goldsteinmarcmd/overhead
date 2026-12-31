@@ -16,6 +16,7 @@ struct GlobeView: UIViewRepresentable {
         let c = context.coordinator
         c.renderer = GlobeRenderer(view: view)
         c.renderer?.onCloseUp = { [model] in model.isCloseUp = $0 }
+        c.renderer?.onMagnification = { [model] in model.drawnMagnification = $0 }
 
         let pan = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.pan))
         let pinch = UIPinchGestureRecognizer(target: c, action: #selector(Coordinator.pinch))

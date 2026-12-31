@@ -62,10 +62,7 @@ struct GlobeScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
-                Text(model.isEnlarged ? "Enlarged ×\(AppModel.enlargement.formatted())"
-                     : model.isCloseUp ? "At actual size" : "At actual size: too small to see from here")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                SizeNote(model: model)
             }
             .allowsHitTesting(false)
             Spacer()
@@ -210,5 +207,19 @@ struct FilterScreen: View {
             .textCase(nil)
         }
         .listRowBackground(Palette.surface)
+    }
+}
+
+/// On its own, because it changes many times a second while the camera goes up to a satellite.
+private struct SizeNote: View {
+    let model: AppModel
+
+    var body: some View {
+        let times = model.drawnMagnification
+        Text(times > 1 ? "Enlarged ×\(times.formatted(.number.precision(.significantDigits(1...2))))"
+             : model.isCloseUp ? "At actual size" : "At actual size: too small to see from here")
+            .font(.footnote)
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
     }
 }

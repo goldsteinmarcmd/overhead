@@ -35,8 +35,8 @@ struct AboutScreen: View {
                     }
 
                     Section("How sizes work") {
-                        Text("Satellites are drawn at their actual size next to Earth, and at their actual distance. In the opening view they are far too small and faint to see: even the Space Station would have to be about 100 times bigger to fill one pixel. To see one, choose it and tap Zoom in, or pinch.")
-                        Text("Enlarge draws every satellite \(AppModel.enlargement.formatted()) times bigger, so they stay in proportion to each other.")
+                        Text("Satellites are drawn at their actual distance from Earth, but \(AppModel.enlargement.formatted()) times bigger than they are, all by the same amount. At their actual size you could not see them from there: even the Space Station would have to be about 100 times bigger to fill one pixel.")
+                        Text("To see one at its actual size next to Earth, choose it and tap Zoom in, or pinch. Satellites shrink on the way, and the line under Overhead says how much they are still enlarged. Show actual size turns the enlargement off everywhere.")
                         Text("Size is the longest dimension, such as solar panels from tip to tip, drawn as the width of a plain circle.\(unsized)")
                     }
 

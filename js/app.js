@@ -12,7 +12,7 @@ const ANALYTICS_COLLECT_URL = window.__OVERHEAD_ANALYTICS_URL
 const EARTH_RADIUS_KM = 6371.0;
 const SCENE_EARTH_R = 1.0;
 const KM_TO_SCENE = SCENE_EARTH_R / EARTH_RADIUS_KM;
-/** Extra → Enlarge. Off by default: satellites are drawn at their actual size next to Earth. */
+/** Extra → Enlarge. On by default, because next to Earth nearly every satellite is too small to see. */
 const SIZE_MAGNIFICATION_ENLARGED = 2500;
 /** A satellite narrower than this on screen is too faint to click. */
 const MIN_CLICK_PX = 0.5;
@@ -79,8 +79,8 @@ const state = {
   selectedIdx: -1,
   paused: false,
   showOrbit: false,
-  /** 1 = actual size; SIZE_MAGNIFICATION_ENLARGED when enlarged. */
-  sizeMagnification: 1,
+  /** The choice in Extra, 1 = actual size. See magnification() for what is drawn. */
+  sizeMagnification: SIZE_MAGNIFICATION_ENLARGED,
   simTime: new Date(),
   lastProp: 0,
   positions: null,
@@ -310,7 +310,7 @@ satsMesh.onBeforeRender = () => {
   u.uViewRotation.value.setFromMatrix4(camera.matrixWorldInverse);
   u.uEarth.value.copy(camera.position).negate().applyMatrix3(u.uViewRotation.value);
   u.uHalfHeightPx.value = canvas.height / 2;
-  u.uMagnification.value = state.sizeMagnification;
+  u.uMagnification.value = magnification();
   satsMat.uniformsNeedUpdate = true;
 };
 scene.add(satsMesh);
@@ -535,19 +535,20 @@ const enlargedLabel = `×${SIZE_MAGNIFICATION_ENLARGED.toLocaleString()}`;
 function sizeScaleNote(lengthM) {
   if (!lengthM) return 'The size of this satellite is not known, so it is not drawn.';
   return isEnlarged()
-    ? `Satellites are drawn ${enlargedLabel} their actual size, as circles as wide as their longest dimension.`
+    ? `Satellites are circles as wide as their longest dimension. They start out drawn ${enlargedLabel} so you can see them. Zoom in on one and they shrink to their actual size.`
     : `Satellites are drawn at their actual size next to Earth, as circles as wide as their longest dimension. From far away they are much narrower than a pixel and too faint to see, so zoom in on one, or turn on Extra → Enlarge ${enlargedLabel}.`;
 }
 
 function sizeFactLabel(lengthM) {
   if (!lengthM) return 'Not known';
-  return `${formatLengthM(lengthM)} · drawn ${isEnlarged() ? enlargedLabel : 'at actual size'}`;
+  return formatLengthM(lengthM);
 }
 
 function updateSizeNote() {
-  const close = !closeUpEl.hidden;
-  sizeNoteEl.textContent = isEnlarged() ? `Satellites enlarged ${enlargedLabel}`
-    : `Satellites at actual size${close ? '' : ': too small to see from here'}`;
+  const now = magnification();
+  const note = now > 1 ? `Satellites enlarged ×${Number(now.toPrecision(2)).toLocaleString()}`
+    : `Satellites at actual size${closeUpEl.hidden ? ': too small to see from here' : ''}`;
+  if (sizeNoteEl.textContent !== note) sizeNoteEl.textContent = note;
 }
 
 state.positions = new Float64Array(n * 3);
@@ -562,6 +563,8 @@ const centers = new Float32Array(n * 3);
 const drift = new Float32Array(n * 3);
 /** The satellite the camera is close to, or -1 for Earth's centre. */
 let anchor = -1;
+/** The satellite being zoomed in on, or null: { i, share, leaving, up, flight }. See stepFollow. */
+let follow = null;
 
 function uploadCenters() {
   const { positions } = state;
@@ -733,6 +736,7 @@ canvas.addEventListener('click', (e) => {
 function satelliteAt(x, y, rect) {
   const p = new THREE.Vector3();
   const pxPerUnitAt1 = camera.projectionMatrix.elements[5] * (rect.height / 2);
+  const enlarged = magnification();
   const minWidth = MIN_CLICK_PX * (rect.height / canvas.height); // CSS pixels
   let best = -1;
   let bestDist = Infinity;
@@ -741,7 +745,7 @@ function satelliteAt(x, y, rect) {
     satellitePosition(i, p);
     if (p.lengthSq() < 0.5 || isBehindEarth(p)) continue;
     const depth = -p.clone().applyMatrix4(camera.matrixWorldInverse).z;
-    const width = sceneSizes[i] * state.sizeMagnification * pxPerUnitAt1 / depth;
+    const width = sceneSizes[i] * enlarged * pxPerUnitAt1 / depth;
     if (depth <= 0 || width < minWidth) continue;
     p.project(camera);
     const dist = Math.hypot((p.x + 1) / 2 * rect.width - x, (1 - p.y) / 2 * rect.height - y);
@@ -857,12 +861,21 @@ const CLOSE = 1.05; // Earth radii from the satellite; nearer than this, the cam
 const LOWEST_EYE = 1.02;
 const ZOOM_IN_MS = 3500;
 const ZOOM_OUT_MS = 1500;
-let follow = null; // { i, share, leaving, up, flight }
 
-/** Distance at which the satellite fills half the narrower side of the screen. */
+/** Distance at which the satellite, at its actual size, fills half the narrower side of the screen. */
 function closestDistance(i) {
   const narrow = Math.min(canvas.width, canvas.height);
-  return sceneSizes[i] * state.sizeMagnification * camera.projectionMatrix.elements[5] * canvas.height / narrow;
+  return sceneSizes[i] * camera.projectionMatrix.elements[5] * canvas.height / narrow;
+}
+
+/**
+ * How much satellites are enlarged right now. Going up to one, it grows to half the screen and
+ * stays there while all of them shrink, so that at the end it is seen at its actual size.
+ */
+function magnification() {
+  if (!follow) return state.sizeMagnification;
+  const m = camera.position.distanceTo(controls.target) / closestDistance(follow.i);
+  return m < 1.01 ? 1 : Math.min(m, state.sizeMagnification);
 }
 
 /** Lets the camera approach the selected satellite. False when there is nothing to approach. */
@@ -979,10 +992,11 @@ function updateCloseUp() {
   orbitLine.material.opacity = 0.55 * Math.min(Math.max((dist - 0.1) / 0.2, 0), 1);
   // With the panel out of the way, the bar is the only way back to it.
   const close = Boolean(follow) && !follow.leaving && (follow.share === 1 || panel.hidden);
-  if (closeUpEl.hidden === !close) return;
+  const changed = closeUpEl.hidden === close;
   closeUpEl.hidden = !close;
-  appEl.classList.toggle('is-close-up', close);
   updateSizeNote();
+  if (!changed) return;
+  appEl.classList.toggle('is-close-up', close);
   if (close) closeUpNameEl.textContent = `${state.sats[follow.i][fi.name]} · ${formatLengthM(state.lengthM[follow.i])}`;
 }
 
@@ -1815,7 +1829,7 @@ function renderPanel(row, dossier) {
   const imageSlot = imgCfg ? `<div id="sat-image-slot" class="sat-image-slot"></div>` : '';
 
   const zoomBtn = state.lengthM[state.selectedIdx]
-    ? `<button type="button" class="zoom-in" data-zoom-in>Zoom in to see it (${formatLengthM(state.lengthM[state.selectedIdx])})</button>` : '';
+    ? `<button type="button" class="zoom-in" data-zoom-in>Zoom in to actual size (${formatLengthM(state.lengthM[state.selectedIdx])})</button>` : '';
   const backBtn = state.place
     ? `<button type="button" class="panel-back" id="panel-back">← Overhead at ${escapeHtml(state.place.name)}</button>`
     : '';

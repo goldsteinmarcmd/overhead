@@ -193,4 +193,26 @@ final class OverheadTests: XCTestCase {
             }
         }
     }
+
+    /// Satellites open enlarged and must reach exactly their actual size at the end of the way in, without jumps.
+    @MainActor func testSatellitesShrinkToActualSizeOnTheWayIn() {
+        XCTAssertEqual(AppModel().magnification, 2500)
+        for meters in [0.1, 9, 109] {
+            let size = GlobeCamera.earthRadii(meters: meters)
+            let closest = GlobeCamera.closeUpDistance(size: size, aspect: 0.46)
+            XCTAssertEqual(Approach.magnification(2500, distance: closest, closest: closest), 1)
+            XCTAssertEqual(Approach.magnification(2500, distance: 4, closest: closest), 2500)
+            XCTAssertEqual(Approach.magnification(1, distance: 4, closest: closest), 1)
+            var last = 0.0, distance = 4.0
+            while distance > closest {
+                let m = Approach.magnification(2500, distance: distance, closest: closest)
+                let across = GlobeCamera.pixelsAcross(size: size * m, depth: distance, viewportHeight: 1000)
+                XCTAssertGreaterThanOrEqual(across, last * 0.989)   // it grows, or stays at half the screen
+                XCTAssertLessThan(across, 230.1)
+                last = across
+                distance *= 0.99
+            }
+            XCTAssertEqual(last, 230, accuracy: 2.5)
+        }
+    }
 }
