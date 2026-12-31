@@ -1,5 +1,5 @@
 1. SCREEN RECORDING
-The attached recording was made on an iPhone with the latest iOS. It starts with opening the app and shows its main features in build 5, which replaces build 4. The app has no accounts, no user-generated content and no in-app purchases, so there are none to show.
+The attached recording was made on an iPhone with the latest iOS. It starts with opening the app and shows its main features in build 5, which replaces build 4. The app has no accounts, no user-generated content and no in-app purchases, so there are none to show. The screen dims in the Sky tab when iOS asks for permission to use the location, but iOS leaves that prompt out of screen recordings.
 
 2. PURPOSE AND AUDIENCE
 Overhead shows the roughly 17,000 satellites orbiting Earth: where each one is now, which ones are above you, who owns them and what they are for. For 46 missions it also shows what they cost and achieved. This information is public but spread across technical databases. The app brings it together in plain language, and works offline. It is for anyone curious about space, including students, teachers and people who watch the sky.

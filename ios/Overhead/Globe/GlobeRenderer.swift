@@ -259,7 +259,8 @@ final class GlobeRenderer: NSObject, MTKViewDelegate {
         let orbit = orbits[new], start = Date.now
         let samples = 256
         var points: [SIMD3<Float>] = []
-        for i in 0...samples {
+        // A lap ends slightly off where it began, so it starts and ends across Earth from the satellite.
+        for i in -samples / 2...samples / 2 {
             let t = start.addingTimeInterval(Double(i) / Double(samples) * orbit.periodMinutes * 60)
             guard let s = orbit.state(at: t) else { return }
             points.append(SIMD3<Float>(s.position / 6371))
