@@ -142,7 +142,8 @@ time without a review)
 **Notes for the reviewer** are in `store/app-review-notes.txt`, which answers the seven questions
 Apple asked when it turned down build 4 on December 26, 2026 ("Guideline 2.1 - Information
 Needed"). Apple wants them in the Notes field of every submission, which holds 4,000 bytes, along
-with a screen recording made on a real iPhone with the latest iOS. Update both when the app changes.
+with a screen recording made on a real iPhone with the latest iOS. Convert the recording to MP4,
+because .mov does not seem to be accepted there. Update both when the app changes.
 
 ### Privacy policy
 
