@@ -48,7 +48,7 @@ jobs:
           P
           xcodebuild build -project Overhead.xcodeproj -scheme Overhead -destination "id=$UDID" -derivedDataPath out CODE_SIGNING_ALLOWED=NO > log.txt 2>&1 || { grep -E "error:" log.txt | sort -u > found.txt || tail -30 log.txt; sed -n 1,40p found.txt; exit 1; }
           xcrun simctl bootstatus "$UDID" > /dev/null
-          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
           xcrun simctl install "$UDID" out/Build/Products/Debug-iphonesimulator/Overhead.app
           shot() { # name, wait in seconds, app options
             local name=$1 wait=$2; shift 2
@@ -58,11 +58,10 @@ jobs:
             sips -g pixelWidth -g pixelHeight "$name.png" | tail -2
             echo "BEGIN $name.png"; base64 -b 4000 -i "$name.png"; echo "END $name.png"
           }
-          shot warmup 20
+          xcrun simctl launch "$UDID" com.marcgoldstein.overhead -automaticUpdates NO > /dev/null; sleep 20
           shot 1-globe 8
           shot 2-satellite 8 -shot open-20580
           if [ "$PHONE" = "iPhone 17 Pro" ]; then
             shot near-hubble 15 -shot near-20580
-            shot near-iss 15 -shot near-25544
           fi
           exit $code
