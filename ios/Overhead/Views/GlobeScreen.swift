@@ -83,7 +83,9 @@ struct GlobeScreen: View {
         .padding(.bottom, 28)
         // Keeps the text readable when satellites pass behind it.
         .background {
-            LinearGradient(colors: [Palette.background.opacity(0.85), Palette.background.opacity(0)],
+            LinearGradient(stops: [.init(color: Palette.background.opacity(0.9), location: 0),
+                                   .init(color: Palette.background.opacity(0.8), location: 0.7),
+                                   .init(color: Palette.background.opacity(0), location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
