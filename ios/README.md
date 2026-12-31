@@ -139,13 +139,10 @@ time without a review)
 > Which satellites are above you right now? See who owns them, what they are for, and what many of
 > them cost to make.
 
-**Notes for the reviewer**
-
-> No account needed. All data is bundled, so the app works in airplane mode. Two things need a
-> connection: address search, which uses Apple Maps, and newer data. When opened, at most once
-> every 2 hours, or on tapping Update data, the app downloads about 1 MB of satellite data from
-> github.com, or from celestrak.org and planet4589.org if that fails. It contains no code. Data
-> sources and licences are in the About tab.
+**Notes for the reviewer** are in `store/app-review-notes.txt`, which answers the seven questions
+Apple asked when it turned down build 4 on December 26, 2026 ("Guideline 2.1 - Information
+Needed"). Apple wants them in the Notes field of every submission, which holds 4,000 bytes, along
+with a screen recording made on a real iPhone with the latest iOS. Update both when the app changes.
 
 ### Privacy policy
 
