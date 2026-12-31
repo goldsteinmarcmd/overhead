@@ -22,6 +22,7 @@
  *   - UCS database text  no licence stated; GCAT covers the same satellites
  */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -210,6 +211,9 @@ writeJson(OUT, 'catalog.json', {
   orbitsAsOf: meta.newestElements,
   dossiersReviewed: curated._schema.statusReviewed,
   gcatAsOf: gcat.source.asOf,
+  // Update data copies this into what it saves. The app compares the two to tell whether
+  // an older version of it chose the sizes in there.
+  sizesFrom: crypto.createHash('sha256').update(JSON.stringify([sats.norad, sats.sizeM, sats.sizeKnown])).digest('hex').slice(0, 12),
   dossierKeys: dossiers.map((d) => d.key),
   count,
   categories: meta.categories.map((c, i) => ({ id: c.id, label: CATEGORY_LABELS[c.id] || c.label, color: c.color, count: categoryCounts[i] })),

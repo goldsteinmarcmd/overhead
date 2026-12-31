@@ -442,6 +442,44 @@
       "confidence": "unknown",
       "note": "GCAT lists 1,000 m, probably its tether. Not confirmed that it was deployed, so the size is left unknown.",
       "sources": ["GCAT"]
+    },
+    {
+      "key": "44339",
+      "name": "Prox-1",
+      "characteristicLengthM": 0.61,
+      "bodyM": { "x": 0.61, "y": 0.559, "z": 0.305 },
+      "confidence": "published",
+      "note": "24 × 22 × 12 in. GCAT lists 70 m, which cannot be right for a 70 kg satellite.",
+      "sources": ["Georgia Tech orbital debris assessment report, filed with the FCC (0038-EX-PL-2016)"]
+    },
+    {
+      "key": "54153",
+      "name": "Skif-D",
+      "characteristicLengthM": 7,
+      "deployedM": { "span": 7 },
+      "confidence": "estimated",
+      "note": "GCAT lists a 2 m long, 160 kg body with a 7 m span but a 20 m diameter, probably meant as 2.0 m. The span is used.",
+      "sources": ["GCAT, as shown by KeepTrack"]
+    },
+    {
+      "key": "59965",
+      "name": "PREFIRE-1",
+      "characteristicLengthM": 1.2,
+      "bodyM": { "formFactor": "6U", "x": 0.1, "y": 0.2, "z": 0.3 },
+      "deployedM": { "height": 0.9, "width": 1.2 },
+      "confidence": "reported",
+      "note": "With solar panels open. GCAT lists 12.7 m, the size of the ACS3 solar sail launched the month before.",
+      "sources": ["StudyIQ (size with panels open)", "eoPortal PREFIRE (body)"]
+    },
+    {
+      "key": "59881",
+      "name": "PREFIRE-2",
+      "characteristicLengthM": 1.2,
+      "bodyM": { "formFactor": "6U", "x": 0.1, "y": 0.2, "z": 0.3 },
+      "deployedM": { "height": 0.9, "width": 1.2 },
+      "confidence": "reported",
+      "note": "Same as PREFIRE-1.",
+      "sources": ["StudyIQ (size with panels open)", "eoPortal PREFIRE (body)"]
     }
   ]
 }
