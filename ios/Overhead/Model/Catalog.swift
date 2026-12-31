@@ -172,8 +172,8 @@ extension Catalog {
     }
 
     /// - Parameter research: The app's own file, for a download that an app update may have
-    ///   outlived: which satellites belong to which mission, and what is known of their
-    ///   instruments, has to be this version's.
+    ///   outlived: which satellites belong to which mission, how big they are, and what is
+    ///   known of their instruments, has to be this version's.
     private init(file: CatalogFile, research: CatalogFile? = nil) throws {
         let dossiers: [Dossier] = try Self.decode(Self.resource("dossiers"), "dossiers.json")
         let places: [Place] = try Self.decode(Self.resource("places"), "places.json")
@@ -185,6 +185,8 @@ extension Catalog {
         }
         let missions = file.missions(in: dossiers)
         let researched = research?.missions(in: dossiers) ?? [:]
+        // An older version may have trusted a size that this one knows to be wrong.
+        let sizes = research.flatMap { $0.sizesFrom == file.sizesFrom ? nil : $0.sizes } ?? [:]
         let strings = file.strings
         func text(_ index: Int) -> String? { index < 0 ? nil : strings[index] }
 
@@ -200,13 +202,14 @@ extension Catalog {
                 perDossier[dossier] += 1
                 if firstSatellite[dossier] == nil { firstSatellite[dossier] = i }
             }
+            let size = sizes[c.norad[i]] ?? (meters: c.sizeM[i], isKnown: c.sizeKnown[i] == 1)
             satellites.append(Satellite(
                 id: i, norad: c.norad[i], name: c.name[i],
                 category: c.category[i], country: c.country[i], owner: c.operator[i],
                 orbit: OrbitClass(rawValue: c.orbit[i]) ?? .leo,
                 perigeeKm: c.perigeeKm[i], apogeeKm: c.apogeeKm[i], inclination: c.inclination[i],
                 dossier: dossier,
-                sizeM: c.sizeM[i], sizeKnown: c.sizeKnown[i] == 1,
+                sizeM: size.meters, sizeKnown: size.isKnown,
                 massKg: c.massKg[i], massEstimated: c.massEstimated[i] == 1,
                 purpose: text(c.purpose[i]), sector: text(c.sector[i]), program: text(c.program[i]),
                 maker: text(c.maker[i]), bus: text(c.bus[i]),
@@ -263,6 +266,9 @@ private struct CatalogFile: Decodable {
 
     let schema: Int
     let orbitsAsOf, dossiersReviewed, gcatAsOf: String
+    /// Marks the build whose sizes these are. A download keeps the mark of the app that made
+    /// it; versions before build 5 left none.
+    let sizesFrom: String?
     let dossierKeys: [String]
     let count: Int
     let categories: [Catalog.Category]
@@ -272,6 +278,12 @@ private struct CatalogFile: Decodable {
     let satellites: Columns
     let instruments: [String: Catalog.Instruments]
     let notes: [String: Catalog.Note]
+
+    var sizes: [Int: (meters: Double, isKnown: Bool)] {
+        let c = satellites
+        return Dictionary(zip(c.norad, zip(c.sizeM, c.sizeKnown).map { (meters: $0, isKnown: $1 == 1) }),
+                          uniquingKeysWith: { first, _ in first })
+    }
 
     /// Each satellite's position in `dossiers`, or nil for one with no mission of its own.
     func missions(in dossiers: [Dossier]) -> [Int: Int?] {

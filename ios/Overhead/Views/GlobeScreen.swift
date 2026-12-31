@@ -62,6 +62,7 @@ struct GlobeScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
+                SizeNote(model: model)
             }
             .allowsHitTesting(false)
             Spacer()
@@ -82,7 +83,9 @@ struct GlobeScreen: View {
         .padding(.bottom, 28)
         // Keeps the text readable when satellites pass behind it.
         .background {
-            LinearGradient(colors: [Palette.background.opacity(0.85), Palette.background.opacity(0)],
+            LinearGradient(stops: [.init(color: Palette.background.opacity(0.9), location: 0),
+                                   .init(color: Palette.background.opacity(0.8), location: 0.7),
+                                   .init(color: Palette.background.opacity(0), location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
@@ -98,6 +101,12 @@ struct GlobeScreen: View {
                         .buttonBorderShape(.capsule)
                         .background(.ultraThinMaterial, in: Capsule())
                 }
+                Button(model.isEnlarged ? "Show actual size" : "Enlarge ×\(AppModel.enlargement.formatted())") {
+                    model.isEnlarged.toggle()
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .background(.ultraThinMaterial, in: Capsule())
                 UpdatePill(age: DataAge(recorded: catalog.orbitsAsOf))
             }
             .padding(.horizontal, 12)
@@ -200,5 +209,19 @@ struct FilterScreen: View {
             .textCase(nil)
         }
         .listRowBackground(Palette.surface)
+    }
+}
+
+/// On its own, because it changes many times a second while the camera goes up to a satellite.
+private struct SizeNote: View {
+    let model: AppModel
+
+    var body: some View {
+        let times = model.drawnMagnification
+        Text(times > 1 ? "Enlarged ×\(times.formatted(.number.precision(.significantDigits(1...2))))"
+             : model.isCloseUp ? "At actual size" : "At actual size: too small to see from here")
+            .font(.footnote)
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
     }
 }

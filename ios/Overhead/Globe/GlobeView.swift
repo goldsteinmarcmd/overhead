@@ -15,6 +15,8 @@ struct GlobeView: UIViewRepresentable {
         view.preferredFramesPerSecond = 30
         let c = context.coordinator
         c.renderer = GlobeRenderer(view: view)
+        c.renderer?.onCloseUp = { [model] in model.isCloseUp = $0 }
+        c.renderer?.onMagnification = { [model] in model.drawnMagnification = $0 }
 
         let pan = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.pan))
         let pinch = UIPinchGestureRecognizer(target: c, action: #selector(Coordinator.pinch))
@@ -35,6 +37,7 @@ struct GlobeView: UIViewRepresentable {
         renderer.setVisible(model.visible, version: model.filterVersion)
         renderer.setSelection(model.selection)
         renderer.setPlace(model.place?.point, overhead: model.overhead)
+        renderer.setMagnification(model.magnification)
         renderer.fly(model.flight)
         renderer.setLift(coveredFraction)
         view.isPaused = model.tab != .globe

@@ -2,10 +2,10 @@
   "_schema": {
     "note": "Physical dimensions for Earth-relative sizing. characteristicLengthM is the largest on-orbit extent (usually solar-array or antenna span) used as a single scalar for point/mesh scale. Earth mean radius = 6371 km.",
     "fields": {
-      "characteristicLengthM": "Largest deployed extent in meters — use for scene size = lengthKm / EARTH_RADIUS_KM.",
+      "characteristicLengthM": "Largest deployed extent in meters — use for scene size = lengthKm / EARTH_RADIUS_KM. null means looked into and left unknown: GCAT's figure is not used and the satellite is not drawn.",
       "bodyM": "Bus / pressurized structure dimensions when known (L×W×H or L×D).",
       "deployedM": "Full on-orbit envelope including arrays/antennas when known.",
-      "confidence": "published | reported | estimated",
+      "confidence": "published | reported | estimated | unknown",
       "note": "Source nuance or generation chosen when a family has variants."
     },
     "sceneHint": "SCENE_SIZE = (characteristicLengthM / 1000 / EARTH_RADIUS_KM) * sizeMagnification. Default sizeMagnification = 1 (true scale vs Earth). Optional Enlarge ×2,500 keeps ratios real while ISS (~0.043 scene) remains visible."
@@ -434,6 +434,52 @@
       "confidence": "published",
       "note": "16.5 cm sphere.",
       "sources": ["NASA Vanguard 1"]
+    },
+    {
+      "key": "69502",
+      "name": "STARS-X",
+      "characteristicLengthM": null,
+      "confidence": "unknown",
+      "note": "GCAT lists 1,000 m, probably its tether. Not confirmed that it was deployed, so the size is left unknown.",
+      "sources": ["GCAT"]
+    },
+    {
+      "key": "44339",
+      "name": "Prox-1",
+      "characteristicLengthM": 0.61,
+      "bodyM": { "x": 0.61, "y": 0.559, "z": 0.305 },
+      "confidence": "published",
+      "note": "24 × 22 × 12 in. GCAT lists 70 m, which cannot be right for a 70 kg satellite.",
+      "sources": ["Georgia Tech orbital debris assessment report, filed with the FCC (0038-EX-PL-2016)"]
+    },
+    {
+      "key": "54153",
+      "name": "Skif-D",
+      "characteristicLengthM": 7,
+      "deployedM": { "span": 7 },
+      "confidence": "estimated",
+      "note": "GCAT lists a 2 m long, 160 kg body with a 7 m span but a 20 m diameter, probably meant as 2.0 m. The span is used.",
+      "sources": ["GCAT, as shown by KeepTrack"]
+    },
+    {
+      "key": "59965",
+      "name": "PREFIRE-1",
+      "characteristicLengthM": 1.2,
+      "bodyM": { "formFactor": "6U", "x": 0.1, "y": 0.2, "z": 0.3 },
+      "deployedM": { "height": 0.9, "width": 1.2 },
+      "confidence": "reported",
+      "note": "With solar panels open. GCAT lists 12.7 m, the size of the ACS3 solar sail launched the month before.",
+      "sources": ["StudyIQ (size with panels open)", "eoPortal PREFIRE (body)"]
+    },
+    {
+      "key": "59881",
+      "name": "PREFIRE-2",
+      "characteristicLengthM": 1.2,
+      "bodyM": { "formFactor": "6U", "x": 0.1, "y": 0.2, "z": 0.3 },
+      "deployedM": { "height": 0.9, "width": 1.2 },
+      "confidence": "reported",
+      "note": "Same as PREFIRE-1.",
+      "sources": ["StudyIQ (size with panels open)", "eoPortal PREFIRE (body)"]
     }
   ]
 }

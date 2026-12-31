@@ -64,6 +64,10 @@ struct SatelliteScreen: View {
                 SatelliteHeader(catalog: catalog, satellite: satellite, title: title)
                 if !isOnGlobe {
                     Button("Show on globe", systemImage: "globe.americas.fill") { model.showOnGlobe(satellite.id) }
+                } else if model.isCloseUp {
+                    Button("Zoom out", systemImage: "minus.magnifyingglass") { model.zoom(in: false) }
+                } else if satellite.sizeKnown {
+                    Button("Zoom in to actual size", systemImage: "plus.magnifyingglass") { model.zoom(in: true) }
                 }
             }
             .listRowBackground(Palette.surface)

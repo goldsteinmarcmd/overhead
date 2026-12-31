@@ -202,6 +202,17 @@ final class DataUpdateTests: XCTestCase {
         old["instruments"] = [String: Any]()
         old["notes"] = [String: Any]()
         old["orbitsAsOf"] = now.formatted(.iso8601)
+        // As build 4 saved it: STARS-X 1 km long, a grey disc a fifth as wide as the screen.
+        let stars = try XCTUnwrap((satellites["norad"] as? [Int])?.firstIndex(of: 69502))
+        var sizes = try XCTUnwrap(satellites["sizeM"] as? [Double])
+        var known = try XCTUnwrap(satellites["sizeKnown"] as? [Int])
+        sizes[stars] = 1000
+        known[stars] = 1
+        satellites["sizeM"] = sizes
+        satellites["sizeKnown"] = known
+        old["satellites"] = satellites
+        let mark = old.removeValue(forKey: "sizesFrom")
+        XCTAssertNotNil(mark)
         let store = DownloadedCatalog(file: folder.appending(path: "Data/catalog.json"))
         try store.write(JSONSerialization.data(withJSONObject: old))
 
@@ -210,6 +221,13 @@ final class DataUpdateTests: XCTestCase {
         XCTAssertEqual(c.dossierCount, bundled.dossierCount)
         XCTAssertEqual(c.instruments.count, bundled.instruments.count)
         XCTAssertEqual(c.notes.count, bundled.notes.count)
+        XCTAssertFalse(c.satellites[stars].sizeKnown)
+        XCTAssertEqual(c.satellites.map(\.sizeM), bundled.satellites.map(\.sizeM))
+
+        // What this version downloaded itself is newer than what it shipped with.
+        old["sizesFrom"] = mark
+        try store.write(JSONSerialization.data(withJSONObject: old))
+        XCTAssertEqual(try Catalog.load(downloaded: store).satellites[stars].sizeM, 1000)
     }
 
     /// An app and updater of their own, with nothing remembered from other tests.

@@ -17,7 +17,7 @@ const { parseGpCsv } = require('./omm');
 const { classify, orbitOf, dossierMatcher } = require('./classify');
 const { PAYLOAD_COLUMNS, OBJECT_COLUMNS, parseTsv, noradOf, orgNamer, describe } = require('./gcat');
 const { readSatcat } = require('./satcat');
-const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, stringTable, tally } = require('./app-catalog');
+const { COLUMNS, LAUNCH_SITES, ORBITS, purposeText, sizeOf, stringTable, tally } = require('./app-catalog');
 
 const TEXT_COLUMNS = ['purpose', 'sector', 'program', 'maker', 'bus', 'launchDate', 'launchSite', 'status', 'cospar'];
 const ORBIT_COLUMNS = ['epochJD', 'bstar', 'inclination', 'raan', 'eccentricity', 'argPerigee', 'meanAnomaly',
@@ -164,9 +164,9 @@ function finish(downloads) {
         bus: g.bus,
       };
     }
-    if (!known || (g && !row.sizeKnown)) {
+    if (!known || g?.sizeM) {
       const key = row.dossier < 0 ? null : base.dossierKeys[row.dossier];
-      const size = tables.sizes[key] ?? g?.sizeM ?? null;
+      const size = sizeOf(key, norad, tables.sizes, g?.sizeM);
       row.sizeM = size ?? tables.categorySizes[base.categories[row.category].id] ?? 2;
       row.sizeKnown = size == null ? 0 : 1;
     }

@@ -1,0 +1,32 @@
+1. SCREEN RECORDING
+The attached recording was made on a physical iPhone. It starts with opening the app and shows its main features in build 5, which replaces build 4. The app has no accounts, no user-generated content and no in-app purchases, so there are none to show. The screen dims in the Sky tab when iOS asks for permission to use the location, but iOS leaves that prompt out of screen recordings.
+
+2. PURPOSE AND AUDIENCE
+Overhead shows the roughly 17,000 satellites orbiting Earth: where each one is now, which ones are above you, who owns them and what they are for. For 46 missions it also shows what they cost and achieved. This information is public but spread across technical databases. The app brings it together in plain language, and works offline. It is for anyone curious about space, including students, teachers and people who watch the sky.
+
+3. HOW TO USE IT
+No login, setup or sample files are needed.
+- Globe: drag to turn it and pinch to zoom. Satellites are drawn 2,500 times larger than they are, so that they can be seen. "Show actual size" turns that off. The button at the top right filters by type, owner or country.
+- Browse: search for a name, such as ISS, or pick a mission, owner, type or country. Open a satellite to read about it, tap "Show on globe", then "Zoom in to actual size".
+- Sky: tap "Use my location" or search for a place to list the satellites above it. Location access is optional, and the location stays on the phone.
+- About: the date of the data, how it works, sources and privacy.
+
+4. EXTERNAL SERVICES
+- GitHub (github.com) hosts one file of public satellite data, about 1 MB. The app downloads it when opened, at most once every 2 hours, or when "Update data" is tapped. It contains data only, no code.
+- CelesTrak (celestrak.org) and GCAT (planet4589.org) are where that data comes from. The app contacts them directly only if the GitHub file is unavailable.
+- Apple Maps handles address search in the Sky tab.
+The app uses no authentication, payment, AI, analytics or advertising services, and collects no data. Without a connection, everything works except address search and new data.
+
+5. REGIONS
+Features and content are the same in every region. The app is in English.
+
+6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+The app is educational and is not in a regulated industry. It uses this third-party material, credited in the About tab:
+- GCAT by Jonathan C. McDowell, and the CEOS Database: Creative Commons BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- CelesTrak: orbits and launch records, which it offers free to all users, https://celestrak.org/usage-policy.php
+- NASA: pictures of Earth and NSSDCA mission notes, which are public NASA material
+- satellite.js: MIT License, included in the app
+Names of satellites, companies and agencies only identify them. None of them endorses the app.
+
+7. IN-APP PURCHASES
+None. The app is a paid download with everything included.

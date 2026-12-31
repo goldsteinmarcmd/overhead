@@ -120,8 +120,8 @@ New hand-researched missions go in `data/curated.json`, as for the website.
 > agencies to the thousands that belong to one company. Browse nearly 900 owners.
 >
 > WHAT IT'S FOR
-> Internet, navigation, weather, science, defense. Tap any dot on the globe to read a satellite's
-> purpose, along with its orbit, age and size.
+> Internet, navigation, weather, science, defense. Open any satellite to read its purpose, along
+> with its orbit, age and size.
 >
 > WHAT IT COST
 > For 46 missions, from Hubble to Starlink, see what they cost to build and launch, and what they
@@ -139,13 +139,11 @@ time without a review)
 > Which satellites are above you right now? See who owns them, what they are for, and what many of
 > them cost to make.
 
-**Notes for the reviewer**
-
-> No account needed. All data is bundled, so the app works in airplane mode. Two things need a
-> connection: address search, which uses Apple Maps, and newer data. When opened, at most once
-> every 2 hours, or on tapping Update data, the app downloads about 1 MB of satellite data from
-> github.com, or from celestrak.org and planet4589.org if that fails. It contains no code. Data
-> sources and licences are in the About tab.
+**Notes for the reviewer** are in `store/app-review-notes.txt`, which answers the seven questions
+Apple asked when it turned down build 4 on December 26, 2026 ("Guideline 2.1 - Information
+Needed"). Apple wants them in the Notes field of every submission, which holds 4,000 bytes, along
+with a screen recording made on a real iPhone with the latest iOS. Convert the recording to MP4,
+because .mov does not seem to be accepted there. Update both when the app changes.
 
 ### Privacy policy
 
@@ -183,7 +181,9 @@ pictures if it is credited and the app does not suggest that NASA endorses it.
 `project.yml` generates `Overhead.xcodeproj`; run `xcodegen generate` after changing it or adding files.
 
 - `Overhead/Orbit` works out positions (SGP4, checked against the website's satellite.js)
-- `Overhead/Globe` draws the globe with Metal
+- `Overhead/Globe` draws the globe with Metal. Satellites are drawn 2,500 times bigger than
+  they are, in proportion to each other. `Approach` brings the camera right up to one, and shrinks them
+  to their actual size on the way. One narrower than a pixel lights only part of it
 - `Overhead/Model` loads the data and holds the app's state
 - `Overhead/Views` has the screens
 - `tools/make-icon.py` draws the icon

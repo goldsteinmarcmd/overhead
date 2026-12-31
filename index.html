@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/app.css?v=20261229-zoom" />
   <script type="importmap">
   {
     "imports": {
@@ -24,6 +24,7 @@
       <h1>Overhead</h1>
       <p class="tagline">What they’re for, what they’ve done, and what it cost to put there.</p>
       <p class="meta" id="status">Loading catalog…</p>
+      <p class="meta" id="size-note"></p>
     </header>
 
     <div class="search-wrap">
@@ -83,12 +84,17 @@
             <span>Selected orbit</span>
           </label>
           <label class="toggle">
-            <input type="checkbox" id="enlarge-size" />
+            <input type="checkbox" id="enlarge-size" checked />
             <span>Enlarge ×2,500</span>
           </label>
           <span id="clock" class="clock"></span>
         </div>
       </details>
+    </div>
+
+    <div class="close-up" id="close-up" hidden>
+      <span id="close-up-name"></span>
+      <button type="button" id="zoom-out">Zoom out</button>
     </div>
 
     <aside class="panel" id="panel" hidden>
@@ -106,6 +112,6 @@
   </div>
 
   <script src="vendor/satellite.min.js"></script>
-  <script type="module" src="js/app.js?v=20260731-truesize"></script>
+  <script type="module" src="js/app.js?v=20261231-enlarged"></script>
 </body>
 </html>
